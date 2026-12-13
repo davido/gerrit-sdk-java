@@ -294,7 +294,7 @@ public class ConfigApi {
 
     /**
      * List Caches
-     * Lists the caches of the server. Caches defined by plugins are included.
+     * Lists the caches of the server. Caches defined by plugins are included.  + E.g. this could be used to flush all caches: +
      * @param format  (optional)
      * @param includeDiskstats  (optional)
      * @return Object
@@ -313,7 +313,7 @@ public class ConfigApi {
 
     /**
      * List Caches
-     * Lists the caches of the server. Caches defined by plugins are included.
+     * Lists the caches of the server. Caches defined by plugins are included.  + E.g. this could be used to flush all caches: +
      * @param format  (optional)
      * @param includeDiskstats  (optional)
      * @return ApiResponse&lt;Object&gt;
@@ -333,7 +333,7 @@ public class ConfigApi {
 
     /**
      * List Caches (asynchronously)
-     * Lists the caches of the server. Caches defined by plugins are included.
+     * Lists the caches of the server. Caches defined by plugins are included.  + E.g. this could be used to flush all caches: +
      * @param format  (optional)
      * @param includeDiskstats  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -544,7 +544,7 @@ public class ConfigApi {
 
     /**
      * List Capabilities
-     * Lists the capabilities that are available in the system. There are two kinds of capabilities: core and plugin-owned capabilities.
+     * Lists the capabilities that are available in the system. There are two kinds of capabilities: core and plugin-owned capabilities.  As result a map of CapabilityInfo entities is returned.  The entries in the map are sorted by capability ID.
      * @return Map&lt;String, CapabilityInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -561,7 +561,7 @@ public class ConfigApi {
 
     /**
      * List Capabilities
-     * Lists the capabilities that are available in the system. There are two kinds of capabilities: core and plugin-owned capabilities.
+     * Lists the capabilities that are available in the system. There are two kinds of capabilities: core and plugin-owned capabilities.  As result a map of CapabilityInfo entities is returned.  The entries in the map are sorted by capability ID.
      * @return ApiResponse&lt;Map&lt;String, CapabilityInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -579,7 +579,7 @@ public class ConfigApi {
 
     /**
      * List Capabilities (asynchronously)
-     * Lists the capabilities that are available in the system. There are two kinds of capabilities: core and plugin-owned capabilities.
+     * Lists the capabilities that are available in the system. There are two kinds of capabilities: core and plugin-owned capabilities.  As result a map of CapabilityInfo entities is returned.  The entries in the map are sorted by capability ID.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -666,7 +666,7 @@ public class ConfigApi {
 
     /**
      * List Experiments
-     * Lists the experiments that are available in the system.
+     * Lists the experiments that are available in the system.  Requires the caller to have the Administrate Server global capability.  As result a map of experiment names to Experiment entities is returned.  The entries in the map are sorted by experiment name.  --  --
      * @param enabledOnly  (optional)
      * @return Map&lt;String, ExperimentInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -684,7 +684,7 @@ public class ConfigApi {
 
     /**
      * List Experiments
-     * Lists the experiments that are available in the system.
+     * Lists the experiments that are available in the system.  Requires the caller to have the Administrate Server global capability.  As result a map of experiment names to Experiment entities is returned.  The entries in the map are sorted by experiment name.  --  --
      * @param enabledOnly  (optional)
      * @return ApiResponse&lt;Map&lt;String, ExperimentInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -703,7 +703,7 @@ public class ConfigApi {
 
     /**
      * List Experiments (asynchronously)
-     * Lists the experiments that are available in the system.
+     * Lists the experiments that are available in the system.  Requires the caller to have the Administrate Server global capability.  As result a map of experiment names to Experiment entities is returned.  The entries in the map are sorted by experiment name.  --  --
      * @param enabledOnly  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -793,7 +793,7 @@ public class ConfigApi {
 
     /**
      * Get Experiment
-     * Retrieves the details of the experiment with the given name.
+     * Retrieves the details of the experiment with the given name.  Requires the caller to have the Administrate Server global capability.
      * @param experimentId  (required)
      * @return ExperimentInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -811,7 +811,7 @@ public class ConfigApi {
 
     /**
      * Get Experiment
-     * Retrieves the details of the experiment with the given name.
+     * Retrieves the details of the experiment with the given name.  Requires the caller to have the Administrate Server global capability.
      * @param experimentId  (required)
      * @return ApiResponse&lt;ExperimentInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -830,7 +830,7 @@ public class ConfigApi {
 
     /**
      * Get Experiment (asynchronously)
-     * Retrieves the details of the experiment with the given name.
+     * Retrieves the details of the experiment with the given name.  Requires the caller to have the Administrate Server global capability.
      * @param experimentId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -913,7 +913,7 @@ public class ConfigApi {
 
     /**
      * List Indexes
-     * Lists the indexes used by Gerrit. It provides details about the index versions, which index version is used to search and which versions are written to.
+     * Lists the indexes used by Gerrit. It provides details about the index versions, which index version is used to search and which versions are written to.  This endpoint requires the Maintain Server capability.
      * @return List&lt;GetConfigServerIndexes200ResponseInner&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -930,7 +930,7 @@ public class ConfigApi {
 
     /**
      * List Indexes
-     * Lists the indexes used by Gerrit. It provides details about the index versions, which index version is used to search and which versions are written to.
+     * Lists the indexes used by Gerrit. It provides details about the index versions, which index version is used to search and which versions are written to.  This endpoint requires the Maintain Server capability.
      * @return ApiResponse&lt;List&lt;GetConfigServerIndexes200ResponseInner&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -948,7 +948,7 @@ public class ConfigApi {
 
     /**
      * List Indexes (asynchronously)
-     * Lists the indexes used by Gerrit. It provides details about the index versions, which index version is used to search and which versions are written to.
+     * Lists the indexes used by Gerrit. It provides details about the index versions, which index version is used to search and which versions are written to.  This endpoint requires the Maintain Server capability.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1421,7 +1421,7 @@ public class ConfigApi {
 
     /**
      * Get server info
-     * Returns the public configuration of the Gerrit server as a ServerInfo entity.
+     * Returns the information about the Gerrit server configuration.
      * @return ServerInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1438,7 +1438,7 @@ public class ConfigApi {
 
     /**
      * Get server info
-     * Returns the public configuration of the Gerrit server as a ServerInfo entity.
+     * Returns the information about the Gerrit server configuration.
      * @return ApiResponse&lt;ServerInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1456,7 +1456,7 @@ public class ConfigApi {
 
     /**
      * Get server info (asynchronously)
-     * Returns the public configuration of the Gerrit server as a ServerInfo entity.
+     * Returns the information about the Gerrit server configuration.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1538,7 +1538,7 @@ public class ConfigApi {
 
     /**
      * List Global Labels
-     * Lists the globally defined labels (labels that are added programmatically via the LabelType extension point).
+     * Lists the globally defined labels (labels that are added programmatically via the LabelType extension point).  As result a list of labels as LabelDefinitionInfo entities is returned.  The entries in the list are sorted by label name.
      * @return List&lt;LabelDefinitionInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1555,7 +1555,7 @@ public class ConfigApi {
 
     /**
      * List Global Labels
-     * Lists the globally defined labels (labels that are added programmatically via the LabelType extension point).
+     * Lists the globally defined labels (labels that are added programmatically via the LabelType extension point).  As result a list of labels as LabelDefinitionInfo entities is returned.  The entries in the list are sorted by label name.
      * @return ApiResponse&lt;List&lt;LabelDefinitionInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1573,7 +1573,7 @@ public class ConfigApi {
 
     /**
      * List Global Labels (asynchronously)
-     * Lists the globally defined labels (labels that are added programmatically via the LabelType extension point).
+     * Lists the globally defined labels (labels that are added programmatically via the LabelType extension point).  As result a list of labels as LabelDefinitionInfo entities is returned.  The entries in the list are sorted by label name.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1665,7 +1665,7 @@ public class ConfigApi {
 
     /**
      * List Metrics
-     * Lists the metrics of the server, returning a map of metric name to a MetricInfo entity.
+     * Lists the metrics of the server, returning a map of metric name to a MetricInfo entity.  The &#x60;prefix&#x60; request parameter limits the result to metrics whose name starts with the given prefix. The &#x60;data-only&#x60; request parameter returns only the metric values, omitting the field metadata.
      * @param dataOnly  (optional)
      * @param prefix  (optional)
      * @return Map&lt;String, MetricInfo&gt;
@@ -1684,7 +1684,7 @@ public class ConfigApi {
 
     /**
      * List Metrics
-     * Lists the metrics of the server, returning a map of metric name to a MetricInfo entity.
+     * Lists the metrics of the server, returning a map of metric name to a MetricInfo entity.  The &#x60;prefix&#x60; request parameter limits the result to metrics whose name starts with the given prefix. The &#x60;data-only&#x60; request parameter returns only the metric values, omitting the field metadata.
      * @param dataOnly  (optional)
      * @param prefix  (optional)
      * @return ApiResponse&lt;Map&lt;String, MetricInfo&gt;&gt;
@@ -1704,7 +1704,7 @@ public class ConfigApi {
 
     /**
      * List Metrics (asynchronously)
-     * Lists the metrics of the server, returning a map of metric name to a MetricInfo entity.
+     * Lists the metrics of the server, returning a map of metric name to a MetricInfo entity.  The &#x60;prefix&#x60; request parameter limits the result to metrics whose name starts with the given prefix. The &#x60;data-only&#x60; request parameter returns only the metric values, omitting the field metadata.
      * @param dataOnly  (optional)
      * @param prefix  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -1800,7 +1800,7 @@ public class ConfigApi {
 
     /**
      * Get Metric
-     * Retrieves a single metric of the server. The metric name is used as the \\{metric-id\\} and must be URL-encoded because it may contain slashes.
+     * Retrieves a single metric of the server. The metric name is used as the &#x60;\\{metric-id\\}&#x60; and must be URL-encoded because it may contain slashes.  As response a MetricInfo entity is returned.
      * @param metricId  (required)
      * @param dataOnly  (optional)
      * @return MetricInfo
@@ -1819,7 +1819,7 @@ public class ConfigApi {
 
     /**
      * Get Metric
-     * Retrieves a single metric of the server. The metric name is used as the \\{metric-id\\} and must be URL-encoded because it may contain slashes.
+     * Retrieves a single metric of the server. The metric name is used as the &#x60;\\{metric-id\\}&#x60; and must be URL-encoded because it may contain slashes.  As response a MetricInfo entity is returned.
      * @param metricId  (required)
      * @param dataOnly  (optional)
      * @return ApiResponse&lt;MetricInfo&gt;
@@ -1839,7 +1839,7 @@ public class ConfigApi {
 
     /**
      * Get Metric (asynchronously)
-     * Retrieves a single metric of the server. The metric name is used as the \\{metric-id\\} and must be URL-encoded because it may contain slashes.
+     * Retrieves a single metric of the server. The metric name is used as the &#x60;\\{metric-id\\}&#x60; and must be URL-encoded because it may contain slashes.  As response a MetricInfo entity is returned.
      * @param metricId  (required)
      * @param dataOnly  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -2274,7 +2274,7 @@ public class ConfigApi {
 
     /**
      * List Global Submit Requirements
-     * Lists the globally defined submit requirements (submit requirements that are added programmatically via the SubmitRequirement extension point).
+     * Lists the globally defined submit requirements (submit requirements that are added programmatically via the SubmitRequirement extension point).  As result a list of submit-requirements as SubmitRequirementInfo entities is returned.  The entries in the list are sorted by submit requirement name.
      * @return List&lt;SubmitRequirementInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2291,7 +2291,7 @@ public class ConfigApi {
 
     /**
      * List Global Submit Requirements
-     * Lists the globally defined submit requirements (submit requirements that are added programmatically via the SubmitRequirement extension point).
+     * Lists the globally defined submit requirements (submit requirements that are added programmatically via the SubmitRequirement extension point).  As result a list of submit-requirements as SubmitRequirementInfo entities is returned.  The entries in the list are sorted by submit requirement name.
      * @return ApiResponse&lt;List&lt;SubmitRequirementInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2309,7 +2309,7 @@ public class ConfigApi {
 
     /**
      * List Global Submit Requirements (asynchronously)
-     * Lists the globally defined submit requirements (submit requirements that are added programmatically via the SubmitRequirement extension point).
+     * Lists the globally defined submit requirements (submit requirements that are added programmatically via the SubmitRequirement extension point).  As result a list of submit-requirements as SubmitRequirementInfo entities is returned.  The entries in the list are sorted by submit requirement name.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2396,7 +2396,7 @@ public class ConfigApi {
 
     /**
      * Get Summary
-     * Retrieves a summary of the current server state.
+     * Retrieves a summary of the current server state.  The caller must be a member of a group that is granted the Administrate Server capability.
      * @param jvm  (optional)
      * @return SummaryInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2414,7 +2414,7 @@ public class ConfigApi {
 
     /**
      * Get Summary
-     * Retrieves a summary of the current server state.
+     * Retrieves a summary of the current server state.  The caller must be a member of a group that is granted the Administrate Server capability.
      * @param jvm  (optional)
      * @return ApiResponse&lt;SummaryInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2433,7 +2433,7 @@ public class ConfigApi {
 
     /**
      * Get Summary (asynchronously)
-     * Retrieves a summary of the current server state.
+     * Retrieves a summary of the current server state.  The caller must be a member of a group that is granted the Administrate Server capability.
      * @param jvm  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2521,7 +2521,7 @@ public class ConfigApi {
 
     /**
      * List Tasks
-     * Lists the tasks from the background work queues that the Gerrit daemon is currently performing, or will perform in the near future.
+     * Lists the tasks from the background work queues that the Gerrit daemon is currently performing, or will perform in the near future.  Gerrit contains an internal scheduler, similar to cron, that it uses to queue and dispatch both short and long term tasks.  Tasks that are completed or canceled exit the queue very quickly once they enter this state, but it can be possible to observe tasks in these states.  End-users may see a task only if they can also see the project the task is associated with. Tasks operating on other projects, or that do not have a specific project, are hidden.
      * @param state  (optional)
      * @return List&lt;TaskInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2539,7 +2539,7 @@ public class ConfigApi {
 
     /**
      * List Tasks
-     * Lists the tasks from the background work queues that the Gerrit daemon is currently performing, or will perform in the near future.
+     * Lists the tasks from the background work queues that the Gerrit daemon is currently performing, or will perform in the near future.  Gerrit contains an internal scheduler, similar to cron, that it uses to queue and dispatch both short and long term tasks.  Tasks that are completed or canceled exit the queue very quickly once they enter this state, but it can be possible to observe tasks in these states.  End-users may see a task only if they can also see the project the task is associated with. Tasks operating on other projects, or that do not have a specific project, are hidden.
      * @param state  (optional)
      * @return ApiResponse&lt;List&lt;TaskInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2558,7 +2558,7 @@ public class ConfigApi {
 
     /**
      * List Tasks (asynchronously)
-     * Lists the tasks from the background work queues that the Gerrit daemon is currently performing, or will perform in the near future.
+     * Lists the tasks from the background work queues that the Gerrit daemon is currently performing, or will perform in the near future.  Gerrit contains an internal scheduler, similar to cron, that it uses to queue and dispatch both short and long term tasks.  Tasks that are completed or canceled exit the queue very quickly once they enter this state, but it can be possible to observe tasks in these states.  End-users may see a task only if they can also see the project the task is associated with. Tasks operating on other projects, or that do not have a specific project, are hidden.
      * @param state  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2648,7 +2648,7 @@ public class ConfigApi {
 
     /**
      * Get Task
-     * Retrieves a task from the background work queue that the Gerrit daemon is currently performing, or will perform in the near future.
+     * Retrieves a task from the background work queue that the Gerrit daemon is currently performing, or will perform in the near future.  End-users may see a task only if they can also see the project the task is associated with. Tasks operating on other projects, or that do not have a specific project, are hidden.
      * @param taskId  (required)
      * @return TaskInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2666,7 +2666,7 @@ public class ConfigApi {
 
     /**
      * Get Task
-     * Retrieves a task from the background work queue that the Gerrit daemon is currently performing, or will perform in the near future.
+     * Retrieves a task from the background work queue that the Gerrit daemon is currently performing, or will perform in the near future.  End-users may see a task only if they can also see the project the task is associated with. Tasks operating on other projects, or that do not have a specific project, are hidden.
      * @param taskId  (required)
      * @return ApiResponse&lt;TaskInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2685,7 +2685,7 @@ public class ConfigApi {
 
     /**
      * Get Task (asynchronously)
-     * Retrieves a task from the background work queue that the Gerrit daemon is currently performing, or will perform in the near future.
+     * Retrieves a task from the background work queue that the Gerrit daemon is currently performing, or will perform in the near future.  End-users may see a task only if they can also see the project the task is associated with. Tasks operating on other projects, or that do not have a specific project, are hidden.
      * @param taskId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3263,7 +3263,7 @@ public class ConfigApi {
 
     /**
      * Check Consistency
-     * Runs consistency checks and returns detected problems.
+     * Runs consistency checks and returns detected problems.  Input for the consistency checks that should be run must be provided in the request body inside a ConsistencyCheckInput entity.
      * @param consistencyCheckInput  (optional)
      * @return ConsistencyCheckInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3281,7 +3281,7 @@ public class ConfigApi {
 
     /**
      * Check Consistency
-     * Runs consistency checks and returns detected problems.
+     * Runs consistency checks and returns detected problems.  Input for the consistency checks that should be run must be provided in the request body inside a ConsistencyCheckInput entity.
      * @param consistencyCheckInput  (optional)
      * @return ApiResponse&lt;ConsistencyCheckInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3300,7 +3300,7 @@ public class ConfigApi {
 
     /**
      * Check Consistency (asynchronously)
-     * Runs consistency checks and returns detected problems.
+     * Runs consistency checks and returns detected problems.  Input for the consistency checks that should be run must be provided in the request body inside a ConsistencyCheckInput entity.
      * @param consistencyCheckInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3383,7 +3383,7 @@ public class ConfigApi {
 
     /**
      * Cleanup of already published draft comments
-     * This endpoint allows Gerrit administrators to cleanup already published draft comments that were not deleted.
+     * This endpoint allows Gerrit administrators to cleanup already published draft comments that were not deleted.  This cleanup task will run asynchronously.
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -3400,7 +3400,7 @@ public class ConfigApi {
 
     /**
      * Cleanup of already published draft comments
-     * This endpoint allows Gerrit administrators to cleanup already published draft comments that were not deleted.
+     * This endpoint allows Gerrit administrators to cleanup already published draft comments that were not deleted.  This cleanup task will run asynchronously.
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -3418,7 +3418,7 @@ public class ConfigApi {
 
     /**
      * Cleanup of already published draft comments (asynchronously)
-     * This endpoint allows Gerrit administrators to cleanup already published draft comments that were not deleted.
+     * This endpoint allows Gerrit administrators to cleanup already published draft comments that were not deleted.  This cleanup task will run asynchronously.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -3624,7 +3624,7 @@ public class ConfigApi {
 
     /**
      * Index a set of changes
-     * This endpoint allows Gerrit admins to index a set of changes with one request by providing a IndexChangesInput entity.
+     * This endpoint allows Gerrit admins to index a set of changes with one request by providing a IndexChangesInput entity.  Using this endpoint Gerrit admins can also index change(s) which are not visible to them.  [NOTE] When &#x60;delete_missing&#x60; is set to &#x60;true&#x60;, only Change-IDs in the format project~changeNumber are accepted. Changes to be reindexed which are missing in NoteDb will be deleted in the index. If any of the Change-IDs are in an incorrect format, the server will return a 400 - Bad Request, and none of the operations will be executed.
      * @param indexChangesInput  (optional)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3642,7 +3642,7 @@ public class ConfigApi {
 
     /**
      * Index a set of changes
-     * This endpoint allows Gerrit admins to index a set of changes with one request by providing a IndexChangesInput entity.
+     * This endpoint allows Gerrit admins to index a set of changes with one request by providing a IndexChangesInput entity.  Using this endpoint Gerrit admins can also index change(s) which are not visible to them.  [NOTE] When &#x60;delete_missing&#x60; is set to &#x60;true&#x60;, only Change-IDs in the format project~changeNumber are accepted. Changes to be reindexed which are missing in NoteDb will be deleted in the index. If any of the Change-IDs are in an incorrect format, the server will return a 400 - Bad Request, and none of the operations will be executed.
      * @param indexChangesInput  (optional)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3661,7 +3661,7 @@ public class ConfigApi {
 
     /**
      * Index a set of changes (asynchronously)
-     * This endpoint allows Gerrit admins to index a set of changes with one request by providing a IndexChangesInput entity.
+     * This endpoint allows Gerrit admins to index a set of changes with one request by providing a IndexChangesInput entity.  Using this endpoint Gerrit admins can also index change(s) which are not visible to them.  [NOTE] When &#x60;delete_missing&#x60; is set to &#x60;true&#x60;, only Change-IDs in the format project~changeNumber are accepted. Changes to be reindexed which are missing in NoteDb will be deleted in the index. If any of the Change-IDs are in an incorrect format, the server will return a 400 - Bad Request, and none of the operations will be executed.
      * @param indexChangesInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3750,7 +3750,7 @@ public class ConfigApi {
 
     /**
      * Flush Index
-     * Flushes all pending index updates to persistent storage immediately. In contrast to index.name.commitWithin, which schedules index commits, this API forces the flush at call time.
+     * Flushes all pending index updates to persistent storage immediately. In contrast to index.name.commitWithin, which schedules index commits, this API forces the flush at call time.  This endpoint allows administrators to explicitly finalize buffered index updates. While Gerrit normally manages index commits automatically, this endpoint can be used for maintenance or integration workflows that require all pending updates to be durably written.  Returned if the specified index name does not exist.  Returned if the index backend does not support the &#x60;flushAndCommit&#x60; operation.  Returned if an &#x60;IOException&#x60; occurs while flushing or committing index data.
      * @param indexId  (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -3766,7 +3766,7 @@ public class ConfigApi {
 
     /**
      * Flush Index
-     * Flushes all pending index updates to persistent storage immediately. In contrast to index.name.commitWithin, which schedules index commits, this API forces the flush at call time.
+     * Flushes all pending index updates to persistent storage immediately. In contrast to index.name.commitWithin, which schedules index commits, this API forces the flush at call time.  This endpoint allows administrators to explicitly finalize buffered index updates. While Gerrit normally manages index commits automatically, this endpoint can be used for maintenance or integration workflows that require all pending updates to be durably written.  Returned if the specified index name does not exist.  Returned if the index backend does not support the &#x60;flushAndCommit&#x60; operation.  Returned if an &#x60;IOException&#x60; occurs while flushing or committing index data.
      * @param indexId  (required)
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3784,7 +3784,7 @@ public class ConfigApi {
 
     /**
      * Flush Index (asynchronously)
-     * Flushes all pending index updates to persistent storage immediately. In contrast to index.name.commitWithin, which schedules index commits, this API forces the flush at call time.
+     * Flushes all pending index updates to persistent storage immediately. In contrast to index.name.commitWithin, which schedules index commits, this API forces the flush at call time.  This endpoint allows administrators to explicitly finalize buffered index updates. While Gerrit normally manages index commits automatically, this endpoint can be used for maintenance or integration workflows that require all pending updates to be durably written.  Returned if the specified index name does not exist.  Returned if the index backend does not support the &#x60;flushAndCommit&#x60; operation.  Returned if an &#x60;IOException&#x60; occurs while flushing or committing index data.
      * @param indexId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4159,7 +4159,7 @@ public class ConfigApi {
 
     /**
      * Create Snapshot of one Index Version
-     * This creates a snapshot of one index version of the specified index. The snapshot id may be provided in the request body as a SnapshotIndexVersion.Input entity.
+     * This creates a snapshot of one index version of the specified index. The snapshot &#x60;id&#x60; may be provided in the request body as a SnapshotIndexVersion.Input entity.
      * @param indexId  (required)
      * @param indexVersionId  (required)
      * @param snapshotIndexVersionInput  (optional)
@@ -4179,7 +4179,7 @@ public class ConfigApi {
 
     /**
      * Create Snapshot of one Index Version
-     * This creates a snapshot of one index version of the specified index. The snapshot id may be provided in the request body as a SnapshotIndexVersion.Input entity.
+     * This creates a snapshot of one index version of the specified index. The snapshot &#x60;id&#x60; may be provided in the request body as a SnapshotIndexVersion.Input entity.
      * @param indexId  (required)
      * @param indexVersionId  (required)
      * @param snapshotIndexVersionInput  (optional)
@@ -4200,7 +4200,7 @@ public class ConfigApi {
 
     /**
      * Create Snapshot of one Index Version (asynchronously)
-     * This creates a snapshot of one index version of the specified index. The snapshot id may be provided in the request body as a SnapshotIndexVersion.Input entity.
+     * This creates a snapshot of one index version of the specified index. The snapshot &#x60;id&#x60; may be provided in the request body as a SnapshotIndexVersion.Input entity.
      * @param indexId  (required)
      * @param indexVersionId  (required)
      * @param snapshotIndexVersionInput  (optional)
@@ -4288,7 +4288,7 @@ public class ConfigApi {
 
     /**
      * Migration of HTTP passwords to authentication tokens
-     * This endpoint allows Gerrit administrators to migrate remaining HTTP passwords to authentication tokens. For the user the migration is invisible, i.e. the same credential is still valid.
+     * This endpoint allows Gerrit administrators to migrate remaining HTTP passwords to authentication tokens. For the user the migration is invisible, i.e. the same credential is still valid.  An optional lifetime for the credential can be set in the MigratePasswordsToTokens.Input.  This migration task will run asynchronously.
      * @param migratePasswordsToTokensInput  (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4306,7 +4306,7 @@ public class ConfigApi {
 
     /**
      * Migration of HTTP passwords to authentication tokens
-     * This endpoint allows Gerrit administrators to migrate remaining HTTP passwords to authentication tokens. For the user the migration is invisible, i.e. the same credential is still valid.
+     * This endpoint allows Gerrit administrators to migrate remaining HTTP passwords to authentication tokens. For the user the migration is invisible, i.e. the same credential is still valid.  An optional lifetime for the credential can be set in the MigratePasswordsToTokens.Input.  This migration task will run asynchronously.
      * @param migratePasswordsToTokensInput  (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4325,7 +4325,7 @@ public class ConfigApi {
 
     /**
      * Migration of HTTP passwords to authentication tokens (asynchronously)
-     * This endpoint allows Gerrit administrators to migrate remaining HTTP passwords to authentication tokens. For the user the migration is invisible, i.e. the same credential is still valid.
+     * This endpoint allows Gerrit administrators to migrate remaining HTTP passwords to authentication tokens. For the user the migration is invisible, i.e. the same credential is still valid.  An optional lifetime for the credential can be set in the MigratePasswordsToTokens.Input.  This migration task will run asynchronously.
      * @param migratePasswordsToTokensInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4412,7 +4412,7 @@ public class ConfigApi {
 
     /**
      * Apply maximum lifetime to authentication tokens
-     * This endpoint allows Gerrit administrators to apply a shorter maximum lifetime to existing authentication tokens. This is required, when a shorter maximum lifetime is enforced. Changing the configuration will not apply that maximum to existing tokens.
+     * This endpoint allows Gerrit administrators to apply a shorter maximum lifetime to existing authentication tokens. This is required, when a shorter maximum lifetime is enforced. Changing the configuration will not apply that maximum to existing tokens. These have to be adapted using this REST API endpoint.  The new maximum lifetime must be provided in the request body as a ReduceMaxTokenLifetime.Input entity.  This migration task will run asynchronously.
      * @param reduceMaxTokenLifetimeInput  (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4431,7 +4431,7 @@ public class ConfigApi {
 
     /**
      * Apply maximum lifetime to authentication tokens
-     * This endpoint allows Gerrit administrators to apply a shorter maximum lifetime to existing authentication tokens. This is required, when a shorter maximum lifetime is enforced. Changing the configuration will not apply that maximum to existing tokens.
+     * This endpoint allows Gerrit administrators to apply a shorter maximum lifetime to existing authentication tokens. This is required, when a shorter maximum lifetime is enforced. Changing the configuration will not apply that maximum to existing tokens. These have to be adapted using this REST API endpoint.  The new maximum lifetime must be provided in the request body as a ReduceMaxTokenLifetime.Input entity.  This migration task will run asynchronously.
      * @param reduceMaxTokenLifetimeInput  (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4451,7 +4451,7 @@ public class ConfigApi {
 
     /**
      * Apply maximum lifetime to authentication tokens (asynchronously)
-     * This endpoint allows Gerrit administrators to apply a shorter maximum lifetime to existing authentication tokens. This is required, when a shorter maximum lifetime is enforced. Changing the configuration will not apply that maximum to existing tokens.
+     * This endpoint allows Gerrit administrators to apply a shorter maximum lifetime to existing authentication tokens. This is required, when a shorter maximum lifetime is enforced. Changing the configuration will not apply that maximum to existing tokens. These have to be adapted using this REST API endpoint.  The new maximum lifetime must be provided in the request body as a ReduceMaxTokenLifetime.Input entity.  This migration task will run asynchronously.
      * @param reduceMaxTokenLifetimeInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4535,7 +4535,7 @@ public class ConfigApi {
 
     /**
      * Reload Config
-     * Reloads the gerrit.config configuration.
+     * Reloads the gerrit.config configuration.  Not all configuration value can be picked up by this command. Which config sections and values that are supported is documented here: Configuration  _The output shows only modified config values that are picked up by Gerrit and applied._  If a config entry is added or removed from gerrit.config, but still brings no effect due to a matching default value, no output for this entry is shown.
      * @return Map&lt;String, List&lt;ConfigUpdateEntryInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -4552,7 +4552,7 @@ public class ConfigApi {
 
     /**
      * Reload Config
-     * Reloads the gerrit.config configuration.
+     * Reloads the gerrit.config configuration.  Not all configuration value can be picked up by this command. Which config sections and values that are supported is documented here: Configuration  _The output shows only modified config values that are picked up by Gerrit and applied._  If a config entry is added or removed from gerrit.config, but still brings no effect due to a matching default value, no output for this entry is shown.
      * @return ApiResponse&lt;Map&lt;String, List&lt;ConfigUpdateEntryInfo&gt;&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -4570,7 +4570,7 @@ public class ConfigApi {
 
     /**
      * Reload Config (asynchronously)
-     * Reloads the gerrit.config configuration.
+     * Reloads the gerrit.config configuration.  Not all configuration value can be picked up by this command. Which config sections and values that are supported is documented here: Configuration  _The output shows only modified config values that are picked up by Gerrit and applied._  If a config entry is added or removed from gerrit.config, but still brings no effect due to a matching default value, no output for this entry is shown.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -4655,7 +4655,7 @@ public class ConfigApi {
 
     /**
      * Create Snapshot of All Indexes
-     * This creates a snapshot of all write index versions. The snapshot id may be provided in the request body as a SnapshotIndexes.Input entity.
+     * This creates a snapshot of all write index versions. The snapshot &#x60;id&#x60; may be provided in the request body as a SnapshotIndexes.Input entity.
      * @param snapshotIndexesInput  (optional)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4673,7 +4673,7 @@ public class ConfigApi {
 
     /**
      * Create Snapshot of All Indexes
-     * This creates a snapshot of all write index versions. The snapshot id may be provided in the request body as a SnapshotIndexes.Input entity.
+     * This creates a snapshot of all write index versions. The snapshot &#x60;id&#x60; may be provided in the request body as a SnapshotIndexes.Input entity.
      * @param snapshotIndexesInput  (optional)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4692,7 +4692,7 @@ public class ConfigApi {
 
     /**
      * Create Snapshot of All Indexes (asynchronously)
-     * This creates a snapshot of all write index versions. The snapshot id may be provided in the request body as a SnapshotIndexes.Input entity.
+     * This creates a snapshot of all write index versions. The snapshot &#x60;id&#x60; may be provided in the request body as a SnapshotIndexes.Input entity.
      * @param snapshotIndexesInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4777,7 +4777,7 @@ public class ConfigApi {
 
     /**
      * Confirm Email
-     * Confirms that the user owns an email address.
+     * Confirms that the user owns an email address.  The email token must be provided in the request body inside an EmailConfirmationInput entity.  The response is \&quot;&#x60;204 No Content&#x60;\&quot;.  If the token is invalid or if it&#39;s the token of another user the request fails and the response is \&quot;&#x60;422 Unprocessable Entity&#x60;\&quot;.
      * @param confirmEmailInput  (optional)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -4793,7 +4793,7 @@ public class ConfigApi {
 
     /**
      * Confirm Email
-     * Confirms that the user owns an email address.
+     * Confirms that the user owns an email address.  The email token must be provided in the request body inside an EmailConfirmationInput entity.  The response is \&quot;&#x60;204 No Content&#x60;\&quot;.  If the token is invalid or if it&#39;s the token of another user the request fails and the response is \&quot;&#x60;422 Unprocessable Entity&#x60;\&quot;.
      * @param confirmEmailInput  (optional)
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4811,7 +4811,7 @@ public class ConfigApi {
 
     /**
      * Confirm Email (asynchronously)
-     * Confirms that the user owns an email address.
+     * Confirms that the user owns an email address.  The email token must be provided in the request body inside an EmailConfirmationInput entity.  The response is \&quot;&#x60;204 No Content&#x60;\&quot;.  If the token is invalid or if it&#39;s the token of another user the request fails and the response is \&quot;&#x60;422 Unprocessable Entity&#x60;\&quot;.
      * @param confirmEmailInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4895,7 +4895,7 @@ public class ConfigApi {
 
     /**
      * Set Default User Preferences
-     * Sets the default user preferences for the server.
+     * Sets the default user preferences for the server.  The new user preferences must be provided in the request body as a PreferencesInput entity.  To be allowed to set default preferences, a user must be a member of a group that is granted the Administrate Server capability.
      * @param generalPreferencesInfo  (optional)
      * @return GeneralPreferencesInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4913,7 +4913,7 @@ public class ConfigApi {
 
     /**
      * Set Default User Preferences
-     * Sets the default user preferences for the server.
+     * Sets the default user preferences for the server.  The new user preferences must be provided in the request body as a PreferencesInput entity.  To be allowed to set default preferences, a user must be a member of a group that is granted the Administrate Server capability.
      * @param generalPreferencesInfo  (optional)
      * @return ApiResponse&lt;GeneralPreferencesInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4932,7 +4932,7 @@ public class ConfigApi {
 
     /**
      * Set Default User Preferences (asynchronously)
-     * Sets the default user preferences for the server.
+     * Sets the default user preferences for the server.  The new user preferences must be provided in the request body as a PreferencesInput entity.  To be allowed to set default preferences, a user must be a member of a group that is granted the Administrate Server capability.
      * @param generalPreferencesInfo  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -5017,7 +5017,7 @@ public class ConfigApi {
 
     /**
      * Set Default Diff Preferences
-     * Sets the default diff preferences for the server.
+     * Sets the default diff preferences for the server.  The new diff preferences must be provided in the request body as a DiffPreferencesInput entity.  To be allowed to set default diff preferences, a user must be a member of a group that is granted the Administrate Server capability.
      * @param diffPreferencesInfo  (optional)
      * @return DiffPreferencesInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5035,7 +5035,7 @@ public class ConfigApi {
 
     /**
      * Set Default Diff Preferences
-     * Sets the default diff preferences for the server.
+     * Sets the default diff preferences for the server.  The new diff preferences must be provided in the request body as a DiffPreferencesInput entity.  To be allowed to set default diff preferences, a user must be a member of a group that is granted the Administrate Server capability.
      * @param diffPreferencesInfo  (optional)
      * @return ApiResponse&lt;DiffPreferencesInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5054,7 +5054,7 @@ public class ConfigApi {
 
     /**
      * Set Default Diff Preferences (asynchronously)
-     * Sets the default diff preferences for the server.
+     * Sets the default diff preferences for the server.  The new diff preferences must be provided in the request body as a DiffPreferencesInput entity.  To be allowed to set default diff preferences, a user must be a member of a group that is granted the Administrate Server capability.
      * @param diffPreferencesInfo  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -5139,7 +5139,7 @@ public class ConfigApi {
 
     /**
      * Set Default Edit Preferences
-     * Sets the default edit preferences for the server.
+     * Sets the default edit preferences for the server.  The new edit preferences must be provided in the request body as a EditPreferencesInput entity.  To be allowed to set default edit preferences, a user must be a member of a group that is granted the Administrate Server capability.
      * @param editPreferencesInfo  (optional)
      * @return EditPreferencesInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5157,7 +5157,7 @@ public class ConfigApi {
 
     /**
      * Set Default Edit Preferences
-     * Sets the default edit preferences for the server.
+     * Sets the default edit preferences for the server.  The new edit preferences must be provided in the request body as a EditPreferencesInput entity.  To be allowed to set default edit preferences, a user must be a member of a group that is granted the Administrate Server capability.
      * @param editPreferencesInfo  (optional)
      * @return ApiResponse&lt;EditPreferencesInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5176,7 +5176,7 @@ public class ConfigApi {
 
     /**
      * Set Default Edit Preferences (asynchronously)
-     * Sets the default edit preferences for the server.
+     * Sets the default edit preferences for the server.  The new edit preferences must be provided in the request body as a EditPreferencesInput entity.  To be allowed to set default edit preferences, a user must be a member of a group that is granted the Administrate Server capability.
      * @param editPreferencesInfo  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

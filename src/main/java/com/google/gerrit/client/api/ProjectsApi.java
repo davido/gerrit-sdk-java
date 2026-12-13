@@ -328,7 +328,7 @@ public class ProjectsApi {
 
     /**
      * Delete Dashboard
-     * Deletes a project dashboard.
+     * Deletes a project dashboard.  Currently only supported for the &#x60;default&#x60; dashboard.  The request body does not need to include a DashboardInput entity if no commit message is specified.  Please note that some proxies prohibit request bodies for DELETE requests.
      * @param projectId  (required)
      * @param dashboardId  (required)
      * @return DashboardInfo
@@ -347,7 +347,7 @@ public class ProjectsApi {
 
     /**
      * Delete Dashboard
-     * Deletes a project dashboard.
+     * Deletes a project dashboard.  Currently only supported for the &#x60;default&#x60; dashboard.  The request body does not need to include a DashboardInput entity if no commit message is specified.  Please note that some proxies prohibit request bodies for DELETE requests.
      * @param projectId  (required)
      * @param dashboardId  (required)
      * @return ApiResponse&lt;DashboardInfo&gt;
@@ -367,7 +367,7 @@ public class ProjectsApi {
 
     /**
      * Delete Dashboard (asynchronously)
-     * Deletes a project dashboard.
+     * Deletes a project dashboard.  Currently only supported for the &#x60;default&#x60; dashboard.  The request body does not need to include a DashboardInput entity if no commit message is specified.  Please note that some proxies prohibit request bodies for DELETE requests.
      * @param projectId  (required)
      * @param dashboardId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -595,7 +595,7 @@ public class ProjectsApi {
 
     /**
      * Delete Label
-     * Deletes the definition of a label that is defined in this project.
+     * Deletes the definition of a label that is defined in this project.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  The request body does not need to include a DeleteLabelInput entity if no commit message is specified.
      * @param projectId  (required)
      * @param labelId  (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -612,7 +612,7 @@ public class ProjectsApi {
 
     /**
      * Delete Label
-     * Deletes the definition of a label that is defined in this project.
+     * Deletes the definition of a label that is defined in this project.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  The request body does not need to include a DeleteLabelInput entity if no commit message is specified.
      * @param projectId  (required)
      * @param labelId  (required)
      * @return ApiResponse&lt;Void&gt;
@@ -631,7 +631,7 @@ public class ProjectsApi {
 
     /**
      * Delete Label (asynchronously)
-     * Deletes the definition of a label that is defined in this project.
+     * Deletes the definition of a label that is defined in this project.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  The request body does not need to include a DeleteLabelInput entity if no commit message is specified.
      * @param projectId  (required)
      * @param labelId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -727,7 +727,7 @@ public class ProjectsApi {
 
     /**
      * Delete Submit Requirement
-     * Deletes the definition of a submit requirement that is defined in this project.
+     * Deletes the definition of a submit requirement that is defined in this project.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project. The request would fail with &#x60;404 Not Found&#x60; if there is no submit requirement with this name for this project.  No request body is needed.
      * @param projectId  (required)
      * @param submitRequirementId  (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -744,7 +744,7 @@ public class ProjectsApi {
 
     /**
      * Delete Submit Requirement
-     * Deletes the definition of a submit requirement that is defined in this project.
+     * Deletes the definition of a submit requirement that is defined in this project.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project. The request would fail with &#x60;404 Not Found&#x60; if there is no submit requirement with this name for this project.  No request body is needed.
      * @param projectId  (required)
      * @param submitRequirementId  (required)
      * @return ApiResponse&lt;Void&gt;
@@ -763,7 +763,7 @@ public class ProjectsApi {
 
     /**
      * Delete Submit Requirement (asynchronously)
-     * Deletes the definition of a submit requirement that is defined in this project.
+     * Deletes the definition of a submit requirement that is defined in this project.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project. The request would fail with &#x60;404 Not Found&#x60; if there is no submit requirement with this name for this project.  No request body is needed.
      * @param projectId  (required)
      * @param submitRequirementId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1048,7 +1048,7 @@ public class ProjectsApi {
 
     /**
      * List projects
-     * Lists the projects accessible by the caller, optionally filtered by prefix, regex, or substring.
+     * Lists the projects accessible by the caller. This is the same as using the ls-projects command over SSH, and accepts the same options as query parameters.  As result a map is returned that maps the project names to ProjectInfo entries. The entries in the map are sorted by project name.
      * @param all  (optional)
      * @param description  (optional)
      * @param format  (optional)
@@ -1079,7 +1079,7 @@ public class ProjectsApi {
 
     /**
      * List projects
-     * Lists the projects accessible by the caller, optionally filtered by prefix, regex, or substring.
+     * Lists the projects accessible by the caller. This is the same as using the ls-projects command over SSH, and accepts the same options as query parameters.  As result a map is returned that maps the project names to ProjectInfo entries. The entries in the map are sorted by project name.
      * @param all  (optional)
      * @param description  (optional)
      * @param format  (optional)
@@ -1111,7 +1111,7 @@ public class ProjectsApi {
 
     /**
      * List projects (asynchronously)
-     * Lists the projects accessible by the caller, optionally filtered by prefix, regex, or substring.
+     * Lists the projects accessible by the caller. This is the same as using the ls-projects command over SSH, and accepts the same options as query parameters.  As result a map is returned that maps the project names to ProjectInfo entries. The entries in the map are sorted by project name.
      * @param all  (optional)
      * @param description  (optional)
      * @param format  (optional)
@@ -1214,7 +1214,7 @@ public class ProjectsApi {
 
     /**
      * Get project
-     * Retrieves a single project as a ProjectInfo entity.
+     * Retrieves a project.
      * @param projectId  (required)
      * @return ProjectInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1232,7 +1232,7 @@ public class ProjectsApi {
 
     /**
      * Get project
-     * Retrieves a single project as a ProjectInfo entity.
+     * Retrieves a project.
      * @param projectId  (required)
      * @return ApiResponse&lt;ProjectInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1251,7 +1251,7 @@ public class ProjectsApi {
 
     /**
      * Get project (asynchronously)
-     * Retrieves a single project as a ProjectInfo entity.
+     * Retrieves a project.
      * @param projectId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1341,7 +1341,7 @@ public class ProjectsApi {
 
     /**
      * List Access Rights for Project
-     * Lists the access rights for a single project.
+     * Lists the access rights for a single project.  As result a ProjectAccessInfo entity is returned.
      * @param projectId  (required)
      * @return ProjectAccessInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1359,7 +1359,7 @@ public class ProjectsApi {
 
     /**
      * List Access Rights for Project
-     * Lists the access rights for a single project.
+     * Lists the access rights for a single project.  As result a ProjectAccessInfo entity is returned.
      * @param projectId  (required)
      * @return ApiResponse&lt;ProjectAccessInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1378,7 +1378,7 @@ public class ProjectsApi {
 
     /**
      * List Access Rights for Project (asynchronously)
-     * Lists the access rights for a single project.
+     * Lists the access rights for a single project.  As result a ProjectAccessInfo entity is returned.
      * @param projectId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1493,7 +1493,7 @@ public class ProjectsApi {
 
     /**
      * List branches
-     * Lists the branches of a project as BranchInfo entities.
+     * List the branches of a project.  As result a list of BranchInfo entries is returned.  If the &#x60;limit&#x60; parameter was set and the number of branches is larger than the &#x60;limit&#x60;, the response header &#x60;X-GERRIT-NEXT-PAGE-TOKEN&#x60; will be set. Clients can pass this token with subsequent requests (using the &#x60;next-page-token&#x60; request parameter) for pagination to skip over previous results.  Next-page-token(t):: Skips over previous results. Cannot be set simultaneously with the &#x60;Skip&#x60; parameter, and also must be set to an exact token received by the server in a previous call, otherwise the request would fail with &#x60;400 Bad Request&#x60;.
      * @param projectId  (required)
      * @param limit  (optional)
      * @param match  (optional)
@@ -1516,7 +1516,7 @@ public class ProjectsApi {
 
     /**
      * List branches
-     * Lists the branches of a project as BranchInfo entities.
+     * List the branches of a project.  As result a list of BranchInfo entries is returned.  If the &#x60;limit&#x60; parameter was set and the number of branches is larger than the &#x60;limit&#x60;, the response header &#x60;X-GERRIT-NEXT-PAGE-TOKEN&#x60; will be set. Clients can pass this token with subsequent requests (using the &#x60;next-page-token&#x60; request parameter) for pagination to skip over previous results.  Next-page-token(t):: Skips over previous results. Cannot be set simultaneously with the &#x60;Skip&#x60; parameter, and also must be set to an exact token received by the server in a previous call, otherwise the request would fail with &#x60;400 Bad Request&#x60;.
      * @param projectId  (required)
      * @param limit  (optional)
      * @param match  (optional)
@@ -1540,7 +1540,7 @@ public class ProjectsApi {
 
     /**
      * List branches (asynchronously)
-     * Lists the branches of a project as BranchInfo entities.
+     * List the branches of a project.  As result a list of BranchInfo entries is returned.  If the &#x60;limit&#x60; parameter was set and the number of branches is larger than the &#x60;limit&#x60;, the response header &#x60;X-GERRIT-NEXT-PAGE-TOKEN&#x60; will be set. Clients can pass this token with subsequent requests (using the &#x60;next-page-token&#x60; request parameter) for pagination to skip over previous results.  Next-page-token(t):: Skips over previous results. Cannot be set simultaneously with the &#x60;Skip&#x60; parameter, and also must be set to an exact token received by the server in a previous call, otherwise the request would fail with &#x60;400 Bad Request&#x60;.
      * @param projectId  (required)
      * @param limit  (optional)
      * @param match  (optional)
@@ -1948,7 +1948,7 @@ public class ProjectsApi {
 
     /**
      * Get Diff for File
-     * Gets the diff for a single file between two commits. The base query parameter is required (same as Diff Between Commits).
+     * Gets the diff for a single file between two commits. The &#x60;base&#x60; query parameter is required (same as &lt;&lt;diff-commits,Diff Between Commits&gt;&gt;).  The response format is identical to the Get Diff endpoint for changes.  &#x60;IGNORE_TRAILING&#x60;, &#x60;IGNORE_LEADING_AND_TRAILING&#x60; (default), and &#x60;IGNORE_ALL&#x60;.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param fileId  (required)
@@ -1971,7 +1971,7 @@ public class ProjectsApi {
 
     /**
      * Get Diff for File
-     * Gets the diff for a single file between two commits. The base query parameter is required (same as Diff Between Commits).
+     * Gets the diff for a single file between two commits. The &#x60;base&#x60; query parameter is required (same as &lt;&lt;diff-commits,Diff Between Commits&gt;&gt;).  The response format is identical to the Get Diff endpoint for changes.  &#x60;IGNORE_TRAILING&#x60;, &#x60;IGNORE_LEADING_AND_TRAILING&#x60; (default), and &#x60;IGNORE_ALL&#x60;.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param fileId  (required)
@@ -1995,7 +1995,7 @@ public class ProjectsApi {
 
     /**
      * Get Diff for File (asynchronously)
-     * Gets the diff for a single file between two commits. The base query parameter is required (same as Diff Between Commits).
+     * Gets the diff for a single file between two commits. The &#x60;base&#x60; query parameter is required (same as &lt;&lt;diff-commits,Diff Between Commits&gt;&gt;).  The response format is identical to the Get Diff endpoint for changes.  &#x60;IGNORE_TRAILING&#x60;, &#x60;IGNORE_LEADING_AND_TRAILING&#x60; (default), and &#x60;IGNORE_ALL&#x60;.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param fileId  (required)
@@ -2112,7 +2112,7 @@ public class ProjectsApi {
 
     /**
      * Get Mergeable Information
-     * Gets whether the source is mergeable with the target branch.
+     * Gets whether the source is mergeable with the target branch.  The &#x60;source&#x60; query parameter is required, which can be anything that could be resolved to a commit, and is visible to the caller. See examples of the &#x60;source&#x60; attribute in MergeInput.  Also takes an optional parameter &#x60;strategy&#x60;, which can be &#x60;recursive&#x60;, &#x60;resolve&#x60;, &#x60;simple-two-way-in-core&#x60;, &#x60;ours&#x60; or &#x60;theirs&#x60;, default will use project settings.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param source  (required)
@@ -2133,7 +2133,7 @@ public class ProjectsApi {
 
     /**
      * Get Mergeable Information
-     * Gets whether the source is mergeable with the target branch.
+     * Gets whether the source is mergeable with the target branch.  The &#x60;source&#x60; query parameter is required, which can be anything that could be resolved to a commit, and is visible to the caller. See examples of the &#x60;source&#x60; attribute in MergeInput.  Also takes an optional parameter &#x60;strategy&#x60;, which can be &#x60;recursive&#x60;, &#x60;resolve&#x60;, &#x60;simple-two-way-in-core&#x60;, &#x60;ours&#x60; or &#x60;theirs&#x60;, default will use project settings.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param source  (required)
@@ -2155,7 +2155,7 @@ public class ProjectsApi {
 
     /**
      * Get Mergeable Information (asynchronously)
-     * Gets whether the source is mergeable with the target branch.
+     * Gets whether the source is mergeable with the target branch.  The &#x60;source&#x60; query parameter is required, which can be anything that could be resolved to a commit, and is visible to the caller. See examples of the &#x60;source&#x60; attribute in MergeInput.  Also takes an optional parameter &#x60;strategy&#x60;, which can be &#x60;recursive&#x60;, &#x60;resolve&#x60;, &#x60;simple-two-way-in-core&#x60;, &#x60;ours&#x60; or &#x60;theirs&#x60;, default will use project settings.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param source  (required)
@@ -2270,7 +2270,7 @@ public class ProjectsApi {
 
     /**
      * Get Reflog
-     * Gets the reflog of a certain branch.
+     * Gets the reflog of a certain branch.  The caller must be project owner.  The get reflog endpoint also accepts a limit integer in the &#x60;n&#x60; parameter. This limits the results to show the last &#x60;n&#x60; reflog entries.  Query the last 25 reflog entries.  The reflog can also be filtered by timestamp by specifying the &#x60;from&#x60; and &#x60;to&#x60; parameters. The timestamp for &#x60;from&#x60; and &#x60;to&#x60; must be given as UTC in the following format: &#x60;yyyyMMdd_HHmm&#x60;.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param from  (optional)
@@ -2292,7 +2292,7 @@ public class ProjectsApi {
 
     /**
      * Get Reflog
-     * Gets the reflog of a certain branch.
+     * Gets the reflog of a certain branch.  The caller must be project owner.  The get reflog endpoint also accepts a limit integer in the &#x60;n&#x60; parameter. This limits the results to show the last &#x60;n&#x60; reflog entries.  Query the last 25 reflog entries.  The reflog can also be filtered by timestamp by specifying the &#x60;from&#x60; and &#x60;to&#x60; parameters. The timestamp for &#x60;from&#x60; and &#x60;to&#x60; must be given as UTC in the following format: &#x60;yyyyMMdd_HHmm&#x60;.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param from  (optional)
@@ -2315,7 +2315,7 @@ public class ProjectsApi {
 
     /**
      * Get Reflog (asynchronously)
-     * Gets the reflog of a certain branch.
+     * Gets the reflog of a certain branch.  The caller must be project owner.  The get reflog endpoint also accepts a limit integer in the &#x60;n&#x60; parameter. This limits the results to show the last &#x60;n&#x60; reflog entries.  Query the last 25 reflog entries.  The reflog can also be filtered by timestamp by specifying the &#x60;from&#x60; and &#x60;to&#x60; parameters. The timestamp for &#x60;from&#x60; and &#x60;to&#x60; must be given as UTC in the following format: &#x60;yyyyMMdd_HHmm&#x60;.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param from  (optional)
@@ -2436,7 +2436,7 @@ public class ProjectsApi {
 
     /**
      * Suggest Reviewers
-     * Suggest the reviewers for a given query q and result limit n. If result limit is not passed, then the default 10 is used.
+     * Suggest the reviewers for a given query &#x60;q&#x60; and result limit &#x60;n&#x60;. If result limit is not passed, then the default 10 is used.  This REST endpoint only suggests accounts that
      * @param projectId  (required)
      * @param branchId  (required)
      * @param excludeGroups  (optional)
@@ -2459,7 +2459,7 @@ public class ProjectsApi {
 
     /**
      * Suggest Reviewers
-     * Suggest the reviewers for a given query q and result limit n. If result limit is not passed, then the default 10 is used.
+     * Suggest the reviewers for a given query &#x60;q&#x60; and result limit &#x60;n&#x60;. If result limit is not passed, then the default 10 is used.  This REST endpoint only suggests accounts that
      * @param projectId  (required)
      * @param branchId  (required)
      * @param excludeGroups  (optional)
@@ -2483,7 +2483,7 @@ public class ProjectsApi {
 
     /**
      * Suggest Reviewers (asynchronously)
-     * Suggest the reviewers for a given query q and result limit n. If result limit is not passed, then the default 10 is used.
+     * Suggest the reviewers for a given query &#x60;q&#x60; and result limit &#x60;n&#x60;. If result limit is not passed, then the default 10 is used.  This REST endpoint only suggests accounts that
      * @param projectId  (required)
      * @param branchId  (required)
      * @param excludeGroups  (optional)
@@ -2730,7 +2730,7 @@ public class ProjectsApi {
 
     /**
      * Check Access
-     * This command runs access checks for other users. This requires the View Access global capability.
+     * This command runs access checks for other users. This requires the View Access global capability.  The result is a AccessCheckInfo entity detailing the access of the given user for the given project, project-ref, or project-permission-ref combination.
      * @param projectId  (required)
      * @param account  (optional)
      * @param perm  (optional)
@@ -2751,7 +2751,7 @@ public class ProjectsApi {
 
     /**
      * Check Access
-     * This command runs access checks for other users. This requires the View Access global capability.
+     * This command runs access checks for other users. This requires the View Access global capability.  The result is a AccessCheckInfo entity detailing the access of the given user for the given project, project-ref, or project-permission-ref combination.
      * @param projectId  (required)
      * @param account  (optional)
      * @param perm  (optional)
@@ -2773,7 +2773,7 @@ public class ProjectsApi {
 
     /**
      * Check Access (asynchronously)
-     * This command runs access checks for other users. This requires the View Access global capability.
+     * This command runs access checks for other users. This requires the View Access global capability.  The result is a AccessCheckInfo entity detailing the access of the given user for the given project, project-ref, or project-permission-ref combination.
      * @param projectId  (required)
      * @param account  (optional)
      * @param perm  (optional)
@@ -3021,7 +3021,7 @@ public class ProjectsApi {
 
     /**
      * Get Child Project
-     * Retrieves a child project. If a non-direct child project should be retrieved the parameter recursive must be set.
+     * Retrieves a child project. If a non-direct child project should be retrieved the parameter &#x60;recursive&#x60; must be set.
      * @param projectId  (required)
      * @param childProjectId  (required)
      * @param recursive  (optional)
@@ -3041,7 +3041,7 @@ public class ProjectsApi {
 
     /**
      * Get Child Project
-     * Retrieves a child project. If a non-direct child project should be retrieved the parameter recursive must be set.
+     * Retrieves a child project. If a non-direct child project should be retrieved the parameter &#x60;recursive&#x60; must be set.
      * @param projectId  (required)
      * @param childProjectId  (required)
      * @param recursive  (optional)
@@ -3062,7 +3062,7 @@ public class ProjectsApi {
 
     /**
      * Get Child Project (asynchronously)
-     * Retrieves a child project. If a non-direct child project should be retrieved the parameter recursive must be set.
+     * Retrieves a child project. If a non-direct child project should be retrieved the parameter &#x60;recursive&#x60; must be set.
      * @param projectId  (required)
      * @param childProjectId  (required)
      * @param recursive  (optional)
@@ -3161,7 +3161,7 @@ public class ProjectsApi {
 
     /**
      * Get Commit
-     * Retrieves a commit of a project.
+     * Retrieves a commit of a project.  The commit must be visible to the caller.
      * @param projectId  (required)
      * @param commitId  (required)
      * @return CommitInfo
@@ -3180,7 +3180,7 @@ public class ProjectsApi {
 
     /**
      * Get Commit
-     * Retrieves a commit of a project.
+     * Retrieves a commit of a project.  The commit must be visible to the caller.
      * @param projectId  (required)
      * @param commitId  (required)
      * @return ApiResponse&lt;CommitInfo&gt;
@@ -3200,7 +3200,7 @@ public class ProjectsApi {
 
     /**
      * Get Commit (asynchronously)
-     * Retrieves a commit of a project.
+     * Retrieves a commit of a project.  The commit must be visible to the caller.
      * @param projectId  (required)
      * @param commitId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3308,7 +3308,7 @@ public class ProjectsApi {
 
     /**
      * Diff Between Commits
-     * Lists the files that differ between two commits. This is useful for comparing commits across multiple changes (similar to a pull request diff).
+     * Lists the files that differ between two commits. This is useful for comparing commits across multiple changes (similar to a pull request diff).  The &#x60;base&#x60; query parameter is required and must be a 40-character SHA-1 commit ID. The commits must be in an ancestor/descendant relationship. All commits in the path between the base commit and the target commit must be visible to the caller. Private changes that the caller cannot access will result in a 404 error.  The &#x60;name-only&#x60; option is also required; requests without it are rejected with &#x60;400 Bad Request&#x60;.  The response format is identical to the List Files endpoint for changes.
      * @param projectId  (required)
      * @param commitId  (required)
      * @param base  (optional)
@@ -3329,7 +3329,7 @@ public class ProjectsApi {
 
     /**
      * Diff Between Commits
-     * Lists the files that differ between two commits. This is useful for comparing commits across multiple changes (similar to a pull request diff).
+     * Lists the files that differ between two commits. This is useful for comparing commits across multiple changes (similar to a pull request diff).  The &#x60;base&#x60; query parameter is required and must be a 40-character SHA-1 commit ID. The commits must be in an ancestor/descendant relationship. All commits in the path between the base commit and the target commit must be visible to the caller. Private changes that the caller cannot access will result in a 404 error.  The &#x60;name-only&#x60; option is also required; requests without it are rejected with &#x60;400 Bad Request&#x60;.  The response format is identical to the List Files endpoint for changes.
      * @param projectId  (required)
      * @param commitId  (required)
      * @param base  (optional)
@@ -3351,7 +3351,7 @@ public class ProjectsApi {
 
     /**
      * Diff Between Commits (asynchronously)
-     * Lists the files that differ between two commits. This is useful for comparing commits across multiple changes (similar to a pull request diff).
+     * Lists the files that differ between two commits. This is useful for comparing commits across multiple changes (similar to a pull request diff).  The &#x60;base&#x60; query parameter is required and must be a 40-character SHA-1 commit ID. The commits must be in an ancestor/descendant relationship. All commits in the path between the base commit and the target commit must be visible to the caller. Private changes that the caller cannot access will result in a 404 error.  The &#x60;name-only&#x60; option is also required; requests without it are rejected with &#x60;400 Bad Request&#x60;.  The response format is identical to the List Files endpoint for changes.
      * @param projectId  (required)
      * @param commitId  (required)
      * @param base  (optional)
@@ -3456,7 +3456,7 @@ public class ProjectsApi {
 
     /**
      * List Files
-     * Lists the files that were modified, added or deleted in a commit.
+     * Lists the files that were modified, added or deleted in a commit.  The integer-valued request parameter &#x60;parent&#x60; changes the response to return a list of the files which are different in this commit compared to the given parent commit. This is useful for supporting review of merge commits. The value is the 1-based index of the parent&#39;s position in the commit object. If the value 0 is used for &#x60;parent&#x60;, the default base commit will be used, which is the only parent for commits having one parent or the auto-merge commit otherwise.
      * @param projectId  (required)
      * @param commitId  (required)
      * @param parent  (optional)
@@ -3476,7 +3476,7 @@ public class ProjectsApi {
 
     /**
      * List Files
-     * Lists the files that were modified, added or deleted in a commit.
+     * Lists the files that were modified, added or deleted in a commit.  The integer-valued request parameter &#x60;parent&#x60; changes the response to return a list of the files which are different in this commit compared to the given parent commit. This is useful for supporting review of merge commits. The value is the 1-based index of the parent&#39;s position in the commit object. If the value 0 is used for &#x60;parent&#x60;, the default base commit will be used, which is the only parent for commits having one parent or the auto-merge commit otherwise.
      * @param projectId  (required)
      * @param commitId  (required)
      * @param parent  (optional)
@@ -3497,7 +3497,7 @@ public class ProjectsApi {
 
     /**
      * List Files (asynchronously)
-     * Lists the files that were modified, added or deleted in a commit.
+     * Lists the files that were modified, added or deleted in a commit.  The integer-valued request parameter &#x60;parent&#x60; changes the response to return a list of the files which are different in this commit compared to the given parent commit. This is useful for supporting review of merge commits. The value is the 1-based index of the parent&#39;s position in the commit object. If the value 0 is used for &#x60;parent&#x60;, the default base commit will be used, which is the only parent for commits having one parent or the auto-merge commit otherwise.
      * @param projectId  (required)
      * @param commitId  (required)
      * @param parent  (optional)
@@ -3765,7 +3765,7 @@ public class ProjectsApi {
 
     /**
      * Get Diff for File
-     * Gets the diff for a single file between two commits. The base query parameter is required (same as Diff Between Commits).
+     * Gets the diff for a single file between two commits. The &#x60;base&#x60; query parameter is required (same as &lt;&lt;diff-commits,Diff Between Commits&gt;&gt;).  The response format is identical to the Get Diff endpoint for changes.  &#x60;IGNORE_TRAILING&#x60;, &#x60;IGNORE_LEADING_AND_TRAILING&#x60; (default), and &#x60;IGNORE_ALL&#x60;.
      * @param projectId  (required)
      * @param commitId  (required)
      * @param fileId  (required)
@@ -3788,7 +3788,7 @@ public class ProjectsApi {
 
     /**
      * Get Diff for File
-     * Gets the diff for a single file between two commits. The base query parameter is required (same as Diff Between Commits).
+     * Gets the diff for a single file between two commits. The &#x60;base&#x60; query parameter is required (same as &lt;&lt;diff-commits,Diff Between Commits&gt;&gt;).  The response format is identical to the Get Diff endpoint for changes.  &#x60;IGNORE_TRAILING&#x60;, &#x60;IGNORE_LEADING_AND_TRAILING&#x60; (default), and &#x60;IGNORE_ALL&#x60;.
      * @param projectId  (required)
      * @param commitId  (required)
      * @param fileId  (required)
@@ -3812,7 +3812,7 @@ public class ProjectsApi {
 
     /**
      * Get Diff for File (asynchronously)
-     * Gets the diff for a single file between two commits. The base query parameter is required (same as Diff Between Commits).
+     * Gets the diff for a single file between two commits. The &#x60;base&#x60; query parameter is required (same as &lt;&lt;diff-commits,Diff Between Commits&gt;&gt;).  The response format is identical to the Get Diff endpoint for changes.  &#x60;IGNORE_TRAILING&#x60;, &#x60;IGNORE_LEADING_AND_TRAILING&#x60; (default), and &#x60;IGNORE_ALL&#x60;.
      * @param projectId  (required)
      * @param commitId  (required)
      * @param fileId  (required)
@@ -3914,7 +3914,7 @@ public class ProjectsApi {
 
     /**
      * Get Included In
-     * Retrieves the branches and tags in which a change is included. As result an IncludedInInfo entity is returned.
+     * Retrieves the branches and tags in which a change is included. As result an IncludedInInfo entity is returned.  Branches that are not visible to the calling user according to the project&#39;s read permissions are filtered out from the result.
      * @param projectId  (required)
      * @param commitId  (required)
      * @return IncludedInInfo
@@ -3933,7 +3933,7 @@ public class ProjectsApi {
 
     /**
      * Get Included In
-     * Retrieves the branches and tags in which a change is included. As result an IncludedInInfo entity is returned.
+     * Retrieves the branches and tags in which a change is included. As result an IncludedInInfo entity is returned.  Branches that are not visible to the calling user according to the project&#39;s read permissions are filtered out from the result.
      * @param projectId  (required)
      * @param commitId  (required)
      * @return ApiResponse&lt;IncludedInInfo&gt;
@@ -3953,7 +3953,7 @@ public class ProjectsApi {
 
     /**
      * Get Included In (asynchronously)
-     * Retrieves the branches and tags in which a change is included. As result an IncludedInInfo entity is returned.
+     * Retrieves the branches and tags in which a change is included. As result an IncludedInInfo entity is returned.  Branches that are not visible to the calling user according to the project&#39;s read permissions are filtered out from the result.
      * @param projectId  (required)
      * @param commitId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -4064,7 +4064,7 @@ public class ProjectsApi {
 
     /**
      * Get Commits Included In Refs
-     * Gets refs in which the specified commits were merged into. Returns a map of commits to sets of full ref names.
+     * Gets refs in which the specified commits were merged into. Returns a map of commits to sets of full ref names.  One or more &#x60;commit&#x60; query parameters are required and each specifies a commit-id (SHA-1 in 40 digit hex representation). Commits will not be contained in the map if they do not exist or are not reachable from visible, specified refs.  One or more &#x60;ref&#x60; query parameters are required and each specifies a full ref name. Refs which are not visible to the calling user according to the project&#39;s read permissions and refs which do not exist will be filtered out from the result.
      * @param projectId  (required)
      * @param commit  (required)
      * @param ref  (required)
@@ -4084,7 +4084,7 @@ public class ProjectsApi {
 
     /**
      * Get Commits Included In Refs
-     * Gets refs in which the specified commits were merged into. Returns a map of commits to sets of full ref names.
+     * Gets refs in which the specified commits were merged into. Returns a map of commits to sets of full ref names.  One or more &#x60;commit&#x60; query parameters are required and each specifies a commit-id (SHA-1 in 40 digit hex representation). Commits will not be contained in the map if they do not exist or are not reachable from visible, specified refs.  One or more &#x60;ref&#x60; query parameters are required and each specifies a full ref name. Refs which are not visible to the calling user according to the project&#39;s read permissions and refs which do not exist will be filtered out from the result.
      * @param projectId  (required)
      * @param commit  (required)
      * @param ref  (required)
@@ -4105,7 +4105,7 @@ public class ProjectsApi {
 
     /**
      * Get Commits Included In Refs (asynchronously)
-     * Gets refs in which the specified commits were merged into. Returns a map of commits to sets of full ref names.
+     * Gets refs in which the specified commits were merged into. Returns a map of commits to sets of full ref names.  One or more &#x60;commit&#x60; query parameters are required and each specifies a commit-id (SHA-1 in 40 digit hex representation). Commits will not be contained in the map if they do not exist or are not reachable from visible, specified refs.  One or more &#x60;ref&#x60; query parameters are required and each specifies a full ref name. Refs which are not visible to the calling user according to the project&#39;s read permissions and refs which do not exist will be filtered out from the result.
      * @param projectId  (required)
      * @param commit  (required)
      * @param ref  (required)
@@ -4197,7 +4197,7 @@ public class ProjectsApi {
 
     /**
      * Get Config
-     * Gets some configuration information about a project. Note that this config info is not simply the contents of project.config; it generally contains fields that may have been inherited from parent projects.
+     * Gets some configuration information about a project. Note that this config info is not simply the contents of &#x60;project.config&#x60;; it generally contains fields that may have been inherited from parent projects.
      * @param projectId  (required)
      * @return ConfigInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4215,7 +4215,7 @@ public class ProjectsApi {
 
     /**
      * Get Config
-     * Gets some configuration information about a project. Note that this config info is not simply the contents of project.config; it generally contains fields that may have been inherited from parent projects.
+     * Gets some configuration information about a project. Note that this config info is not simply the contents of &#x60;project.config&#x60;; it generally contains fields that may have been inherited from parent projects.
      * @param projectId  (required)
      * @return ApiResponse&lt;ConfigInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4234,7 +4234,7 @@ public class ProjectsApi {
 
     /**
      * Get Config (asynchronously)
-     * Gets some configuration information about a project. Note that this config info is not simply the contents of project.config; it generally contains fields that may have been inherited from parent projects.
+     * Gets some configuration information about a project. Note that this config info is not simply the contents of &#x60;project.config&#x60;; it generally contains fields that may have been inherited from parent projects.
      * @param projectId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4329,7 +4329,7 @@ public class ProjectsApi {
 
     /**
      * List Dashboards
-     * List custom dashboards for a project.
+     * List custom dashboards for a project.  As result a list of DashboardInfo entries is returned.  get::/projects/All-Projects/dashboards/
      * @param projectId  (required)
      * @param inherited  (optional)
      * @return List&lt;Object&gt;
@@ -4348,7 +4348,7 @@ public class ProjectsApi {
 
     /**
      * List Dashboards
-     * List custom dashboards for a project.
+     * List custom dashboards for a project.  As result a list of DashboardInfo entries is returned.  get::/projects/All-Projects/dashboards/
      * @param projectId  (required)
      * @param inherited  (optional)
      * @return ApiResponse&lt;List&lt;Object&gt;&gt;
@@ -4368,7 +4368,7 @@ public class ProjectsApi {
 
     /**
      * List Dashboards (asynchronously)
-     * List custom dashboards for a project.
+     * List custom dashboards for a project.  As result a list of DashboardInfo entries is returned.  get::/projects/All-Projects/dashboards/
      * @param projectId  (required)
      * @param inherited  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -4604,7 +4604,7 @@ public class ProjectsApi {
 
     /**
      * Get Project Description
-     * Retrieves the description of a project.
+     * Retrieves the description of a project.  If the project does not have a description an empty string is returned.
      * @param projectId  (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4622,7 +4622,7 @@ public class ProjectsApi {
 
     /**
      * Get Project Description
-     * Retrieves the description of a project.
+     * Retrieves the description of a project.  If the project does not have a description an empty string is returned.
      * @param projectId  (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4641,7 +4641,7 @@ public class ProjectsApi {
 
     /**
      * Get Project Description (asynchronously)
-     * Retrieves the description of a project.
+     * Retrieves the description of a project.  If the project does not have a description an empty string is returned.
      * @param projectId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4731,7 +4731,7 @@ public class ProjectsApi {
 
     /**
      * Get HEAD
-     * Retrieves for a project the name of the branch to which HEAD points.
+     * Retrieves for a project the name of the branch to which &#x60;HEAD&#x60; points.
      * @param projectId  (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4749,7 +4749,7 @@ public class ProjectsApi {
 
     /**
      * Get HEAD
-     * Retrieves for a project the name of the branch to which HEAD points.
+     * Retrieves for a project the name of the branch to which &#x60;HEAD&#x60; points.
      * @param projectId  (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4768,7 +4768,7 @@ public class ProjectsApi {
 
     /**
      * Get HEAD (asynchronously)
-     * Retrieves for a project the name of the branch to which HEAD points.
+     * Retrieves for a project the name of the branch to which &#x60;HEAD&#x60; points.
      * @param projectId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4868,7 +4868,7 @@ public class ProjectsApi {
 
     /**
      * List Labels
-     * Lists the labels that are defined in this project.
+     * Lists the labels that are defined in this project.  The calling user must have read access to the &#x60;refs/meta/config&#x60; branch of the project.  If the specified ref does not exist, the request will fail with &#x60;409 Conflict&#x60;.
      * @param projectId  (required)
      * @param inherited  (optional)
      * @param voteableOnRef  (optional)
@@ -4888,7 +4888,7 @@ public class ProjectsApi {
 
     /**
      * List Labels
-     * Lists the labels that are defined in this project.
+     * Lists the labels that are defined in this project.  The calling user must have read access to the &#x60;refs/meta/config&#x60; branch of the project.  If the specified ref does not exist, the request will fail with &#x60;409 Conflict&#x60;.
      * @param projectId  (required)
      * @param inherited  (optional)
      * @param voteableOnRef  (optional)
@@ -4909,7 +4909,7 @@ public class ProjectsApi {
 
     /**
      * List Labels (asynchronously)
-     * Lists the labels that are defined in this project.
+     * Lists the labels that are defined in this project.  The calling user must have read access to the &#x60;refs/meta/config&#x60; branch of the project.  If the specified ref does not exist, the request will fail with &#x60;409 Conflict&#x60;.
      * @param projectId  (required)
      * @param inherited  (optional)
      * @param voteableOnRef  (optional)
@@ -5008,7 +5008,7 @@ public class ProjectsApi {
 
     /**
      * Get Label
-     * Retrieves the definition of a label that is defined in this project.
+     * Retrieves the definition of a label that is defined in this project.  The calling user must have read access to the &#x60;refs/meta/config&#x60; branch of the project.
      * @param projectId  (required)
      * @param labelId  (required)
      * @return LabelDefinitionInfo
@@ -5027,7 +5027,7 @@ public class ProjectsApi {
 
     /**
      * Get Label
-     * Retrieves the definition of a label that is defined in this project.
+     * Retrieves the definition of a label that is defined in this project.  The calling user must have read access to the &#x60;refs/meta/config&#x60; branch of the project.
      * @param projectId  (required)
      * @param labelId  (required)
      * @return ApiResponse&lt;LabelDefinitionInfo&gt;
@@ -5047,7 +5047,7 @@ public class ProjectsApi {
 
     /**
      * Get Label (asynchronously)
-     * Retrieves the definition of a label that is defined in this project.
+     * Retrieves the definition of a label that is defined in this project.  The calling user must have read access to the &#x60;refs/meta/config&#x60; branch of the project.
      * @param projectId  (required)
      * @param labelId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -5138,7 +5138,7 @@ public class ProjectsApi {
 
     /**
      * Get Project Parent
-     * Retrieves the name of a project&#39;s parent project. For the All-Projects root project an empty string is returned.
+     * Retrieves the name of a project&#39;s parent project. For the &#x60;All-Projects&#x60; root project an empty string is returned.
      * @param projectId  (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5156,7 +5156,7 @@ public class ProjectsApi {
 
     /**
      * Get Project Parent
-     * Retrieves the name of a project&#39;s parent project. For the All-Projects root project an empty string is returned.
+     * Retrieves the name of a project&#39;s parent project. For the &#x60;All-Projects&#x60; root project an empty string is returned.
      * @param projectId  (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5175,7 +5175,7 @@ public class ProjectsApi {
 
     /**
      * Get Project Parent (asynchronously)
-     * Retrieves the name of a project&#39;s parent project. For the All-Projects root project an empty string is returned.
+     * Retrieves the name of a project&#39;s parent project. For the &#x60;All-Projects&#x60; root project an empty string is returned.
      * @param projectId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -5397,7 +5397,7 @@ public class ProjectsApi {
 
     /**
      * List Submit Requirements
-     * Retrieves a list of all submit requirements for this project. The inherited parameter can be supplied to also list submit requirements from parent projects.
+     * Retrieves a list of all submit requirements for this project. The &#x60;inherited&#x60; parameter can be supplied to also list submit requirements from parent projects.  The calling user must have read access to the &#x60;refs/meta/config&#x60; branch of the project. If the &#x60;inherited&#x60; option is used, the caller must have read access to the &#x60;refs/meta/config&#x60; branch of all parent projects as well.  As response a list of SubmitRequirementInfo entities is returned.
      * @param projectId  (required)
      * @param inherited  (optional)
      * @return List&lt;SubmitRequirementInfo&gt;
@@ -5416,7 +5416,7 @@ public class ProjectsApi {
 
     /**
      * List Submit Requirements
-     * Retrieves a list of all submit requirements for this project. The inherited parameter can be supplied to also list submit requirements from parent projects.
+     * Retrieves a list of all submit requirements for this project. The &#x60;inherited&#x60; parameter can be supplied to also list submit requirements from parent projects.  The calling user must have read access to the &#x60;refs/meta/config&#x60; branch of the project. If the &#x60;inherited&#x60; option is used, the caller must have read access to the &#x60;refs/meta/config&#x60; branch of all parent projects as well.  As response a list of SubmitRequirementInfo entities is returned.
      * @param projectId  (required)
      * @param inherited  (optional)
      * @return ApiResponse&lt;List&lt;SubmitRequirementInfo&gt;&gt;
@@ -5436,7 +5436,7 @@ public class ProjectsApi {
 
     /**
      * List Submit Requirements (asynchronously)
-     * Retrieves a list of all submit requirements for this project. The inherited parameter can be supplied to also list submit requirements from parent projects.
+     * Retrieves a list of all submit requirements for this project. The &#x60;inherited&#x60; parameter can be supplied to also list submit requirements from parent projects.  The calling user must have read access to the &#x60;refs/meta/config&#x60; branch of the project. If the &#x60;inherited&#x60; option is used, the caller must have read access to the &#x60;refs/meta/config&#x60; branch of all parent projects as well.  As response a list of SubmitRequirementInfo entities is returned.
      * @param projectId  (required)
      * @param inherited  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -5534,7 +5534,7 @@ public class ProjectsApi {
 
     /**
      * Get Submit Requirement
-     * Retrieves the definition of a submit requirement that is defined in this project.
+     * Retrieves the definition of a submit requirement that is defined in this project.  The calling user must have read access to the &#x60;refs/meta/config&#x60; branch of the project.
      * @param projectId  (required)
      * @param submitRequirementId  (required)
      * @return SubmitRequirementInfo
@@ -5553,7 +5553,7 @@ public class ProjectsApi {
 
     /**
      * Get Submit Requirement
-     * Retrieves the definition of a submit requirement that is defined in this project.
+     * Retrieves the definition of a submit requirement that is defined in this project.  The calling user must have read access to the &#x60;refs/meta/config&#x60; branch of the project.
      * @param projectId  (required)
      * @param submitRequirementId  (required)
      * @return ApiResponse&lt;SubmitRequirementInfo&gt;
@@ -5573,7 +5573,7 @@ public class ProjectsApi {
 
     /**
      * Get Submit Requirement (asynchronously)
-     * Retrieves the definition of a submit requirement that is defined in this project.
+     * Retrieves the definition of a submit requirement that is defined in this project.  The calling user must have read access to the &#x60;refs/meta/config&#x60; branch of the project.
      * @param projectId  (required)
      * @param submitRequirementId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -5664,7 +5664,7 @@ public class ProjectsApi {
 
     /**
      * Get Submit Requirement Templates
-     * Retrieves submit requirement templates configured in project.config and in its parent projects.
+     * Retrieves submit requirement templates configured in &#x60;project.config&#x60; and in its parent projects.  The calling user must be authenticated and must have read access to the &#x60;refs/meta/config&#x60; branch of the requested project and all its parent projects.  As response a list of SubmitRequirementInfo entities is returned. If no templates are configured, an empty list is returned.
      * @param projectId  (required)
      * @return List&lt;SubmitRequirementInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5682,7 +5682,7 @@ public class ProjectsApi {
 
     /**
      * Get Submit Requirement Templates
-     * Retrieves submit requirement templates configured in project.config and in its parent projects.
+     * Retrieves submit requirement templates configured in &#x60;project.config&#x60; and in its parent projects.  The calling user must be authenticated and must have read access to the &#x60;refs/meta/config&#x60; branch of the requested project and all its parent projects.  As response a list of SubmitRequirementInfo entities is returned. If no templates are configured, an empty list is returned.
      * @param projectId  (required)
      * @return ApiResponse&lt;List&lt;SubmitRequirementInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5701,7 +5701,7 @@ public class ProjectsApi {
 
     /**
      * Get Submit Requirement Templates (asynchronously)
-     * Retrieves submit requirement templates configured in project.config and in its parent projects.
+     * Retrieves submit requirement templates configured in &#x60;project.config&#x60; and in its parent projects.  The calling user must be authenticated and must have read access to the &#x60;refs/meta/config&#x60; branch of the requested project and all its parent projects.  As response a list of SubmitRequirementInfo entities is returned. If no templates are configured, an empty list is returned.
      * @param projectId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -5798,7 +5798,7 @@ public class ProjectsApi {
 
     /**
      * Get Submit Requirement Template
-     * Retrieves a single effective submit requirement template for a project. The returned template may be defined in the project itself or inherited from one of its parent projects.
+     * Retrieves a single effective submit requirement template for a project. The returned template may be defined in the project itself or inherited from one of its parent projects.  The calling user must be authenticated and must have read access to the &#x60;refs/meta/config&#x60; branch of the requested project and all its parent projects.
      * @param projectId  (required)
      * @param submitRequirementTemplateId  (required)
      * @return SubmitRequirementInfo
@@ -5817,7 +5817,7 @@ public class ProjectsApi {
 
     /**
      * Get Submit Requirement Template
-     * Retrieves a single effective submit requirement template for a project. The returned template may be defined in the project itself or inherited from one of its parent projects.
+     * Retrieves a single effective submit requirement template for a project. The returned template may be defined in the project itself or inherited from one of its parent projects.  The calling user must be authenticated and must have read access to the &#x60;refs/meta/config&#x60; branch of the requested project and all its parent projects.
      * @param projectId  (required)
      * @param submitRequirementTemplateId  (required)
      * @return ApiResponse&lt;SubmitRequirementInfo&gt;
@@ -5837,7 +5837,7 @@ public class ProjectsApi {
 
     /**
      * Get Submit Requirement Template (asynchronously)
-     * Retrieves a single effective submit requirement template for a project. The returned template may be defined in the project itself or inherited from one of its parent projects.
+     * Retrieves a single effective submit requirement template for a project. The returned template may be defined in the project itself or inherited from one of its parent projects.  The calling user must be authenticated and must have read access to the &#x60;refs/meta/config&#x60; branch of the requested project and all its parent projects.
      * @param projectId  (required)
      * @param submitRequirementTemplateId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -5958,7 +5958,7 @@ public class ProjectsApi {
 
     /**
      * List Tags
-     * List the tags of a project.
+     * List the tags of a project.  As result a list of TagInfo entries is returned.  Only includes tags under the &#x60;refs/tags/&#x60; namespace.
      * @param projectId  (required)
      * @param descending  (optional)
      * @param limit  (optional)
@@ -5982,7 +5982,7 @@ public class ProjectsApi {
 
     /**
      * List Tags
-     * List the tags of a project.
+     * List the tags of a project.  As result a list of TagInfo entries is returned.  Only includes tags under the &#x60;refs/tags/&#x60; namespace.
      * @param projectId  (required)
      * @param descending  (optional)
      * @param limit  (optional)
@@ -6007,7 +6007,7 @@ public class ProjectsApi {
 
     /**
      * List Tags (asynchronously)
-     * List the tags of a project.
+     * List the tags of a project.  As result a list of TagInfo entries is returned.  Only includes tags under the &#x60;refs/tags/&#x60; namespace.
      * @param projectId  (required)
      * @param descending  (optional)
      * @param limit  (optional)
@@ -6243,7 +6243,7 @@ public class ProjectsApi {
 
     /**
      * Add, Update and Delete Access Rights for Project
-     * Sets access rights for the project using the diff schema provided by ProjectAccessInput. Deductions are used to remove access sections, permissions or permission rules.
+     * Sets access rights for the project using the diff schema provided by ProjectAccessInput. Deductions are used to remove access sections, permissions or permission rules. The backend will remove the entity with the finest granularity in the request, meaning that if an access section without permissions is posted, the access section will be removed; if an access section with a permission but no permission rules is posted, the permission will be removed; if an access section with a permission and a permission rule is posted, the permission rule will be removed.  Additionally, access sections and permissions will be cleaned up after applying the deductions by removing items that have no child elements.  After removals have been applied, additions will be applied.  As result a ProjectAccessInfo entity is returned.
      * @param projectId  (required)
      * @param projectAccessInput  (optional)
      * @return ProjectAccessInfo
@@ -6262,7 +6262,7 @@ public class ProjectsApi {
 
     /**
      * Add, Update and Delete Access Rights for Project
-     * Sets access rights for the project using the diff schema provided by ProjectAccessInput. Deductions are used to remove access sections, permissions or permission rules.
+     * Sets access rights for the project using the diff schema provided by ProjectAccessInput. Deductions are used to remove access sections, permissions or permission rules. The backend will remove the entity with the finest granularity in the request, meaning that if an access section without permissions is posted, the access section will be removed; if an access section with a permission but no permission rules is posted, the permission will be removed; if an access section with a permission and a permission rule is posted, the permission rule will be removed.  Additionally, access sections and permissions will be cleaned up after applying the deductions by removing items that have no child elements.  After removals have been applied, additions will be applied.  As result a ProjectAccessInfo entity is returned.
      * @param projectId  (required)
      * @param projectAccessInput  (optional)
      * @return ApiResponse&lt;ProjectAccessInfo&gt;
@@ -6282,7 +6282,7 @@ public class ProjectsApi {
 
     /**
      * Add, Update and Delete Access Rights for Project (asynchronously)
-     * Sets access rights for the project using the diff schema provided by ProjectAccessInput. Deductions are used to remove access sections, permissions or permission rules.
+     * Sets access rights for the project using the diff schema provided by ProjectAccessInput. Deductions are used to remove access sections, permissions or permission rules. The backend will remove the entity with the finest granularity in the request, meaning that if an access section without permissions is posted, the access section will be removed; if an access section with a permission but no permission rules is posted, the permission will be removed; if an access section with a permission and a permission rule is posted, the permission rule will be removed.  Additionally, access sections and permissions will be cleaned up after applying the deductions by removing items that have no child elements.  After removals have been applied, additions will be applied.  As result a ProjectAccessInfo entity is returned.
      * @param projectId  (required)
      * @param projectAccessInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -6383,7 +6383,7 @@ public class ProjectsApi {
 
     /**
      * Create Commit
-     * Creates a single commit that applies a set of file operations (create/update, delete, rename) directly to the branch, for CI and automation use cases (no clone or multi-step change workflow required).
+     * Creates a single commit that applies a set of file operations (create/update, delete, rename) directly to the branch, for CI and automation use cases (no clone or multi-step change workflow required).  This is a server-side branch update, not a &#x60;git push&#x60;. The caller needs the Push access right (a fast-forward &#x60;UPDATE&#x60;) on a writable, ordinary branch (not &#x60;HEAD&#x60;, a tag, or &#x60;refs/meta/_*&#x60;). Writing to &#x60;HEAD&#x60; is rejected with \&quot;&#x60;405 Method Not Allowed&#x60;\&quot;; the caller must target the branch &#x60;HEAD&#x60; points to instead. Ref-update and commit validators run, including validators contributed by plugins, and validation failures are returned as an error. There is no receive-pack, so push-only policies are not applied: signed-push / push-certificate verification is skipped, and receive-pack object checks such as receive.maxObjectSizeLimit are not enforced. Matching open changes are not auto-closed.  The request body is a CreateCommitInput entity that lists the file operations and the commit message.  The file operations are applied atomically: the request either creates a single commit containing all listed operations and advances the branch to it, or fails without modifying the branch.  If &#x60;base_revision&#x60; is set in the input and the branch no longer points at that commit (for example because of a concurrent update), the request is rejected with \&quot;&#x60;409 Conflict&#x60;\&quot;, so callers can retry without clobbering the other change. A request that would not change the tree is rejected with \&quot;&#x60;400 Bad Request&#x60;\&quot;.  The new commit is authored and committed by the calling user, using the account&#39;s full name and preferred email address. If the account has no preferred email, a generic &#x60;username@host&#x60; identity is used instead. Author and committer timestamps are the server time at which the commit was created. Neither the identities nor the timestamps can be overridden through this endpoint.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param createCommitInput  (optional)
@@ -6403,7 +6403,7 @@ public class ProjectsApi {
 
     /**
      * Create Commit
-     * Creates a single commit that applies a set of file operations (create/update, delete, rename) directly to the branch, for CI and automation use cases (no clone or multi-step change workflow required).
+     * Creates a single commit that applies a set of file operations (create/update, delete, rename) directly to the branch, for CI and automation use cases (no clone or multi-step change workflow required).  This is a server-side branch update, not a &#x60;git push&#x60;. The caller needs the Push access right (a fast-forward &#x60;UPDATE&#x60;) on a writable, ordinary branch (not &#x60;HEAD&#x60;, a tag, or &#x60;refs/meta/_*&#x60;). Writing to &#x60;HEAD&#x60; is rejected with \&quot;&#x60;405 Method Not Allowed&#x60;\&quot;; the caller must target the branch &#x60;HEAD&#x60; points to instead. Ref-update and commit validators run, including validators contributed by plugins, and validation failures are returned as an error. There is no receive-pack, so push-only policies are not applied: signed-push / push-certificate verification is skipped, and receive-pack object checks such as receive.maxObjectSizeLimit are not enforced. Matching open changes are not auto-closed.  The request body is a CreateCommitInput entity that lists the file operations and the commit message.  The file operations are applied atomically: the request either creates a single commit containing all listed operations and advances the branch to it, or fails without modifying the branch.  If &#x60;base_revision&#x60; is set in the input and the branch no longer points at that commit (for example because of a concurrent update), the request is rejected with \&quot;&#x60;409 Conflict&#x60;\&quot;, so callers can retry without clobbering the other change. A request that would not change the tree is rejected with \&quot;&#x60;400 Bad Request&#x60;\&quot;.  The new commit is authored and committed by the calling user, using the account&#39;s full name and preferred email address. If the account has no preferred email, a generic &#x60;username@host&#x60; identity is used instead. Author and committer timestamps are the server time at which the commit was created. Neither the identities nor the timestamps can be overridden through this endpoint.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param createCommitInput  (optional)
@@ -6424,7 +6424,7 @@ public class ProjectsApi {
 
     /**
      * Create Commit (asynchronously)
-     * Creates a single commit that applies a set of file operations (create/update, delete, rename) directly to the branch, for CI and automation use cases (no clone or multi-step change workflow required).
+     * Creates a single commit that applies a set of file operations (create/update, delete, rename) directly to the branch, for CI and automation use cases (no clone or multi-step change workflow required).  This is a server-side branch update, not a &#x60;git push&#x60;. The caller needs the Push access right (a fast-forward &#x60;UPDATE&#x60;) on a writable, ordinary branch (not &#x60;HEAD&#x60;, a tag, or &#x60;refs/meta/_*&#x60;). Writing to &#x60;HEAD&#x60; is rejected with \&quot;&#x60;405 Method Not Allowed&#x60;\&quot;; the caller must target the branch &#x60;HEAD&#x60; points to instead. Ref-update and commit validators run, including validators contributed by plugins, and validation failures are returned as an error. There is no receive-pack, so push-only policies are not applied: signed-push / push-certificate verification is skipped, and receive-pack object checks such as receive.maxObjectSizeLimit are not enforced. Matching open changes are not auto-closed.  The request body is a CreateCommitInput entity that lists the file operations and the commit message.  The file operations are applied atomically: the request either creates a single commit containing all listed operations and advances the branch to it, or fails without modifying the branch.  If &#x60;base_revision&#x60; is set in the input and the branch no longer points at that commit (for example because of a concurrent update), the request is rejected with \&quot;&#x60;409 Conflict&#x60;\&quot;, so callers can retry without clobbering the other change. A request that would not change the tree is rejected with \&quot;&#x60;400 Bad Request&#x60;\&quot;.  The new commit is authored and committed by the calling user, using the account&#39;s full name and preferred email address. If the account has no preferred email, a generic &#x60;username@host&#x60; identity is used instead. Author and committer timestamps are the server time at which the commit was created. Neither the identities nor the timestamps can be overridden through this endpoint.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param createCommitInput  (optional)
@@ -6518,7 +6518,7 @@ public class ProjectsApi {
 
     /**
      * Delete Branches
-     * Delete one or more branches.
+     * Delete one or more branches.  The branches to be deleted must be provided in the request body as a DeleteBranchesInput entity.  If some branches could not be deleted, the response is \&quot;&#x60;409 Conflict&#x60;\&quot; and the error message is contained in the response body.
      * @param projectId  (required)
      * @param deleteBranchesInput  (optional)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -6535,7 +6535,7 @@ public class ProjectsApi {
 
     /**
      * Delete Branches
-     * Delete one or more branches.
+     * Delete one or more branches.  The branches to be deleted must be provided in the request body as a DeleteBranchesInput entity.  If some branches could not be deleted, the response is \&quot;&#x60;409 Conflict&#x60;\&quot; and the error message is contained in the response body.
      * @param projectId  (required)
      * @param deleteBranchesInput  (optional)
      * @return ApiResponse&lt;Void&gt;
@@ -6554,7 +6554,7 @@ public class ProjectsApi {
 
     /**
      * Delete Branches (asynchronously)
-     * Delete one or more branches.
+     * Delete one or more branches.  The branches to be deleted must be provided in the request body as a DeleteBranchesInput entity.  If some branches could not be deleted, the response is \&quot;&#x60;409 Conflict&#x60;\&quot; and the error message is contained in the response body.
      * @param projectId  (required)
      * @param deleteBranchesInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -6647,7 +6647,7 @@ public class ProjectsApi {
 
     /**
      * Delete Changes
-     * Delete one or more changes.
+     * Delete one or more changes.  The changes to be deleted must be provided in the request body as a DeleteChangesInput entity.  If some changes could not be deleted, the response will be \&quot;&#x60;200 OK&#x60;\&quot; with the details in the response body.
      * @param projectId  (required)
      * @param deleteChangesInput  (optional)
      * @return Map&lt;String, List&lt;String&gt;&gt;
@@ -6666,7 +6666,7 @@ public class ProjectsApi {
 
     /**
      * Delete Changes
-     * Delete one or more changes.
+     * Delete one or more changes.  The changes to be deleted must be provided in the request body as a DeleteChangesInput entity.  If some changes could not be deleted, the response will be \&quot;&#x60;200 OK&#x60;\&quot; with the details in the response body.
      * @param projectId  (required)
      * @param deleteChangesInput  (optional)
      * @return ApiResponse&lt;Map&lt;String, List&lt;String&gt;&gt;&gt;
@@ -6686,7 +6686,7 @@ public class ProjectsApi {
 
     /**
      * Delete Changes (asynchronously)
-     * Delete one or more changes.
+     * Delete one or more changes.  The changes to be deleted must be provided in the request body as a DeleteChangesInput entity.  If some changes could not be deleted, the response will be \&quot;&#x60;200 OK&#x60;\&quot; with the details in the response body.
      * @param projectId  (required)
      * @param deleteChangesInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -6780,7 +6780,7 @@ public class ProjectsApi {
 
     /**
      * Check project consistency
-     * Performs consistency checks on the project.
+     * Performs consistency checks on the project.  Which consistency checks should be performed is controlled by the CheckProjectInput entity in the request body.
      * @param projectId  (required)
      * @param checkProjectInput  (optional)
      * @return CheckProjectResultInfo
@@ -6799,7 +6799,7 @@ public class ProjectsApi {
 
     /**
      * Check project consistency
-     * Performs consistency checks on the project.
+     * Performs consistency checks on the project.  Which consistency checks should be performed is controlled by the CheckProjectInput entity in the request body.
      * @param projectId  (required)
      * @param checkProjectInput  (optional)
      * @return ApiResponse&lt;CheckProjectResultInfo&gt;
@@ -6819,7 +6819,7 @@ public class ProjectsApi {
 
     /**
      * Check project consistency (asynchronously)
-     * Performs consistency checks on the project.
+     * Performs consistency checks on the project.  Which consistency checks should be performed is controlled by the CheckProjectInput entity in the request body.
      * @param projectId  (required)
      * @param checkProjectInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -6920,7 +6920,7 @@ public class ProjectsApi {
 
     /**
      * Cherry Pick Commit
-     * Cherry-picks a commit of a project to a destination branch.
+     * Cherry-picks a commit of a project to a destination branch.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the original commit, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  To cherry pick a change revision, see CherryPick.  The destination branch must be provided in the request body inside a CherryPickInput entity. If the commit message is not set, the commit message of the source commit will be used.  When cherry-picking a commit into a branch that already contains the Change-Id that we want to cherry-pick, the cherry-pick will create a new patch-set on the destination&#39;s branch&#39;s appropriate Change-Id. If the change is closed on the destination branch, the cherry-pick will fail.
      * @param projectId  (required)
      * @param commitId  (required)
      * @param cherryPickInput  (optional)
@@ -6940,7 +6940,7 @@ public class ProjectsApi {
 
     /**
      * Cherry Pick Commit
-     * Cherry-picks a commit of a project to a destination branch.
+     * Cherry-picks a commit of a project to a destination branch.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the original commit, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  To cherry pick a change revision, see CherryPick.  The destination branch must be provided in the request body inside a CherryPickInput entity. If the commit message is not set, the commit message of the source commit will be used.  When cherry-picking a commit into a branch that already contains the Change-Id that we want to cherry-pick, the cherry-pick will create a new patch-set on the destination&#39;s branch&#39;s appropriate Change-Id. If the change is closed on the destination branch, the cherry-pick will fail.
      * @param projectId  (required)
      * @param commitId  (required)
      * @param cherryPickInput  (optional)
@@ -6961,7 +6961,7 @@ public class ProjectsApi {
 
     /**
      * Cherry Pick Commit (asynchronously)
-     * Cherry-picks a commit of a project to a destination branch.
+     * Cherry-picks a commit of a project to a destination branch.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the original commit, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  To cherry pick a change revision, see CherryPick.  The destination branch must be provided in the request body inside a CherryPickInput entity. If the commit message is not set, the commit message of the source commit will be used.  When cherry-picking a commit into a branch that already contains the Change-Id that we want to cherry-pick, the cherry-pick will create a new patch-set on the destination&#39;s branch&#39;s appropriate Change-Id. If the change is closed on the destination branch, the cherry-pick will fail.
      * @param projectId  (required)
      * @param commitId  (required)
      * @param cherryPickInput  (optional)
@@ -7057,7 +7057,7 @@ public class ProjectsApi {
 
     /**
      * Convert Ref Storage
-     * Converts the ref storage of a project&#39;s repository between FILES and REFTABLE.
+     * Converts the ref storage of a project&#39;s repository between &#x60;FILES&#x60; and &#x60;REFTABLE&#x60;.  Conversion is supported in both directions, but only for a local repository that is not already in the requested format. A request is rejected with &#x60;409 Conflict&#x60; when it cannot be satisfied: the repository is already in the requested format, is not a local repository, or a backup from a previous conversion is still present and must be removed before converting again. A missing or unrecognized &#x60;ref_storage&#x60; is rejected with &#x60;400 Bad Request&#x60;, and &#x60;404 Not Found&#x60; is returned if the repository cannot be opened.  When &#x60;backup&#x60; is kept, the previous ref storage is retained on the server and is not removed automatically: converting from &#x60;FILES&#x60; renames the old files (&#x60;refs.old&#x60;, &#x60;packed-refs.old&#x60;, &#x60;logs.old&#x60;), while converting from &#x60;REFTABLE&#x60; leaves the old &#x60;reftable&#x60; directory in place. A leftover backup blocks a later conversion back until it is removed.  Caller must be a member of a group that is granted the Administrate Server capability.  [NOTE] The conversion does not lock the repository. Concurrent writes during the conversion can leave the ref storage in an inconsistent state, so ensure the repository is quiescent. The SSH &#x60;convert-ref-storage&#x60; command and git&#39;s own &#x60;git refs migrate&#x60; have the same limitation.  The conversion is described in the request body as a RefStorageInput entity. As a shorthand, the body may be just the target format as a bare string, e.g. &#x60;\&quot;REFTABLE\&quot;&#x60;.
      * @param projectId  (required)
      * @param refStorageInput  (optional)
      * @return String
@@ -7076,7 +7076,7 @@ public class ProjectsApi {
 
     /**
      * Convert Ref Storage
-     * Converts the ref storage of a project&#39;s repository between FILES and REFTABLE.
+     * Converts the ref storage of a project&#39;s repository between &#x60;FILES&#x60; and &#x60;REFTABLE&#x60;.  Conversion is supported in both directions, but only for a local repository that is not already in the requested format. A request is rejected with &#x60;409 Conflict&#x60; when it cannot be satisfied: the repository is already in the requested format, is not a local repository, or a backup from a previous conversion is still present and must be removed before converting again. A missing or unrecognized &#x60;ref_storage&#x60; is rejected with &#x60;400 Bad Request&#x60;, and &#x60;404 Not Found&#x60; is returned if the repository cannot be opened.  When &#x60;backup&#x60; is kept, the previous ref storage is retained on the server and is not removed automatically: converting from &#x60;FILES&#x60; renames the old files (&#x60;refs.old&#x60;, &#x60;packed-refs.old&#x60;, &#x60;logs.old&#x60;), while converting from &#x60;REFTABLE&#x60; leaves the old &#x60;reftable&#x60; directory in place. A leftover backup blocks a later conversion back until it is removed.  Caller must be a member of a group that is granted the Administrate Server capability.  [NOTE] The conversion does not lock the repository. Concurrent writes during the conversion can leave the ref storage in an inconsistent state, so ensure the repository is quiescent. The SSH &#x60;convert-ref-storage&#x60; command and git&#39;s own &#x60;git refs migrate&#x60; have the same limitation.  The conversion is described in the request body as a RefStorageInput entity. As a shorthand, the body may be just the target format as a bare string, e.g. &#x60;\&quot;REFTABLE\&quot;&#x60;.
      * @param projectId  (required)
      * @param refStorageInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -7096,7 +7096,7 @@ public class ProjectsApi {
 
     /**
      * Convert Ref Storage (asynchronously)
-     * Converts the ref storage of a project&#39;s repository between FILES and REFTABLE.
+     * Converts the ref storage of a project&#39;s repository between &#x60;FILES&#x60; and &#x60;REFTABLE&#x60;.  Conversion is supported in both directions, but only for a local repository that is not already in the requested format. A request is rejected with &#x60;409 Conflict&#x60; when it cannot be satisfied: the repository is already in the requested format, is not a local repository, or a backup from a previous conversion is still present and must be removed before converting again. A missing or unrecognized &#x60;ref_storage&#x60; is rejected with &#x60;400 Bad Request&#x60;, and &#x60;404 Not Found&#x60; is returned if the repository cannot be opened.  When &#x60;backup&#x60; is kept, the previous ref storage is retained on the server and is not removed automatically: converting from &#x60;FILES&#x60; renames the old files (&#x60;refs.old&#x60;, &#x60;packed-refs.old&#x60;, &#x60;logs.old&#x60;), while converting from &#x60;REFTABLE&#x60; leaves the old &#x60;reftable&#x60; directory in place. A leftover backup blocks a later conversion back until it is removed.  Caller must be a member of a group that is granted the Administrate Server capability.  [NOTE] The conversion does not lock the repository. Concurrent writes during the conversion can leave the ref storage in an inconsistent state, so ensure the repository is quiescent. The SSH &#x60;convert-ref-storage&#x60; command and git&#39;s own &#x60;git refs migrate&#x60; have the same limitation.  The conversion is described in the request body as a RefStorageInput entity. As a shorthand, the body may be just the target format as a bare string, e.g. &#x60;\&quot;REFTABLE\&quot;&#x60;.
      * @param projectId  (required)
      * @param refStorageInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -7323,7 +7323,7 @@ public class ProjectsApi {
 
     /**
      * Run GC
-     * Run the Git garbage collection for the repository of a project.
+     * Run the Git garbage collection for the repository of a project.  Options for the Git garbage collection can be specified in the request body as a GCInput entity.
      * @param projectId  (required)
      * @param garbageCollectInput  (optional)
      * @return Object
@@ -7342,7 +7342,7 @@ public class ProjectsApi {
 
     /**
      * Run GC
-     * Run the Git garbage collection for the repository of a project.
+     * Run the Git garbage collection for the repository of a project.  Options for the Git garbage collection can be specified in the request body as a GCInput entity.
      * @param projectId  (required)
      * @param garbageCollectInput  (optional)
      * @return ApiResponse&lt;Object&gt;
@@ -7362,7 +7362,7 @@ public class ProjectsApi {
 
     /**
      * Run GC (asynchronously)
-     * Run the Git garbage collection for the repository of a project.
+     * Run the Git garbage collection for the repository of a project.  Options for the Git garbage collection can be specified in the request body as a GCInput entity.
      * @param projectId  (required)
      * @param garbageCollectInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -7456,7 +7456,7 @@ public class ProjectsApi {
 
     /**
      * Index project
-     * Adds or updates the current project (and children, if specified) in the secondary index. The indexing task is executed asynchronously in background and this command returns immediately if async is specified in the input.
+     * Adds or updates the current project (and children, if specified) in the secondary index. The indexing task is executed asynchronously in background and this command returns immediately if &#x60;async&#x60; is specified in the input.  As an input, a IndexProjectInput entity can be provided.
      * @param projectId  (required)
      * @param indexProjectInput  (optional)
      * @return Object
@@ -7475,7 +7475,7 @@ public class ProjectsApi {
 
     /**
      * Index project
-     * Adds or updates the current project (and children, if specified) in the secondary index. The indexing task is executed asynchronously in background and this command returns immediately if async is specified in the input.
+     * Adds or updates the current project (and children, if specified) in the secondary index. The indexing task is executed asynchronously in background and this command returns immediately if &#x60;async&#x60; is specified in the input.  As an input, a IndexProjectInput entity can be provided.
      * @param projectId  (required)
      * @param indexProjectInput  (optional)
      * @return ApiResponse&lt;Object&gt;
@@ -7495,7 +7495,7 @@ public class ProjectsApi {
 
     /**
      * Index project (asynchronously)
-     * Adds or updates the current project (and children, if specified) in the secondary index. The indexing task is executed asynchronously in background and this command returns immediately if async is specified in the input.
+     * Adds or updates the current project (and children, if specified) in the secondary index. The indexing task is executed asynchronously in background and this command returns immediately if &#x60;async&#x60; is specified in the input.  As an input, a IndexProjectInput entity can be provided.
      * @param projectId  (required)
      * @param indexProjectInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -7716,7 +7716,7 @@ public class ProjectsApi {
 
     /**
      * Batch Update Labels
-     * Creates/updates/deletes multiple label definitions in this project at once.
+     * Creates/updates/deletes multiple label definitions in this project at once.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  The updates must be specified in the request body as BatchLabelInput entity.  1. label deletions 2. label creations 3. label updates
      * @param projectId  (required)
      * @param batchLabelInput  (optional)
      * @return Object
@@ -7735,7 +7735,7 @@ public class ProjectsApi {
 
     /**
      * Batch Update Labels
-     * Creates/updates/deletes multiple label definitions in this project at once.
+     * Creates/updates/deletes multiple label definitions in this project at once.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  The updates must be specified in the request body as BatchLabelInput entity.  1. label deletions 2. label creations 3. label updates
      * @param projectId  (required)
      * @param batchLabelInput  (optional)
      * @return ApiResponse&lt;Object&gt;
@@ -7755,7 +7755,7 @@ public class ProjectsApi {
 
     /**
      * Batch Update Labels (asynchronously)
-     * Creates/updates/deletes multiple label definitions in this project at once.
+     * Creates/updates/deletes multiple label definitions in this project at once.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  The updates must be specified in the request body as BatchLabelInput entity.  1. label deletions 2. label creations 3. label updates
      * @param projectId  (required)
      * @param batchLabelInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -7849,7 +7849,7 @@ public class ProjectsApi {
 
     /**
      * Create Labels Change for review
-     * Creates/updates/deletes multiple label definitions in this project at once.
+     * Creates/updates/deletes multiple label definitions in this project at once.  This takes the same input as Batch Updates Labels, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.
      * @param projectId  (required)
      * @param batchLabelInput  (optional)
      * @return ChangeInfo
@@ -7868,7 +7868,7 @@ public class ProjectsApi {
 
     /**
      * Create Labels Change for review
-     * Creates/updates/deletes multiple label definitions in this project at once.
+     * Creates/updates/deletes multiple label definitions in this project at once.  This takes the same input as Batch Updates Labels, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.
      * @param projectId  (required)
      * @param batchLabelInput  (optional)
      * @return ApiResponse&lt;ChangeInfo&gt;
@@ -7888,7 +7888,7 @@ public class ProjectsApi {
 
     /**
      * Create Labels Change for review (asynchronously)
-     * Creates/updates/deletes multiple label definitions in this project at once.
+     * Creates/updates/deletes multiple label definitions in this project at once.  This takes the same input as Batch Updates Labels, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.
      * @param projectId  (required)
      * @param batchLabelInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -7979,7 +7979,7 @@ public class ProjectsApi {
 
     /**
      * Migrate label functions to submit requirements
-     * Migrates labels with functions to submit requirements. The migration result is committed into the refs/meta/config branch and thus immediately active. As a response it returns MigrateLabelsInfo entity describing the outcome of the migration.
+     * Migrates labels with functions to submit requirements. The migration result is committed into the &#x60;refs/meta/config&#x60; branch and thus immediately active. As a response it returns MigrateLabelsInfo entity describing the outcome of the migration.  The caller must be a project owner.
      * @param projectId  (required)
      * @return MigrateLabelsInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -7997,7 +7997,7 @@ public class ProjectsApi {
 
     /**
      * Migrate label functions to submit requirements
-     * Migrates labels with functions to submit requirements. The migration result is committed into the refs/meta/config branch and thus immediately active. As a response it returns MigrateLabelsInfo entity describing the outcome of the migration.
+     * Migrates labels with functions to submit requirements. The migration result is committed into the &#x60;refs/meta/config&#x60; branch and thus immediately active. As a response it returns MigrateLabelsInfo entity describing the outcome of the migration.  The caller must be a project owner.
      * @param projectId  (required)
      * @return ApiResponse&lt;MigrateLabelsInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -8016,7 +8016,7 @@ public class ProjectsApi {
 
     /**
      * Migrate label functions to submit requirements (asynchronously)
-     * Migrates labels with functions to submit requirements. The migration result is committed into the refs/meta/config branch and thus immediately active. As a response it returns MigrateLabelsInfo entity describing the outcome of the migration.
+     * Migrates labels with functions to submit requirements. The migration result is committed into the &#x60;refs/meta/config&#x60; branch and thus immediately active. As a response it returns MigrateLabelsInfo entity describing the outcome of the migration.  The caller must be a project owner.
      * @param projectId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -8236,7 +8236,7 @@ public class ProjectsApi {
 
     /**
      * Batch Update Submit Requirements
-     * Creates/updates/deletes multiple submit requirements definitions in this project at once.
+     * Creates/updates/deletes multiple submit requirements definitions in this project at once.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  The updates must be specified in the request body as BatchSubmitRequirementInput entity.  1. submit requirements deletions 2. submit requirements creations 3. submit requirements updates
      * @param projectId  (required)
      * @param batchSubmitRequirementInput  (optional)
      * @return Object
@@ -8255,7 +8255,7 @@ public class ProjectsApi {
 
     /**
      * Batch Update Submit Requirements
-     * Creates/updates/deletes multiple submit requirements definitions in this project at once.
+     * Creates/updates/deletes multiple submit requirements definitions in this project at once.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  The updates must be specified in the request body as BatchSubmitRequirementInput entity.  1. submit requirements deletions 2. submit requirements creations 3. submit requirements updates
      * @param projectId  (required)
      * @param batchSubmitRequirementInput  (optional)
      * @return ApiResponse&lt;Object&gt;
@@ -8275,7 +8275,7 @@ public class ProjectsApi {
 
     /**
      * Batch Update Submit Requirements (asynchronously)
-     * Creates/updates/deletes multiple submit requirements definitions in this project at once.
+     * Creates/updates/deletes multiple submit requirements definitions in this project at once.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  The updates must be specified in the request body as BatchSubmitRequirementInput entity.  1. submit requirements deletions 2. submit requirements creations 3. submit requirements updates
      * @param projectId  (required)
      * @param batchSubmitRequirementInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -8369,7 +8369,7 @@ public class ProjectsApi {
 
     /**
      * Create Submit Requirements Change for review
-     * Creates/updates/deletes multiple submit requirements definitions in this project at once.
+     * Creates/updates/deletes multiple submit requirements definitions in this project at once.  This takes the same input as Batch Update Submit Requirements, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.
      * @param projectId  (required)
      * @param batchSubmitRequirementInput  (optional)
      * @return ChangeInfo
@@ -8388,7 +8388,7 @@ public class ProjectsApi {
 
     /**
      * Create Submit Requirements Change for review
-     * Creates/updates/deletes multiple submit requirements definitions in this project at once.
+     * Creates/updates/deletes multiple submit requirements definitions in this project at once.  This takes the same input as Batch Update Submit Requirements, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.
      * @param projectId  (required)
      * @param batchSubmitRequirementInput  (optional)
      * @return ApiResponse&lt;ChangeInfo&gt;
@@ -8408,7 +8408,7 @@ public class ProjectsApi {
 
     /**
      * Create Submit Requirements Change for review (asynchronously)
-     * Creates/updates/deletes multiple submit requirements definitions in this project at once.
+     * Creates/updates/deletes multiple submit requirements definitions in this project at once.  This takes the same input as Batch Update Submit Requirements, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.
      * @param projectId  (required)
      * @param batchSubmitRequirementInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -8501,7 +8501,7 @@ public class ProjectsApi {
 
     /**
      * Delete Tags
-     * Delete one or more tags.
+     * Delete one or more tags.  The tags to be deleted must be provided in the request body as a DeleteTagsInput entity.  If some tags could not be deleted, the response is \&quot;&#x60;409 Conflict&#x60;\&quot; and the error message is contained in the response body.
      * @param projectId  (required)
      * @param deleteTagsInput  (optional)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -8518,7 +8518,7 @@ public class ProjectsApi {
 
     /**
      * Delete Tags
-     * Delete one or more tags.
+     * Delete one or more tags.  The tags to be deleted must be provided in the request body as a DeleteTagsInput entity.  If some tags could not be deleted, the response is \&quot;&#x60;409 Conflict&#x60;\&quot; and the error message is contained in the response body.
      * @param projectId  (required)
      * @param deleteTagsInput  (optional)
      * @return ApiResponse&lt;Void&gt;
@@ -8537,7 +8537,7 @@ public class ProjectsApi {
 
     /**
      * Delete Tags (asynchronously)
-     * Delete one or more tags.
+     * Delete one or more tags.  The tags to be deleted must be provided in the request body as a DeleteTagsInput entity.  If some tags could not be deleted, the response is \&quot;&#x60;409 Conflict&#x60;\&quot; and the error message is contained in the response body.
      * @param projectId  (required)
      * @param deleteTagsInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -8631,7 +8631,7 @@ public class ProjectsApi {
 
     /**
      * Create project
-     * Creates a new project from a ProjectInput entity.
+     * Creates a new project.  In the request body additional data for the project can be provided as ProjectInput.  The response code is &#x60;201 Created&#x60;, unless &#x60;init_only&#x60; is set in the request input and an existing project is updated. In this case the response code is &#x60;200 OK&#x60;.
      * @param projectId  (required)
      * @param projectInput  (optional)
      * @return ProjectInfo
@@ -8652,7 +8652,7 @@ public class ProjectsApi {
 
     /**
      * Create project
-     * Creates a new project from a ProjectInput entity.
+     * Creates a new project.  In the request body additional data for the project can be provided as ProjectInput.  The response code is &#x60;201 Created&#x60;, unless &#x60;init_only&#x60; is set in the request input and an existing project is updated. In this case the response code is &#x60;200 OK&#x60;.
      * @param projectId  (required)
      * @param projectInput  (optional)
      * @return ApiResponse&lt;ProjectInfo&gt;
@@ -8674,7 +8674,7 @@ public class ProjectsApi {
 
     /**
      * Create project (asynchronously)
-     * Creates a new project from a ProjectInput entity.
+     * Creates a new project.  In the request body additional data for the project can be provided as ProjectInput.  The response code is &#x60;201 Created&#x60;, unless &#x60;init_only&#x60; is set in the request input and an existing project is updated. In this case the response code is &#x60;200 OK&#x60;.
      * @param projectId  (required)
      * @param projectInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -8769,7 +8769,7 @@ public class ProjectsApi {
 
     /**
      * Create Access Rights Change for review
-     * Sets access rights for the project using the diff schema provided by ProjectAccessInput
+     * Sets access rights for the project using the diff schema provided by ProjectAccessInput  This takes the same input as Update Access Rights, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.
      * @param projectId  (required)
      * @param projectAccessInput  (optional)
      * @return ChangeInfo
@@ -8788,7 +8788,7 @@ public class ProjectsApi {
 
     /**
      * Create Access Rights Change for review
-     * Sets access rights for the project using the diff schema provided by ProjectAccessInput
+     * Sets access rights for the project using the diff schema provided by ProjectAccessInput  This takes the same input as Update Access Rights, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.
      * @param projectId  (required)
      * @param projectAccessInput  (optional)
      * @return ApiResponse&lt;ChangeInfo&gt;
@@ -8808,7 +8808,7 @@ public class ProjectsApi {
 
     /**
      * Create Access Rights Change for review (asynchronously)
-     * Sets access rights for the project using the diff schema provided by ProjectAccessInput
+     * Sets access rights for the project using the diff schema provided by ProjectAccessInput  This takes the same input as Update Access Rights, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.
      * @param projectId  (required)
      * @param projectAccessInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -8901,7 +8901,7 @@ public class ProjectsApi {
 
     /**
      * Ban Commit
-     * Marks commits as banned for the project. If a commit is banned Gerrit rejects every push that includes this commit with contains banned commit ....
+     * Marks commits as banned for the project. If a commit is banned Gerrit rejects every push that includes this commit with contains banned commit ....  [NOTE] This REST endpoint only marks the commits as banned, but it does not remove the commits from the history of any central branch. This needs to be done manually.  The commits to be banned must be specified in the request body as a BanInput entity.  The caller must be project owner.
      * @param projectId  (required)
      * @param banCommitInput  (optional)
      * @return BanResultInfo
@@ -8920,7 +8920,7 @@ public class ProjectsApi {
 
     /**
      * Ban Commit
-     * Marks commits as banned for the project. If a commit is banned Gerrit rejects every push that includes this commit with contains banned commit ....
+     * Marks commits as banned for the project. If a commit is banned Gerrit rejects every push that includes this commit with contains banned commit ....  [NOTE] This REST endpoint only marks the commits as banned, but it does not remove the commits from the history of any central branch. This needs to be done manually.  The commits to be banned must be specified in the request body as a BanInput entity.  The caller must be project owner.
      * @param projectId  (required)
      * @param banCommitInput  (optional)
      * @return ApiResponse&lt;BanResultInfo&gt;
@@ -8940,7 +8940,7 @@ public class ProjectsApi {
 
     /**
      * Ban Commit (asynchronously)
-     * Marks commits as banned for the project. If a commit is banned Gerrit rejects every push that includes this commit with contains banned commit ....
+     * Marks commits as banned for the project. If a commit is banned Gerrit rejects every push that includes this commit with contains banned commit ....  [NOTE] This REST endpoint only marks the commits as banned, but it does not remove the commits from the history of any central branch. This needs to be done manually.  The commits to be banned must be specified in the request body as a BanInput entity.  The caller must be project owner.
      * @param projectId  (required)
      * @param banCommitInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -9042,7 +9042,7 @@ public class ProjectsApi {
 
     /**
      * Create Branch
-     * Creates a new branch.
+     * Creates a new branch.  In the request body additional data for the branch can be provided as BranchInput. The \\{branch-id\\} in the URL should exactly match with the &#x60;ref&#x60; field of BranchInput, or otherwise the request would fail with &#x60;400 Bad Request&#x60;.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param branchInput  (optional)
@@ -9063,7 +9063,7 @@ public class ProjectsApi {
 
     /**
      * Create Branch
-     * Creates a new branch.
+     * Creates a new branch.  In the request body additional data for the branch can be provided as BranchInput. The \\{branch-id\\} in the URL should exactly match with the &#x60;ref&#x60; field of BranchInput, or otherwise the request would fail with &#x60;400 Bad Request&#x60;.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param branchInput  (optional)
@@ -9085,7 +9085,7 @@ public class ProjectsApi {
 
     /**
      * Create Branch (asynchronously)
-     * Creates a new branch.
+     * Creates a new branch.  In the request body additional data for the branch can be provided as BranchInput. The \\{branch-id\\} in the URL should exactly match with the &#x60;ref&#x60; field of BranchInput, or otherwise the request would fail with &#x60;400 Bad Request&#x60;.
      * @param projectId  (required)
      * @param branchId  (required)
      * @param branchInput  (optional)
@@ -9180,7 +9180,7 @@ public class ProjectsApi {
 
     /**
      * Set Config
-     * Sets the configuration of a project.
+     * Sets the configuration of a project.  The new configuration must be provided in the request body as a ConfigInput entity.
      * @param projectId  (required)
      * @param configInput  (optional)
      * @return ConfigInfo
@@ -9199,7 +9199,7 @@ public class ProjectsApi {
 
     /**
      * Set Config
-     * Sets the configuration of a project.
+     * Sets the configuration of a project.  The new configuration must be provided in the request body as a ConfigInput entity.
      * @param projectId  (required)
      * @param configInput  (optional)
      * @return ApiResponse&lt;ConfigInfo&gt;
@@ -9219,7 +9219,7 @@ public class ProjectsApi {
 
     /**
      * Set Config (asynchronously)
-     * Sets the configuration of a project.
+     * Sets the configuration of a project.  The new configuration must be provided in the request body as a ConfigInput entity.
      * @param projectId  (required)
      * @param configInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -9312,7 +9312,7 @@ public class ProjectsApi {
 
     /**
      * Create Config Change for review
-     * Sets the configuration of a project.
+     * Sets the configuration of a project.  This takes the same input as Set Config, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.
      * @param projectId  (required)
      * @param configInput  (optional)
      * @return ChangeInfo
@@ -9331,7 +9331,7 @@ public class ProjectsApi {
 
     /**
      * Create Config Change for review
-     * Sets the configuration of a project.
+     * Sets the configuration of a project.  This takes the same input as Set Config, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.
      * @param projectId  (required)
      * @param configInput  (optional)
      * @return ApiResponse&lt;ChangeInfo&gt;
@@ -9351,7 +9351,7 @@ public class ProjectsApi {
 
     /**
      * Create Config Change for review (asynchronously)
-     * Sets the configuration of a project.
+     * Sets the configuration of a project.  This takes the same input as Set Config, but creates a pending change for review. Like Create Change, it returns a ChangeInfo entity describing the resulting change.
      * @param projectId  (required)
      * @param configInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -9458,7 +9458,7 @@ public class ProjectsApi {
 
     /**
      * Create Dashboard
-     * Creates a project dashboard, if a project dashboard with the given dashboard ID doesn&#39;t exist yet.
+     * Creates a project dashboard, if a project dashboard with the given dashboard ID doesn&#39;t exist yet.  Currently only supported for the &#x60;default&#x60; dashboard.  The creation information for the dashboard must be provided in the request body as a DashboardInput entity.
      * @param projectId  (required)
      * @param dashboardId  (required)
      * @param inherited  (optional)
@@ -9480,7 +9480,7 @@ public class ProjectsApi {
 
     /**
      * Create Dashboard
-     * Creates a project dashboard, if a project dashboard with the given dashboard ID doesn&#39;t exist yet.
+     * Creates a project dashboard, if a project dashboard with the given dashboard ID doesn&#39;t exist yet.  Currently only supported for the &#x60;default&#x60; dashboard.  The creation information for the dashboard must be provided in the request body as a DashboardInput entity.
      * @param projectId  (required)
      * @param dashboardId  (required)
      * @param inherited  (optional)
@@ -9503,7 +9503,7 @@ public class ProjectsApi {
 
     /**
      * Create Dashboard (asynchronously)
-     * Creates a project dashboard, if a project dashboard with the given dashboard ID doesn&#39;t exist yet.
+     * Creates a project dashboard, if a project dashboard with the given dashboard ID doesn&#39;t exist yet.  Currently only supported for the &#x60;default&#x60; dashboard.  The creation information for the dashboard must be provided in the request body as a DashboardInput entity.
      * @param projectId  (required)
      * @param dashboardId  (required)
      * @param inherited  (optional)
@@ -9600,7 +9600,7 @@ public class ProjectsApi {
 
     /**
      * Set Project Description
-     * Sets the description of a project.
+     * Sets the description of a project.  The new project description must be provided in the request body inside a ProjectDescriptionInput entity.  If the description was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param projectId  (required)
      * @param projectsDescriptionInput  (optional)
      * @return String
@@ -9620,7 +9620,7 @@ public class ProjectsApi {
 
     /**
      * Set Project Description
-     * Sets the description of a project.
+     * Sets the description of a project.  The new project description must be provided in the request body inside a ProjectDescriptionInput entity.  If the description was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param projectId  (required)
      * @param projectsDescriptionInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -9641,7 +9641,7 @@ public class ProjectsApi {
 
     /**
      * Set Project Description (asynchronously)
-     * Sets the description of a project.
+     * Sets the description of a project.  The new project description must be provided in the request body inside a ProjectDescriptionInput entity.  If the description was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param projectId  (required)
      * @param projectsDescriptionInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -9736,7 +9736,7 @@ public class ProjectsApi {
 
     /**
      * Set HEAD
-     * Sets HEAD for a project.
+     * Sets &#x60;HEAD&#x60; for a project.  The new ref to which &#x60;HEAD&#x60; should point must be provided in the request body inside a HeadInput entity.
      * @param projectId  (required)
      * @param headInput  (optional)
      * @return String
@@ -9755,7 +9755,7 @@ public class ProjectsApi {
 
     /**
      * Set HEAD
-     * Sets HEAD for a project.
+     * Sets &#x60;HEAD&#x60; for a project.  The new ref to which &#x60;HEAD&#x60; should point must be provided in the request body inside a HeadInput entity.
      * @param projectId  (required)
      * @param headInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -9775,7 +9775,7 @@ public class ProjectsApi {
 
     /**
      * Set HEAD (asynchronously)
-     * Sets HEAD for a project.
+     * Sets &#x60;HEAD&#x60; for a project.  The new ref to which &#x60;HEAD&#x60; should point must be provided in the request body inside a HeadInput entity.
      * @param projectId  (required)
      * @param headInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -9876,7 +9876,7 @@ public class ProjectsApi {
 
     /**
      * Create Label
-     * Creates a new label definition in this project.
+     * Creates a new label definition in this project.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  If a label with this name is already defined in this project, this label definition is updated (see Set Label).
      * @param projectId  (required)
      * @param labelId  (required)
      * @param labelDefinitionInput  (optional)
@@ -9897,7 +9897,7 @@ public class ProjectsApi {
 
     /**
      * Create Label
-     * Creates a new label definition in this project.
+     * Creates a new label definition in this project.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  If a label with this name is already defined in this project, this label definition is updated (see Set Label).
      * @param projectId  (required)
      * @param labelId  (required)
      * @param labelDefinitionInput  (optional)
@@ -9919,7 +9919,7 @@ public class ProjectsApi {
 
     /**
      * Create Label (asynchronously)
-     * Creates a new label definition in this project.
+     * Creates a new label definition in this project.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  If a label with this name is already defined in this project, this label definition is updated (see Set Label).
      * @param projectId  (required)
      * @param labelId  (required)
      * @param labelDefinitionInput  (optional)
@@ -10015,7 +10015,7 @@ public class ProjectsApi {
 
     /**
      * Set Project Parent
-     * Sets the parent project for a project.
+     * Sets the parent project for a project.  The new name of the parent project must be provided in the request body inside a ProjectParentInput entity.
      * @param projectId  (required)
      * @param parentInput  (optional)
      * @return String
@@ -10034,7 +10034,7 @@ public class ProjectsApi {
 
     /**
      * Set Project Parent
-     * Sets the parent project for a project.
+     * Sets the parent project for a project.  The new name of the parent project must be provided in the request body inside a ProjectParentInput entity.
      * @param projectId  (required)
      * @param parentInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -10054,7 +10054,7 @@ public class ProjectsApi {
 
     /**
      * Set Project Parent (asynchronously)
-     * Sets the parent project for a project.
+     * Sets the parent project for a project.  The new name of the parent project must be provided in the request body inside a ProjectParentInput entity.
      * @param projectId  (required)
      * @param parentInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -10154,7 +10154,7 @@ public class ProjectsApi {
 
     /**
      * Create Submit Requirement
-     * Creates a new submit requirement definition in this project.
+     * Creates a new submit requirement definition in this project.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  If a submit requirement with this name is already defined in this project, this submit requirement definition is updated (see Update Submit Requirement).  The submit requirement data must be provided in the request body as SubmitRequirementInput.
      * @param projectId  (required)
      * @param submitRequirementId  (required)
      * @param submitRequirementInput  (optional)
@@ -10174,7 +10174,7 @@ public class ProjectsApi {
 
     /**
      * Create Submit Requirement
-     * Creates a new submit requirement definition in this project.
+     * Creates a new submit requirement definition in this project.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  If a submit requirement with this name is already defined in this project, this submit requirement definition is updated (see Update Submit Requirement).  The submit requirement data must be provided in the request body as SubmitRequirementInput.
      * @param projectId  (required)
      * @param submitRequirementId  (required)
      * @param submitRequirementInput  (optional)
@@ -10195,7 +10195,7 @@ public class ProjectsApi {
 
     /**
      * Create Submit Requirement (asynchronously)
-     * Creates a new submit requirement definition in this project.
+     * Creates a new submit requirement definition in this project.  The calling user must have write access to the &#x60;refs/meta/config&#x60; branch of the project.  If a submit requirement with this name is already defined in this project, this submit requirement definition is updated (see Update Submit Requirement).  The submit requirement data must be provided in the request body as SubmitRequirementInput.
      * @param projectId  (required)
      * @param submitRequirementId  (required)
      * @param submitRequirementInput  (optional)
@@ -10298,7 +10298,7 @@ public class ProjectsApi {
 
     /**
      * Create Tag
-     * Create a new tag on the project.
+     * Create a new tag on the project.  In the request body additional data for the tag can be provided as TagInput.  If a message is provided in the input, the tag is created as an annotated tag with the current user as tagger. Signed tags are not supported.
      * @param projectId  (required)
      * @param tagId  (required)
      * @param tagInput  (optional)
@@ -10319,7 +10319,7 @@ public class ProjectsApi {
 
     /**
      * Create Tag
-     * Create a new tag on the project.
+     * Create a new tag on the project.  In the request body additional data for the tag can be provided as TagInput.  If a message is provided in the input, the tag is created as an annotated tag with the current user as tagger. Signed tags are not supported.
      * @param projectId  (required)
      * @param tagId  (required)
      * @param tagInput  (optional)
@@ -10341,7 +10341,7 @@ public class ProjectsApi {
 
     /**
      * Create Tag (asynchronously)
-     * Create a new tag on the project.
+     * Create a new tag on the project.  In the request body additional data for the tag can be provided as TagInput.  If a message is provided in the input, the tag is created as an annotated tag with the current user as tagger. Signed tags are not supported.
      * @param projectId  (required)
      * @param tagId  (required)
      * @param tagInput  (optional)

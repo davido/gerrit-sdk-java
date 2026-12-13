@@ -152,7 +152,7 @@ public class GroupsApi {
 
     /**
      * Delete Group
-     * Delete group. The group to delete must be internal group.
+     * Delete group. The group to delete must be internal group.  This endpoint is only allowed for Gerrit&#39;s internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -170,7 +170,7 @@ public class GroupsApi {
 
     /**
      * Delete Group
-     * Delete group. The group to delete must be internal group.
+     * Delete group. The group to delete must be internal group.  This endpoint is only allowed for Gerrit&#39;s internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -189,7 +189,7 @@ public class GroupsApi {
 
     /**
      * Delete Group (asynchronously)
-     * Delete group. The group to delete must be internal group.
+     * Delete group. The group to delete must be internal group.  This endpoint is only allowed for Gerrit&#39;s internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -417,7 +417,7 @@ public class GroupsApi {
 
     /**
      * Remove Subgroup
-     * Removes a subgroup from a Gerrit internal group.
+     * Removes a subgroup from a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param subgroupId  (required)
      * @return Object
@@ -436,7 +436,7 @@ public class GroupsApi {
 
     /**
      * Remove Subgroup
-     * Removes a subgroup from a Gerrit internal group.
+     * Removes a subgroup from a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param subgroupId  (required)
      * @return ApiResponse&lt;Object&gt;
@@ -456,7 +456,7 @@ public class GroupsApi {
 
     /**
      * Remove Subgroup (asynchronously)
-     * Removes a subgroup from a Gerrit internal group.
+     * Removes a subgroup from a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param subgroupId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -554,7 +554,7 @@ public class GroupsApi {
 
     /**
      * Remove Group Member
-     * Removes a user from a Gerrit internal group.
+     * Removes a user from a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param memberId  (required)
      * @return Object
@@ -573,7 +573,7 @@ public class GroupsApi {
 
     /**
      * Remove Group Member
-     * Removes a user from a Gerrit internal group.
+     * Removes a user from a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param memberId  (required)
      * @return ApiResponse&lt;Object&gt;
@@ -593,7 +593,7 @@ public class GroupsApi {
 
     /**
      * Remove Group Member (asynchronously)
-     * Removes a user from a Gerrit internal group.
+     * Removes a user from a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param memberId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -747,7 +747,7 @@ public class GroupsApi {
 
     /**
      * List groups
-     * Lists the internal groups visible to the caller.
+     * Lists the groups accessible by the caller. This is the same as using the ls-groups command over SSH, and accepts the same options as query parameters.  As result a map is returned that maps the group names to GroupInfo entries. The entries in the map are sorted by group name.  get::/groups/  If the number of groups matching the query exceeds either the internal limit or a supplied &#x60;limit&#x60; query parameter, the last group object has a &#x60;_more_groups: true&#x60; JSON field set.
      * @param O  (optional)
      * @param group  (optional)
      * @param limit  (optional)
@@ -778,7 +778,7 @@ public class GroupsApi {
 
     /**
      * List groups
-     * Lists the internal groups visible to the caller.
+     * Lists the groups accessible by the caller. This is the same as using the ls-groups command over SSH, and accepts the same options as query parameters.  As result a map is returned that maps the group names to GroupInfo entries. The entries in the map are sorted by group name.  get::/groups/  If the number of groups matching the query exceeds either the internal limit or a supplied &#x60;limit&#x60; query parameter, the last group object has a &#x60;_more_groups: true&#x60; JSON field set.
      * @param O  (optional)
      * @param group  (optional)
      * @param limit  (optional)
@@ -810,7 +810,7 @@ public class GroupsApi {
 
     /**
      * List groups (asynchronously)
-     * Lists the internal groups visible to the caller.
+     * Lists the groups accessible by the caller. This is the same as using the ls-groups command over SSH, and accepts the same options as query parameters.  As result a map is returned that maps the group names to GroupInfo entries. The entries in the map are sorted by group name.  get::/groups/  If the number of groups matching the query exceeds either the internal limit or a supplied &#x60;limit&#x60; query parameter, the last group object has a &#x60;_more_groups: true&#x60; JSON field set.
      * @param O  (optional)
      * @param group  (optional)
      * @param limit  (optional)
@@ -913,7 +913,7 @@ public class GroupsApi {
 
     /**
      * Get group
-     * Retrieves a single group as a GroupInfo entity.
+     * Retrieves a group.
      * @param groupId  (required)
      * @return GroupInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -931,7 +931,7 @@ public class GroupsApi {
 
     /**
      * Get group
-     * Retrieves a single group as a GroupInfo entity.
+     * Retrieves a group.
      * @param groupId  (required)
      * @return ApiResponse&lt;GroupInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -950,7 +950,7 @@ public class GroupsApi {
 
     /**
      * Get group (asynchronously)
-     * Retrieves a single group as a GroupInfo entity.
+     * Retrieves a group.
      * @param groupId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1040,7 +1040,7 @@ public class GroupsApi {
 
     /**
      * Get Group Description
-     * Retrieves the description of a group.
+     * Retrieves the description of a group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  If the group does not have a description an empty string is returned.
      * @param groupId  (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1058,7 +1058,7 @@ public class GroupsApi {
 
     /**
      * Get Group Description
-     * Retrieves the description of a group.
+     * Retrieves the description of a group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  If the group does not have a description an empty string is returned.
      * @param groupId  (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1077,7 +1077,7 @@ public class GroupsApi {
 
     /**
      * Get Group Description (asynchronously)
-     * Retrieves the description of a group.
+     * Retrieves the description of a group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  If the group does not have a description an empty string is returned.
      * @param groupId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1294,7 +1294,7 @@ public class GroupsApi {
 
     /**
      * List Subgroups
-     * Lists the direct subgroups of a group.
+     * Lists the direct subgroups of a group.  As result a list of GroupInfo entries is returned. The entries in the list are sorted by group name and UUID.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @return List&lt;GroupInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1312,7 +1312,7 @@ public class GroupsApi {
 
     /**
      * List Subgroups
-     * Lists the direct subgroups of a group.
+     * Lists the direct subgroups of a group.  As result a list of GroupInfo entries is returned. The entries in the list are sorted by group name and UUID.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @return ApiResponse&lt;List&lt;GroupInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1331,7 +1331,7 @@ public class GroupsApi {
 
     /**
      * List Subgroups (asynchronously)
-     * Lists the direct subgroups of a group.
+     * Lists the direct subgroups of a group.  As result a list of GroupInfo entries is returned. The entries in the list are sorted by group name and UUID.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1558,7 +1558,7 @@ public class GroupsApi {
 
     /**
      * Get Audit Log
-     * Gets the audit log of a Gerrit internal group.
+     * Gets the audit log of a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @return List&lt;GroupAuditEventInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1576,7 +1576,7 @@ public class GroupsApi {
 
     /**
      * Get Audit Log
-     * Gets the audit log of a Gerrit internal group.
+     * Gets the audit log of a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @return ApiResponse&lt;List&lt;GroupAuditEventInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1595,7 +1595,7 @@ public class GroupsApi {
 
     /**
      * Get Audit Log (asynchronously)
-     * Gets the audit log of a Gerrit internal group.
+     * Gets the audit log of a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1690,7 +1690,7 @@ public class GroupsApi {
 
     /**
      * List Group Members
-     * Lists the direct members of a Gerrit internal group.
+     * Lists the direct members of a Gerrit internal group.  As result a list of detailed AccountInfo entries is returned. The entries in the list are sorted by full name, preferred email and id.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param recursive  (optional)
      * @return List&lt;AccountInfo&gt;
@@ -1709,7 +1709,7 @@ public class GroupsApi {
 
     /**
      * List Group Members
-     * Lists the direct members of a Gerrit internal group.
+     * Lists the direct members of a Gerrit internal group.  As result a list of detailed AccountInfo entries is returned. The entries in the list are sorted by full name, preferred email and id.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param recursive  (optional)
      * @return ApiResponse&lt;List&lt;AccountInfo&gt;&gt;
@@ -1729,7 +1729,7 @@ public class GroupsApi {
 
     /**
      * List Group Members (asynchronously)
-     * Lists the direct members of a Gerrit internal group.
+     * Lists the direct members of a Gerrit internal group.  As result a list of detailed AccountInfo entries is returned. The entries in the list are sorted by full name, preferred email and id.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param recursive  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -2211,7 +2211,7 @@ public class GroupsApi {
 
     /**
      * Get Group Owner
-     * Retrieves the owner group of a Gerrit internal group.
+     * Retrieves the owner group of a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @return GroupInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2229,7 +2229,7 @@ public class GroupsApi {
 
     /**
      * Get Group Owner
-     * Retrieves the owner group of a Gerrit internal group.
+     * Retrieves the owner group of a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @return ApiResponse&lt;GroupInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2248,7 +2248,7 @@ public class GroupsApi {
 
     /**
      * Get Group Owner (asynchronously)
-     * Retrieves the owner group of a Gerrit internal group.
+     * Retrieves the owner group of a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2342,7 +2342,7 @@ public class GroupsApi {
 
     /**
      * Add Subgroups
-     * Adds one or more groups as subgroups to a Gerrit internal group.
+     * &#39;POST /groups/\\{group-id\\}/groups.add&#39;  Adds one or several groups as subgroups to a Gerrit internal group.  The subgroups to be added must be provided in the request body as a GroupsInput entity.
      * @param groupId  (required)
      * @param addSubgroupsInput  (optional)
      * @return List&lt;GroupInfo&gt;
@@ -2361,7 +2361,7 @@ public class GroupsApi {
 
     /**
      * Add Subgroups
-     * Adds one or more groups as subgroups to a Gerrit internal group.
+     * &#39;POST /groups/\\{group-id\\}/groups.add&#39;  Adds one or several groups as subgroups to a Gerrit internal group.  The subgroups to be added must be provided in the request body as a GroupsInput entity.
      * @param groupId  (required)
      * @param addSubgroupsInput  (optional)
      * @return ApiResponse&lt;List&lt;GroupInfo&gt;&gt;
@@ -2381,7 +2381,7 @@ public class GroupsApi {
 
     /**
      * Add Subgroups (asynchronously)
-     * Adds one or more groups as subgroups to a Gerrit internal group.
+     * &#39;POST /groups/\\{group-id\\}/groups.add&#39;  Adds one or several groups as subgroups to a Gerrit internal group.  The subgroups to be added must be provided in the request body as a GroupsInput entity.
      * @param groupId  (required)
      * @param addSubgroupsInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -2476,7 +2476,7 @@ public class GroupsApi {
 
     /**
      * Add Subgroups
-     * Adds one or several groups as subgroups to a Gerrit internal group.
+     * Adds one or several groups as subgroups to a Gerrit internal group.  The subgroups to be added must be provided in the request body as a GroupsInput entity.
      * @param groupId  (required)
      * @param addSubgroupsInput  (optional)
      * @return List&lt;GroupInfo&gt;
@@ -2495,7 +2495,7 @@ public class GroupsApi {
 
     /**
      * Add Subgroups
-     * Adds one or several groups as subgroups to a Gerrit internal group.
+     * Adds one or several groups as subgroups to a Gerrit internal group.  The subgroups to be added must be provided in the request body as a GroupsInput entity.
      * @param groupId  (required)
      * @param addSubgroupsInput  (optional)
      * @return ApiResponse&lt;List&lt;GroupInfo&gt;&gt;
@@ -2515,7 +2515,7 @@ public class GroupsApi {
 
     /**
      * Add Subgroups (asynchronously)
-     * Adds one or several groups as subgroups to a Gerrit internal group.
+     * Adds one or several groups as subgroups to a Gerrit internal group.  The subgroups to be added must be provided in the request body as a GroupsInput entity.
      * @param groupId  (required)
      * @param addSubgroupsInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -2609,7 +2609,7 @@ public class GroupsApi {
 
     /**
      * Remove Subgroups
-     * Removes one or several subgroups from a Gerrit internal group.
+     * Removes one or several subgroups from a Gerrit internal group.  The subgroups to be removed must be provided in the request body as a GroupsInput entity.
      * @param groupId  (required)
      * @param addSubgroupsInput  (optional)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2626,7 +2626,7 @@ public class GroupsApi {
 
     /**
      * Remove Subgroups
-     * Removes one or several subgroups from a Gerrit internal group.
+     * Removes one or several subgroups from a Gerrit internal group.  The subgroups to be removed must be provided in the request body as a GroupsInput entity.
      * @param groupId  (required)
      * @param addSubgroupsInput  (optional)
      * @return ApiResponse&lt;Void&gt;
@@ -2645,7 +2645,7 @@ public class GroupsApi {
 
     /**
      * Remove Subgroups (asynchronously)
-     * Removes one or several subgroups from a Gerrit internal group.
+     * Removes one or several subgroups from a Gerrit internal group.  The subgroups to be removed must be provided in the request body as a GroupsInput entity.
      * @param groupId  (required)
      * @param addSubgroupsInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -2861,7 +2861,7 @@ public class GroupsApi {
 
     /**
      * Add Group Members
-     * Adds one or more users as members to a Gerrit internal group.
+     * &#39;POST /groups/\\{group-id\\}/members.add&#39;  Adds one or several users to a Gerrit internal group.  The users to be added to the group must be provided in the request body as a MembersInput entity.
      * @param groupId  (required)
      * @param addMembersInput  (optional)
      * @return List&lt;AccountInfo&gt;
@@ -2880,7 +2880,7 @@ public class GroupsApi {
 
     /**
      * Add Group Members
-     * Adds one or more users as members to a Gerrit internal group.
+     * &#39;POST /groups/\\{group-id\\}/members.add&#39;  Adds one or several users to a Gerrit internal group.  The users to be added to the group must be provided in the request body as a MembersInput entity.
      * @param groupId  (required)
      * @param addMembersInput  (optional)
      * @return ApiResponse&lt;List&lt;AccountInfo&gt;&gt;
@@ -2900,7 +2900,7 @@ public class GroupsApi {
 
     /**
      * Add Group Members (asynchronously)
-     * Adds one or more users as members to a Gerrit internal group.
+     * &#39;POST /groups/\\{group-id\\}/members.add&#39;  Adds one or several users to a Gerrit internal group.  The users to be added to the group must be provided in the request body as a MembersInput entity.
      * @param groupId  (required)
      * @param addMembersInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -2995,7 +2995,7 @@ public class GroupsApi {
 
     /**
      * Add Group Members
-     * Adds one or several users to a Gerrit internal group.
+     * Adds one or several users to a Gerrit internal group.  The users to be added to the group must be provided in the request body as a MembersInput entity.
      * @param groupId  (required)
      * @param addMembersInput  (optional)
      * @return List&lt;AccountInfo&gt;
@@ -3014,7 +3014,7 @@ public class GroupsApi {
 
     /**
      * Add Group Members
-     * Adds one or several users to a Gerrit internal group.
+     * Adds one or several users to a Gerrit internal group.  The users to be added to the group must be provided in the request body as a MembersInput entity.
      * @param groupId  (required)
      * @param addMembersInput  (optional)
      * @return ApiResponse&lt;List&lt;AccountInfo&gt;&gt;
@@ -3034,7 +3034,7 @@ public class GroupsApi {
 
     /**
      * Add Group Members (asynchronously)
-     * Adds one or several users to a Gerrit internal group.
+     * Adds one or several users to a Gerrit internal group.  The users to be added to the group must be provided in the request body as a MembersInput entity.
      * @param groupId  (required)
      * @param addMembersInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -3128,7 +3128,7 @@ public class GroupsApi {
 
     /**
      * Remove Group Members
-     * Removes one or several users from a Gerrit internal group.
+     * Removes one or several users from a Gerrit internal group.  The users to be removed from the group must be provided in the request body as a MembersInput entity.
      * @param groupId  (required)
      * @param addMembersInput  (optional)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3145,7 +3145,7 @@ public class GroupsApi {
 
     /**
      * Remove Group Members
-     * Removes one or several users from a Gerrit internal group.
+     * Removes one or several users from a Gerrit internal group.  The users to be removed from the group must be provided in the request body as a MembersInput entity.
      * @param groupId  (required)
      * @param addMembersInput  (optional)
      * @return ApiResponse&lt;Void&gt;
@@ -3164,7 +3164,7 @@ public class GroupsApi {
 
     /**
      * Remove Group Members (asynchronously)
-     * Removes one or several users from a Gerrit internal group.
+     * Removes one or several users from a Gerrit internal group.  The users to be removed from the group must be provided in the request body as a MembersInput entity.
      * @param groupId  (required)
      * @param addMembersInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -3257,7 +3257,7 @@ public class GroupsApi {
 
     /**
      * Create Group
-     * Creates a new Gerrit internal group.
+     * Creates a new Gerrit internal group.  In the request body additional data for the group can be provided as GroupInput.  If the group creation fails because the name is already in use, or the UUID was specified and the UUID is already in use, the response is \&quot;&#x60;409 Conflict&#x60;\&quot;.
      * @param groupId  (required)
      * @param groupInput  (optional)
      * @return GroupInfo
@@ -3277,7 +3277,7 @@ public class GroupsApi {
 
     /**
      * Create Group
-     * Creates a new Gerrit internal group.
+     * Creates a new Gerrit internal group.  In the request body additional data for the group can be provided as GroupInput.  If the group creation fails because the name is already in use, or the UUID was specified and the UUID is already in use, the response is \&quot;&#x60;409 Conflict&#x60;\&quot;.
      * @param groupId  (required)
      * @param groupInput  (optional)
      * @return ApiResponse&lt;GroupInfo&gt;
@@ -3298,7 +3298,7 @@ public class GroupsApi {
 
     /**
      * Create Group (asynchronously)
-     * Creates a new Gerrit internal group.
+     * Creates a new Gerrit internal group.  In the request body additional data for the group can be provided as GroupInput.  If the group creation fails because the name is already in use, or the UUID was specified and the UUID is already in use, the response is \&quot;&#x60;409 Conflict&#x60;\&quot;.
      * @param groupId  (required)
      * @param groupInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -3394,7 +3394,7 @@ public class GroupsApi {
 
     /**
      * Set Group Description
-     * Sets the description of a Gerrit internal group.
+     * Sets the description of a Gerrit internal group.  The new group description must be provided in the request body.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  If the description was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param groupId  (required)
      * @param commonDescriptionInput  (optional)
      * @return String
@@ -3414,7 +3414,7 @@ public class GroupsApi {
 
     /**
      * Set Group Description
-     * Sets the description of a Gerrit internal group.
+     * Sets the description of a Gerrit internal group.  The new group description must be provided in the request body.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  If the description was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param groupId  (required)
      * @param commonDescriptionInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -3435,7 +3435,7 @@ public class GroupsApi {
 
     /**
      * Set Group Description (asynchronously)
-     * Sets the description of a Gerrit internal group.
+     * Sets the description of a Gerrit internal group.  The new group description must be provided in the request body.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  If the description was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param groupId  (required)
      * @param commonDescriptionInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -3538,7 +3538,7 @@ public class GroupsApi {
 
     /**
      * Add Subgroup
-     * Adds an internal or external group as subgroup to a Gerrit internal group. External groups must be specified using the UUID.
+     * Adds an internal or external group as subgroup to a Gerrit internal group. External groups must be specified using the UUID.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  The request also succeeds if the group is already a subgroup of this group.
      * @param groupId  (required)
      * @param subgroupId  (required)
      * @param addSubgroupsInput  (optional)
@@ -3559,7 +3559,7 @@ public class GroupsApi {
 
     /**
      * Add Subgroup
-     * Adds an internal or external group as subgroup to a Gerrit internal group. External groups must be specified using the UUID.
+     * Adds an internal or external group as subgroup to a Gerrit internal group. External groups must be specified using the UUID.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  The request also succeeds if the group is already a subgroup of this group.
      * @param groupId  (required)
      * @param subgroupId  (required)
      * @param addSubgroupsInput  (optional)
@@ -3581,7 +3581,7 @@ public class GroupsApi {
 
     /**
      * Add Subgroup (asynchronously)
-     * Adds an internal or external group as subgroup to a Gerrit internal group. External groups must be specified using the UUID.
+     * Adds an internal or external group as subgroup to a Gerrit internal group. External groups must be specified using the UUID.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  The request also succeeds if the group is already a subgroup of this group.
      * @param groupId  (required)
      * @param subgroupId  (required)
      * @param addSubgroupsInput  (optional)
@@ -3685,7 +3685,7 @@ public class GroupsApi {
 
     /**
      * Add Group Member
-     * Adds a user as member to a Gerrit internal group.
+     * Adds a user as member to a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  The request also succeeds if the user is already a member of this group, but then the HTTP response code is &#x60;200 OK&#x60;.
      * @param groupId  (required)
      * @param memberId  (required)
      * @param addMembersInput  (optional)
@@ -3706,7 +3706,7 @@ public class GroupsApi {
 
     /**
      * Add Group Member
-     * Adds a user as member to a Gerrit internal group.
+     * Adds a user as member to a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  The request also succeeds if the user is already a member of this group, but then the HTTP response code is &#x60;200 OK&#x60;.
      * @param groupId  (required)
      * @param memberId  (required)
      * @param addMembersInput  (optional)
@@ -3728,7 +3728,7 @@ public class GroupsApi {
 
     /**
      * Add Group Member (asynchronously)
-     * Adds a user as member to a Gerrit internal group.
+     * Adds a user as member to a Gerrit internal group.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  The request also succeeds if the user is already a member of this group, but then the HTTP response code is &#x60;200 OK&#x60;.
      * @param groupId  (required)
      * @param memberId  (required)
      * @param addMembersInput  (optional)
@@ -3824,7 +3824,7 @@ public class GroupsApi {
 
     /**
      * Rename Group
-     * Renames a Gerrit internal group.
+     * Renames a Gerrit internal group.  The new group name must be provided in the request body.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  If renaming the group fails because the new name is already in use the response is \&quot;&#x60;409 Conflict&#x60;\&quot;.
      * @param groupId  (required)
      * @param nameInput  (optional)
      * @return String
@@ -3843,7 +3843,7 @@ public class GroupsApi {
 
     /**
      * Rename Group
-     * Renames a Gerrit internal group.
+     * Renames a Gerrit internal group.  The new group name must be provided in the request body.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  If renaming the group fails because the new name is already in use the response is \&quot;&#x60;409 Conflict&#x60;\&quot;.
      * @param groupId  (required)
      * @param nameInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -3863,7 +3863,7 @@ public class GroupsApi {
 
     /**
      * Rename Group (asynchronously)
-     * Renames a Gerrit internal group.
+     * Renames a Gerrit internal group.  The new group name must be provided in the request body.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.  If renaming the group fails because the new name is already in use the response is \&quot;&#x60;409 Conflict&#x60;\&quot;.
      * @param groupId  (required)
      * @param nameInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -3956,7 +3956,7 @@ public class GroupsApi {
 
     /**
      * Set Group Options
-     * Sets the options of a Gerrit internal group.
+     * Sets the options of a Gerrit internal group.  The new group options must be provided in the request body as a GroupOptionsInput entity.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param groupOptionsInfo  (optional)
      * @return GroupOptionsInfo
@@ -3975,7 +3975,7 @@ public class GroupsApi {
 
     /**
      * Set Group Options
-     * Sets the options of a Gerrit internal group.
+     * Sets the options of a Gerrit internal group.  The new group options must be provided in the request body as a GroupOptionsInput entity.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param groupOptionsInfo  (optional)
      * @return ApiResponse&lt;GroupOptionsInfo&gt;
@@ -3995,7 +3995,7 @@ public class GroupsApi {
 
     /**
      * Set Group Options (asynchronously)
-     * Sets the options of a Gerrit internal group.
+     * Sets the options of a Gerrit internal group.  The new group options must be provided in the request body as a GroupOptionsInput entity.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param groupOptionsInfo  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -4089,7 +4089,7 @@ public class GroupsApi {
 
     /**
      * Set Group Owner
-     * Sets the owner group of a Gerrit internal group.
+     * Sets the owner group of a Gerrit internal group.  The new owner group must be provided in the request body as a OwnerInput entity.  The new owner can be specified by name, by group UUID or by the legacy numeric group ID.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param ownerInput  (optional)
      * @return GroupInfo
@@ -4108,7 +4108,7 @@ public class GroupsApi {
 
     /**
      * Set Group Owner
-     * Sets the owner group of a Gerrit internal group.
+     * Sets the owner group of a Gerrit internal group.  The new owner group must be provided in the request body as a OwnerInput entity.  The new owner can be specified by name, by group UUID or by the legacy numeric group ID.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param ownerInput  (optional)
      * @return ApiResponse&lt;GroupInfo&gt;
@@ -4128,7 +4128,7 @@ public class GroupsApi {
 
     /**
      * Set Group Owner (asynchronously)
-     * Sets the owner group of a Gerrit internal group.
+     * Sets the owner group of a Gerrit internal group.  The new owner group must be provided in the request body as a OwnerInput entity.  The new owner can be specified by name, by group UUID or by the legacy numeric group ID.  This endpoint is only allowed for Gerrit internal groups; attempting to call on a non-internal group will return 405 Method Not Allowed.
      * @param groupId  (required)
      * @param ownerInput  (optional)
      * @param _callback The callback to be executed when the API call finishes

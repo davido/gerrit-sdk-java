@@ -170,7 +170,7 @@ public class AccountsApi {
 
     /**
      * Delete Account
-     * Deletes the given account if config enableDelete under accounts section is enabled.
+     * Deletes the given account if config &#x60;enableDelete&#x60; under accounts section is enabled.  Currently only supporting self deletion (regardless of the way \\{account-id\\} is provided).
      * @param accountId  (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -186,7 +186,7 @@ public class AccountsApi {
 
     /**
      * Delete Account
-     * Deletes the given account if config enableDelete under accounts section is enabled.
+     * Deletes the given account if config &#x60;enableDelete&#x60; under accounts section is enabled.  Currently only supporting self deletion (regardless of the way \\{account-id\\} is provided).
      * @param accountId  (required)
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -204,7 +204,7 @@ public class AccountsApi {
 
     /**
      * Delete Account (asynchronously)
-     * Deletes the given account if config enableDelete under accounts section is enabled.
+     * Deletes the given account if config &#x60;enableDelete&#x60; under accounts section is enabled.  Currently only supporting self deletion (regardless of the way \\{account-id\\} is provided).
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -293,7 +293,7 @@ public class AccountsApi {
 
     /**
      * Delete Active
-     * Sets the account state to inactive.
+     * Sets the account state to inactive.  If the account was already inactive the response is \&quot;&#x60;409 Conflict&#x60;\&quot;.
      * @param accountId  (required)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -311,7 +311,7 @@ public class AccountsApi {
 
     /**
      * Delete Active
-     * Sets the account state to inactive.
+     * Sets the account state to inactive.  If the account was already inactive the response is \&quot;&#x60;409 Conflict&#x60;\&quot;.
      * @param accountId  (required)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -330,7 +330,7 @@ public class AccountsApi {
 
     /**
      * Delete Active (asynchronously)
-     * Sets the account state to inactive.
+     * Sets the account state to inactive.  If the account was already inactive the response is \&quot;&#x60;409 Conflict&#x60;\&quot;.
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -817,7 +817,7 @@ public class AccountsApi {
 
     /**
      * Delete HTTP Password
-     * Deletes the token with id legacy of an account.
+     * Deletes the token with id &#x60;legacy&#x60; of an account.
      * @param accountId  (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -836,7 +836,7 @@ public class AccountsApi {
 
     /**
      * Delete HTTP Password
-     * Deletes the token with id legacy of an account.
+     * Deletes the token with id &#x60;legacy&#x60; of an account.
      * @param accountId  (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -856,7 +856,7 @@ public class AccountsApi {
 
     /**
      * Delete HTTP Password (asynchronously)
-     * Deletes the token with id legacy of an account.
+     * Deletes the token with id &#x60;legacy&#x60; of an account.
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1223,7 +1223,7 @@ public class AccountsApi {
 
     /**
      * Delete Authentication Token
-     * Deletes the token with the given token-id of an account.
+     * Deletes the token with the given &#x60;token-id&#x60; of an account.
      * @param accountId  (required)
      * @param tokenId  (required)
      * @return String
@@ -1242,7 +1242,7 @@ public class AccountsApi {
 
     /**
      * Delete Authentication Token
-     * Deletes the token with the given token-id of an account.
+     * Deletes the token with the given &#x60;token-id&#x60; of an account.
      * @param accountId  (required)
      * @param tokenId  (required)
      * @return ApiResponse&lt;String&gt;
@@ -1262,7 +1262,7 @@ public class AccountsApi {
 
     /**
      * Delete Authentication Token (asynchronously)
-     * Deletes the token with the given token-id of an account.
+     * Deletes the token with the given &#x60;token-id&#x60; of an account.
      * @param accountId  (required)
      * @param tokenId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1376,7 +1376,7 @@ public class AccountsApi {
 
     /**
      * Query accounts
-     * Queries accounts visible to the caller. The query is given by the query parameter; use limit and start to page and o to request extra fields.
+     * Queries accounts visible to the caller. The query string must be provided by the &#x60;q&#x60; parameter. The &#x60;n&#x60; parameter can be used to limit the returned results.  [NOTE] Searching for accounts by email address can have different case sensitivity behavior depending on site configuration. See email operator for details.  As result a list of AccountInfo entities is returned.
      * @param O  (optional)
      * @param limit  (optional)
      * @param o  (optional)
@@ -1399,7 +1399,7 @@ public class AccountsApi {
 
     /**
      * Query accounts
-     * Queries accounts visible to the caller. The query is given by the query parameter; use limit and start to page and o to request extra fields.
+     * Queries accounts visible to the caller. The query string must be provided by the &#x60;q&#x60; parameter. The &#x60;n&#x60; parameter can be used to limit the returned results.  [NOTE] Searching for accounts by email address can have different case sensitivity behavior depending on site configuration. See email operator for details.  As result a list of AccountInfo entities is returned.
      * @param O  (optional)
      * @param limit  (optional)
      * @param o  (optional)
@@ -1423,7 +1423,7 @@ public class AccountsApi {
 
     /**
      * Query accounts (asynchronously)
-     * Queries accounts visible to the caller. The query is given by the query parameter; use limit and start to page and o to request extra fields.
+     * Queries accounts visible to the caller. The query string must be provided by the &#x60;q&#x60; parameter. The &#x60;n&#x60; parameter can be used to limit the returned results.  [NOTE] Searching for accounts by email address can have different case sensitivity behavior depending on site configuration. See email operator for details.  As result a list of AccountInfo entities is returned.
      * @param O  (optional)
      * @param limit  (optional)
      * @param o  (optional)
@@ -1518,7 +1518,7 @@ public class AccountsApi {
 
     /**
      * Get account
-     * Returns the details of one account as an AccountInfo entity.
+     * Returns an account as an AccountInfo entity.
      * @param accountId  (required)
      * @return AccountInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1536,7 +1536,7 @@ public class AccountsApi {
 
     /**
      * Get account
-     * Returns the details of one account as an AccountInfo entity.
+     * Returns an account as an AccountInfo entity.
      * @param accountId  (required)
      * @return ApiResponse&lt;AccountInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1555,7 +1555,7 @@ public class AccountsApi {
 
     /**
      * Get account (asynchronously)
-     * Returns the details of one account as an AccountInfo entity.
+     * Returns an account as an AccountInfo entity.
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1646,7 +1646,7 @@ public class AccountsApi {
 
     /**
      * Get Active
-     * Checks if an account is active.
+     * Checks if an account is active.  If the account is inactive the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param accountId  (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1665,7 +1665,7 @@ public class AccountsApi {
 
     /**
      * Get Active
-     * Checks if an account is active.
+     * Checks if an account is active.  If the account is inactive the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param accountId  (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1685,7 +1685,7 @@ public class AccountsApi {
 
     /**
      * Get Active (asynchronously)
-     * Checks if an account is active.
+     * Checks if an account is active.  If the account is inactive the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1776,7 +1776,7 @@ public class AccountsApi {
 
     /**
      * List Contributor Agreements
-     * Gets a list of the user&#39;s signed contributor agreements.
+     * Gets a list of the user&#39;s signed contributor agreements.  [delete-draft-comments]
      * @param accountId  (required)
      * @return List&lt;AgreementInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1794,7 +1794,7 @@ public class AccountsApi {
 
     /**
      * List Contributor Agreements
-     * Gets a list of the user&#39;s signed contributor agreements.
+     * Gets a list of the user&#39;s signed contributor agreements.  [delete-draft-comments]
      * @param accountId  (required)
      * @return ApiResponse&lt;List&lt;AgreementInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1813,7 +1813,7 @@ public class AccountsApi {
 
     /**
      * List Contributor Agreements (asynchronously)
-     * Gets a list of the user&#39;s signed contributor agreements.
+     * Gets a list of the user&#39;s signed contributor agreements.  [delete-draft-comments]
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1908,7 +1908,7 @@ public class AccountsApi {
 
     /**
      * Get Avatar
-     * Retrieves the avatar image of the user.
+     * Retrieves the avatar image of the user.  With the &#x60;size&#x60; option (alias &#x60;s&#x60;) you can specify the preferred size in pixels (height and width).
      * @param accountId  (required)
      * @param size  (optional)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1925,7 +1925,7 @@ public class AccountsApi {
 
     /**
      * Get Avatar
-     * Retrieves the avatar image of the user.
+     * Retrieves the avatar image of the user.  With the &#x60;size&#x60; option (alias &#x60;s&#x60;) you can specify the preferred size in pixels (height and width).
      * @param accountId  (required)
      * @param size  (optional)
      * @return ApiResponse&lt;Void&gt;
@@ -1944,7 +1944,7 @@ public class AccountsApi {
 
     /**
      * Get Avatar (asynchronously)
-     * Retrieves the avatar image of the user.
+     * Retrieves the avatar image of the user.  With the &#x60;size&#x60; option (alias &#x60;s&#x60;) you can specify the preferred size in pixels (height and width).
      * @param accountId  (required)
      * @param size  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -2166,7 +2166,7 @@ public class AccountsApi {
 
     /**
      * List Account Capabilities
-     * Returns the global capabilities that are enabled for the specified user.
+     * Returns the global capabilities that are enabled for the specified user.  If the global capabilities for the calling user should be listed, &#x60;self&#x60; can be used as account-id. This can be used by UI tools to discover if administrative features are available to the caller, so they can hide (or show) relevant UI actions.  get::/accounts/self/capabilities?q&#x3D;createGroup
      * @param accountId  (required)
      * @param q  (optional)
      * @return Map&lt;String, Object&gt;
@@ -2185,7 +2185,7 @@ public class AccountsApi {
 
     /**
      * List Account Capabilities
-     * Returns the global capabilities that are enabled for the specified user.
+     * Returns the global capabilities that are enabled for the specified user.  If the global capabilities for the calling user should be listed, &#x60;self&#x60; can be used as account-id. This can be used by UI tools to discover if administrative features are available to the caller, so they can hide (or show) relevant UI actions.  get::/accounts/self/capabilities?q&#x3D;createGroup
      * @param accountId  (required)
      * @param q  (optional)
      * @return ApiResponse&lt;Map&lt;String, Object&gt;&gt;
@@ -2205,7 +2205,7 @@ public class AccountsApi {
 
     /**
      * List Account Capabilities (asynchronously)
-     * Returns the global capabilities that are enabled for the specified user.
+     * Returns the global capabilities that are enabled for the specified user.  If the global capabilities for the calling user should be listed, &#x60;self&#x60; can be used as account-id. This can be used by UI tools to discover if administrative features are available to the caller, so they can hide (or show) relevant UI actions.  get::/accounts/self/capabilities?q&#x3D;createGroup
      * @param accountId  (required)
      * @param q  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -2303,7 +2303,7 @@ public class AccountsApi {
 
     /**
      * Check Account Capability
-     * Checks if a user has a certain global capability.
+     * Checks if a user has a certain global capability.  If the user doesn&#39;t have the global capability the response is \&quot;&#x60;404 Not Found&#x60;\&quot;.  get::/accounts/self/capabilities/createGroup
      * @param accountId  (required)
      * @param capabilityId  (required)
      * @return File
@@ -2322,7 +2322,7 @@ public class AccountsApi {
 
     /**
      * Check Account Capability
-     * Checks if a user has a certain global capability.
+     * Checks if a user has a certain global capability.  If the user doesn&#39;t have the global capability the response is \&quot;&#x60;404 Not Found&#x60;\&quot;.  get::/accounts/self/capabilities/createGroup
      * @param accountId  (required)
      * @param capabilityId  (required)
      * @return ApiResponse&lt;File&gt;
@@ -2342,7 +2342,7 @@ public class AccountsApi {
 
     /**
      * Check Account Capability (asynchronously)
-     * Checks if a user has a certain global capability.
+     * Checks if a user has a certain global capability.  If the user doesn&#39;t have the global capability the response is \&quot;&#x60;404 Not Found&#x60;\&quot;.  get::/accounts/self/capabilities/createGroup
      * @param accountId  (required)
      * @param capabilityId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2560,7 +2560,7 @@ public class AccountsApi {
 
     /**
      * List Account Emails
-     * Returns the email addresses that are configured for the specified user.
+     * Returns the email addresses that are configured for the specified user.  ModifyAccount capability is required to view emails of other users.
      * @param accountId  (required)
      * @return List&lt;EmailInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2578,7 +2578,7 @@ public class AccountsApi {
 
     /**
      * List Account Emails
-     * Returns the email addresses that are configured for the specified user.
+     * Returns the email addresses that are configured for the specified user.  ModifyAccount capability is required to view emails of other users.
      * @param accountId  (required)
      * @return ApiResponse&lt;List&lt;EmailInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2597,7 +2597,7 @@ public class AccountsApi {
 
     /**
      * List Account Emails (asynchronously)
-     * Returns the email addresses that are configured for the specified user.
+     * Returns the email addresses that are configured for the specified user.  ModifyAccount capability is required to view emails of other users.
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2824,7 +2824,7 @@ public class AccountsApi {
 
     /**
      * Get Account External IDs
-     * Retrieves the external ids of a user account.
+     * Retrieves the external ids of a user account.  Only external ids belonging to the caller may be requested. Users that have Modify Account can request external ids that belong to other accounts.
      * @param accountId  (required)
      * @return List&lt;AccountExternalIdInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2842,7 +2842,7 @@ public class AccountsApi {
 
     /**
      * Get Account External IDs
-     * Retrieves the external ids of a user account.
+     * Retrieves the external ids of a user account.  Only external ids belonging to the caller may be requested. Users that have Modify Account can request external ids that belong to other accounts.
      * @param accountId  (required)
      * @return ApiResponse&lt;List&lt;AccountExternalIdInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2861,7 +2861,7 @@ public class AccountsApi {
 
     /**
      * Get Account External IDs (asynchronously)
-     * Retrieves the external ids of a user account.
+     * Retrieves the external ids of a user account.  Only external ids belonging to the caller may be requested. Users that have Modify Account can request external ids that belong to other accounts.
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3215,7 +3215,7 @@ public class AccountsApi {
 
     /**
      * List Groups
-     * Lists all groups that contain the specified user as a member.
+     * Lists all groups that contain the specified user as a member.  get::/accounts/self/groups/
      * @param accountId  (required)
      * @return List&lt;GroupInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3233,7 +3233,7 @@ public class AccountsApi {
 
     /**
      * List Groups
-     * Lists all groups that contain the specified user as a member.
+     * Lists all groups that contain the specified user as a member.  get::/accounts/self/groups/
      * @param accountId  (required)
      * @return ApiResponse&lt;List&lt;GroupInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3252,7 +3252,7 @@ public class AccountsApi {
 
     /**
      * List Groups (asynchronously)
-     * Lists all groups that contain the specified user as a member.
+     * Lists all groups that contain the specified user as a member.  get::/accounts/self/groups/
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3342,7 +3342,7 @@ public class AccountsApi {
 
     /**
      * Get Account Name
-     * Retrieves the full name of an account.
+     * Retrieves the full name of an account.  If the account does not have a name an empty string is returned.
      * @param accountId  (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3360,7 +3360,7 @@ public class AccountsApi {
 
     /**
      * Get Account Name
-     * Retrieves the full name of an account.
+     * Retrieves the full name of an account.  If the account does not have a name an empty string is returned.
      * @param accountId  (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3379,7 +3379,7 @@ public class AccountsApi {
 
     /**
      * Get Account Name (asynchronously)
-     * Retrieves the full name of an account.
+     * Retrieves the full name of an account.  If the account does not have a name an empty string is returned.
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3469,7 +3469,7 @@ public class AccountsApi {
 
     /**
      * Get OAuth Access Token
-     * Returns a previously obtained OAuth access token.
+     * Returns a previously obtained OAuth access token.  If there is no token available, or the token has expired and could not be renewed, \&quot;&#x60;404 Not Found&#x60;\&quot; is returned as response. Requests to obtain an access token of another user are rejected with \&quot;&#x60;403 Forbidden&#x60;\&quot;. If the &#x60;oauth_tokens&#x60; cache is disabled with &#x60;cache.oauth_tokens.memoryLimit &#x3D; 0&#x60;, \&quot;&#x60;409 Conflict&#x60;\&quot; is returned as response.  An expired token is renewed on read from its refresh token when the account&#39;s OAuth provider supports and has enabled token refresh, so the endpoint keeps returning a valid token (usable as a Git-over-HTTP password). If it cannot be renewed, the endpoint reports \&quot;&#x60;404 Not Found&#x60;\&quot; without evicting the cached entry (its refresh token is retained for a later &#x60;oauth-token evict&#x60; or &#x60;revoke&#x60;).
      * @param accountId  (required)
      * @return OAuthTokenInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3487,7 +3487,7 @@ public class AccountsApi {
 
     /**
      * Get OAuth Access Token
-     * Returns a previously obtained OAuth access token.
+     * Returns a previously obtained OAuth access token.  If there is no token available, or the token has expired and could not be renewed, \&quot;&#x60;404 Not Found&#x60;\&quot; is returned as response. Requests to obtain an access token of another user are rejected with \&quot;&#x60;403 Forbidden&#x60;\&quot;. If the &#x60;oauth_tokens&#x60; cache is disabled with &#x60;cache.oauth_tokens.memoryLimit &#x3D; 0&#x60;, \&quot;&#x60;409 Conflict&#x60;\&quot; is returned as response.  An expired token is renewed on read from its refresh token when the account&#39;s OAuth provider supports and has enabled token refresh, so the endpoint keeps returning a valid token (usable as a Git-over-HTTP password). If it cannot be renewed, the endpoint reports \&quot;&#x60;404 Not Found&#x60;\&quot; without evicting the cached entry (its refresh token is retained for a later &#x60;oauth-token evict&#x60; or &#x60;revoke&#x60;).
      * @param accountId  (required)
      * @return ApiResponse&lt;OAuthTokenInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3506,7 +3506,7 @@ public class AccountsApi {
 
     /**
      * Get OAuth Access Token (asynchronously)
-     * Returns a previously obtained OAuth access token.
+     * Returns a previously obtained OAuth access token.  If there is no token available, or the token has expired and could not be renewed, \&quot;&#x60;404 Not Found&#x60;\&quot; is returned as response. Requests to obtain an access token of another user are rejected with \&quot;&#x60;403 Forbidden&#x60;\&quot;. If the &#x60;oauth_tokens&#x60; cache is disabled with &#x60;cache.oauth_tokens.memoryLimit &#x3D; 0&#x60;, \&quot;&#x60;409 Conflict&#x60;\&quot; is returned as response.  An expired token is renewed on read from its refresh token when the account&#39;s OAuth provider supports and has enabled token refresh, so the endpoint keeps returning a valid token (usable as a Git-over-HTTP password). If it cannot be renewed, the endpoint reports \&quot;&#x60;404 Not Found&#x60;\&quot; without evicting the cached entry (its refresh token is retained for a later &#x60;oauth-token evict&#x60; or &#x60;revoke&#x60;).
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4241,7 +4241,7 @@ public class AccountsApi {
 
     /**
      * Get changes with default star
-     * Gets the changes that were starred with the default star by the identified user account.
+     * Gets the changes that were starred with the default star by the identified user account. This URL endpoint is functionally identical to the changes query &#x60;GET /changes/?q&#x3D;is:starred&#x60;. The result is a list of ChangeInfo entities.
      * @param accountId  (required)
      * @return List&lt;ChangeInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4259,7 +4259,7 @@ public class AccountsApi {
 
     /**
      * Get changes with default star
-     * Gets the changes that were starred with the default star by the identified user account.
+     * Gets the changes that were starred with the default star by the identified user account. This URL endpoint is functionally identical to the changes query &#x60;GET /changes/?q&#x3D;is:starred&#x60;. The result is a list of ChangeInfo entities.
      * @param accountId  (required)
      * @return ApiResponse&lt;List&lt;ChangeInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4278,7 +4278,7 @@ public class AccountsApi {
 
     /**
      * Get changes with default star (asynchronously)
-     * Gets the changes that were starred with the default star by the identified user account.
+     * Gets the changes that were starred with the default star by the identified user account. This URL endpoint is functionally identical to the changes query &#x60;GET /changes/?q&#x3D;is:starred&#x60;. The result is a list of ChangeInfo entities.
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4368,7 +4368,7 @@ public class AccountsApi {
 
     /**
      * Get Account State
-     * Retrieves the superset of all information related to an account. This information is useful to inspect issues with the account and its permissions. The account state is returned as an AccountStateInfo entity.
+     * Retrieves the superset of all information related to an account. This information is useful to inspect issues with the account and its permissions. The account state is returned as an AccountStateInfo entity.  Users can only get the own account state. Getting the account state of other users is not allowed. To invoke the REST endpoint users can use &#39;self&#39; as account-id in the URL, which resolves to the calling user.
      * @param accountId  (required)
      * @return AccountStateInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4386,7 +4386,7 @@ public class AccountsApi {
 
     /**
      * Get Account State
-     * Retrieves the superset of all information related to an account. This information is useful to inspect issues with the account and its permissions. The account state is returned as an AccountStateInfo entity.
+     * Retrieves the superset of all information related to an account. This information is useful to inspect issues with the account and its permissions. The account state is returned as an AccountStateInfo entity.  Users can only get the own account state. Getting the account state of other users is not allowed. To invoke the REST endpoint users can use &#39;self&#39; as account-id in the URL, which resolves to the calling user.
      * @param accountId  (required)
      * @return ApiResponse&lt;AccountStateInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4405,7 +4405,7 @@ public class AccountsApi {
 
     /**
      * Get Account State (asynchronously)
-     * Retrieves the superset of all information related to an account. This information is useful to inspect issues with the account and its permissions. The account state is returned as an AccountStateInfo entity.
+     * Retrieves the superset of all information related to an account. This information is useful to inspect issues with the account and its permissions. The account state is returned as an AccountStateInfo entity.  Users can only get the own account state. Getting the account state of other users is not allowed. To invoke the REST endpoint users can use &#39;self&#39; as account-id in the URL, which resolves to the calling user.
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4495,7 +4495,7 @@ public class AccountsApi {
 
     /**
      * Get Account Status
-     * Retrieves the status of an account.
+     * Retrieves the status of an account.  If the account does not have a status an empty string is returned.
      * @param accountId  (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4513,7 +4513,7 @@ public class AccountsApi {
 
     /**
      * Get Account Status
-     * Retrieves the status of an account.
+     * Retrieves the status of an account.  If the account does not have a status an empty string is returned.
      * @param accountId  (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4532,7 +4532,7 @@ public class AccountsApi {
 
     /**
      * Get Account Status (asynchronously)
-     * Retrieves the status of an account.
+     * Retrieves the status of an account.  If the account does not have a status an empty string is returned.
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4749,7 +4749,7 @@ public class AccountsApi {
 
     /**
      * Get Username
-     * Retrieves the username of an account.
+     * Retrieves the username of an account.  If the account does not have a username the response is \&quot;&#x60;404 Not Found&#x60;\&quot;.
      * @param accountId  (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4767,7 +4767,7 @@ public class AccountsApi {
 
     /**
      * Get Username
-     * Retrieves the username of an account.
+     * Retrieves the username of an account.  If the account does not have a username the response is \&quot;&#x60;404 Not Found&#x60;\&quot;.
      * @param accountId  (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4786,7 +4786,7 @@ public class AccountsApi {
 
     /**
      * Get Username (asynchronously)
-     * Retrieves the username of an account.
+     * Retrieves the username of an account.  If the account does not have a username the response is \&quot;&#x60;404 Not Found&#x60;\&quot;.
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -5007,7 +5007,7 @@ public class AccountsApi {
 
     /**
      * Delete Draft Comments
-     * Deletes some or all of a user&#39;s draft comments. The set of comments to delete is specified as a DeleteDraftCommentsInput entity. An empty input entity deletes all comments.
+     * Deletes some or all of a user&#39;s draft comments. The set of comments to delete is specified as a DeleteDraftCommentsInput entity. An empty input entity deletes all comments.  Only drafts belonging to the caller may be deleted.
      * @param accountId  (required)
      * @param deleteDraftCommentsInput  (optional)
      * @return List&lt;DeletedDraftCommentInfo&gt;
@@ -5026,7 +5026,7 @@ public class AccountsApi {
 
     /**
      * Delete Draft Comments
-     * Deletes some or all of a user&#39;s draft comments. The set of comments to delete is specified as a DeleteDraftCommentsInput entity. An empty input entity deletes all comments.
+     * Deletes some or all of a user&#39;s draft comments. The set of comments to delete is specified as a DeleteDraftCommentsInput entity. An empty input entity deletes all comments.  Only drafts belonging to the caller may be deleted.
      * @param accountId  (required)
      * @param deleteDraftCommentsInput  (optional)
      * @return ApiResponse&lt;List&lt;DeletedDraftCommentInfo&gt;&gt;
@@ -5046,7 +5046,7 @@ public class AccountsApi {
 
     /**
      * Delete Draft Comments (asynchronously)
-     * Deletes some or all of a user&#39;s draft comments. The set of comments to delete is specified as a DeleteDraftCommentsInput entity. An empty input entity deletes all comments.
+     * Deletes some or all of a user&#39;s draft comments. The set of comments to delete is specified as a DeleteDraftCommentsInput entity. An empty input entity deletes all comments.  Only drafts belonging to the caller may be deleted.
      * @param accountId  (required)
      * @param deleteDraftCommentsInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -5138,7 +5138,7 @@ public class AccountsApi {
 
     /**
      * Delete Account External IDs
-     * Delete a list of external ids for a user account. The target external ids must be provided as a list in the request body.
+     * Delete a list of external ids for a user account. The target external ids must be provided as a list in the request body.  Only external ids belonging to the caller may be deleted. Users that have Modify Account can delete external ids that belong to other accounts. External ids in the &#39;username:&#39; scheme can only be deleted by users that have Administrate Server or both Maintain Server and Modify Account since the user may not be able to login anymore, after the removal of the external id with scheme &#39;username:&#39;. Users cannot delete their own external id with scheme &#39;username:&#39; in order to prevent they can lock themselves out since they may not be able to login anymore.
      * @param accountId  (required)
      * @param requestBody  (optional)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5155,7 +5155,7 @@ public class AccountsApi {
 
     /**
      * Delete Account External IDs
-     * Delete a list of external ids for a user account. The target external ids must be provided as a list in the request body.
+     * Delete a list of external ids for a user account. The target external ids must be provided as a list in the request body.  Only external ids belonging to the caller may be deleted. Users that have Modify Account can delete external ids that belong to other accounts. External ids in the &#39;username:&#39; scheme can only be deleted by users that have Administrate Server or both Maintain Server and Modify Account since the user may not be able to login anymore, after the removal of the external id with scheme &#39;username:&#39;. Users cannot delete their own external id with scheme &#39;username:&#39; in order to prevent they can lock themselves out since they may not be able to login anymore.
      * @param accountId  (required)
      * @param requestBody  (optional)
      * @return ApiResponse&lt;Void&gt;
@@ -5174,7 +5174,7 @@ public class AccountsApi {
 
     /**
      * Delete Account External IDs (asynchronously)
-     * Delete a list of external ids for a user account. The target external ids must be provided as a list in the request body.
+     * Delete a list of external ids for a user account. The target external ids must be provided as a list in the request body.  Only external ids belonging to the caller may be deleted. Users that have Modify Account can delete external ids that belong to other accounts. External ids in the &#39;username:&#39; scheme can only be deleted by users that have Administrate Server or both Maintain Server and Modify Account since the user may not be able to login anymore, after the removal of the external id with scheme &#39;username:&#39;. Users cannot delete their own external id with scheme &#39;username:&#39; in order to prevent they can lock themselves out since they may not be able to login anymore.
      * @param accountId  (required)
      * @param requestBody  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -5267,7 +5267,7 @@ public class AccountsApi {
 
     /**
      * Add/Delete GPG Keys
-     * Add or delete one or more GPG keys for a user.
+     * Add or delete one or more GPG keys for a user.  The changes must be provided in the request body as a GpgKeysInput entity. Each new GPG key is provided in ASCII armored format, and must contain a self-signed certification matching a registered email or other identity of the user.
      * @param accountId  (required)
      * @param gpgKeysInput  (optional)
      * @return Map&lt;String, GpgKeyInfo&gt;
@@ -5286,7 +5286,7 @@ public class AccountsApi {
 
     /**
      * Add/Delete GPG Keys
-     * Add or delete one or more GPG keys for a user.
+     * Add or delete one or more GPG keys for a user.  The changes must be provided in the request body as a GpgKeysInput entity. Each new GPG key is provided in ASCII armored format, and must contain a self-signed certification matching a registered email or other identity of the user.
      * @param accountId  (required)
      * @param gpgKeysInput  (optional)
      * @return ApiResponse&lt;Map&lt;String, GpgKeyInfo&gt;&gt;
@@ -5306,7 +5306,7 @@ public class AccountsApi {
 
     /**
      * Add/Delete GPG Keys (asynchronously)
-     * Add or delete one or more GPG keys for a user.
+     * Add or delete one or more GPG keys for a user.  The changes must be provided in the request body as a GpgKeysInput entity. Each new GPG key is provided in ASCII armored format, and must contain a self-signed certification matching a registered email or other identity of the user.
      * @param accountId  (required)
      * @param gpgKeysInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -5521,7 +5521,7 @@ public class AccountsApi {
 
     /**
      * Add SSH Key
-     * Adds an SSH key for a user.
+     * Adds an SSH key for a user.  The SSH public key must be provided as raw content in the request body.  Trying to add an SSH key that already exists succeeds, but no new SSH key is persisted.
      * @param accountId  (required)
      * @param body  (optional)
      * @return SshKeyInfo
@@ -5540,7 +5540,7 @@ public class AccountsApi {
 
     /**
      * Add SSH Key
-     * Adds an SSH key for a user.
+     * Adds an SSH key for a user.  The SSH public key must be provided as raw content in the request body.  Trying to add an SSH key that already exists succeeds, but no new SSH key is persisted.
      * @param accountId  (required)
      * @param body  (optional)
      * @return ApiResponse&lt;SshKeyInfo&gt;
@@ -5560,7 +5560,7 @@ public class AccountsApi {
 
     /**
      * Add SSH Key (asynchronously)
-     * Adds an SSH key for a user.
+     * Adds an SSH key for a user.  The SSH public key must be provided as raw content in the request body.  Trying to add an SSH key that already exists succeeds, but no new SSH key is persisted.
      * @param accountId  (required)
      * @param body  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -5913,7 +5913,7 @@ public class AccountsApi {
 
     /**
      * Create Account
-     * Creates a new account.
+     * Creates a new account.  In the request body additional data for the account can be provided as AccountInput.
      * @param accountId  (required)
      * @param accountInput  (optional)
      * @return AccountInfo
@@ -5932,7 +5932,7 @@ public class AccountsApi {
 
     /**
      * Create Account
-     * Creates a new account.
+     * Creates a new account.  In the request body additional data for the account can be provided as AccountInput.
      * @param accountId  (required)
      * @param accountInput  (optional)
      * @return ApiResponse&lt;AccountInfo&gt;
@@ -5952,7 +5952,7 @@ public class AccountsApi {
 
     /**
      * Create Account (asynchronously)
-     * Creates a new account.
+     * Creates a new account.  In the request body additional data for the account can be provided as AccountInput.
      * @param accountId  (required)
      * @param accountInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -6043,7 +6043,7 @@ public class AccountsApi {
 
     /**
      * Set Active
-     * Sets the account state to active.
+     * Sets the account state to active.  If the account was already active the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param accountId  (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -6061,7 +6061,7 @@ public class AccountsApi {
 
     /**
      * Set Active
-     * Sets the account state to active.
+     * Sets the account state to active.  If the account was already active the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param accountId  (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -6080,7 +6080,7 @@ public class AccountsApi {
 
     /**
      * Set Active (asynchronously)
-     * Sets the account state to active.
+     * Sets the account state to active.  If the account was already active the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param accountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -6173,7 +6173,7 @@ public class AccountsApi {
 
     /**
      * Sign Contributor Agreement
-     * Signs a contributor agreement.
+     * Signs a contributor agreement.  The contributor agreement must be provided in the request body as a ContributorAgreementInput.
      * @param accountId  (required)
      * @param agreementInput  (optional)
      * @return String
@@ -6192,7 +6192,7 @@ public class AccountsApi {
 
     /**
      * Sign Contributor Agreement
-     * Signs a contributor agreement.
+     * Signs a contributor agreement.  The contributor agreement must be provided in the request body as a ContributorAgreementInput.
      * @param accountId  (required)
      * @param agreementInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -6212,7 +6212,7 @@ public class AccountsApi {
 
     /**
      * Sign Contributor Agreement (asynchronously)
-     * Signs a contributor agreement.
+     * Signs a contributor agreement.  The contributor agreement must be provided in the request body as a ContributorAgreementInput.
      * @param accountId  (required)
      * @param agreementInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -6307,7 +6307,7 @@ public class AccountsApi {
 
     /**
      * Set Display Name
-     * The new display name must be provided in the request body inside a DisplayNameInput entity.
+     * The new display name must be provided in the request body inside a DisplayNameInput entity.  As response the new display name is returned.  If the Display Name was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param accountId  (required)
      * @param displayNameInput  (optional)
      * @return String
@@ -6327,7 +6327,7 @@ public class AccountsApi {
 
     /**
      * Set Display Name
-     * The new display name must be provided in the request body inside a DisplayNameInput entity.
+     * The new display name must be provided in the request body inside a DisplayNameInput entity.  As response the new display name is returned.  If the Display Name was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param accountId  (required)
      * @param displayNameInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -6348,7 +6348,7 @@ public class AccountsApi {
 
     /**
      * Set Display Name (asynchronously)
-     * The new display name must be provided in the request body inside a DisplayNameInput entity.
+     * The new display name must be provided in the request body inside a DisplayNameInput entity.  As response the new display name is returned.  If the Display Name was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param accountId  (required)
      * @param displayNameInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -6451,7 +6451,7 @@ public class AccountsApi {
 
     /**
      * Create Account Email
-     * Registers a new email address for the user. A verification email is sent with a link that needs to be visited to confirm the email address, unless DEVELOPMENT_BECOME_ANY_ACCOUNT is used as authentication type. For the development mode email addresses are directly added without confirmation.
+     * Registers a new email address for the user. A verification email is sent with a link that needs to be visited to confirm the email address, unless &#x60;DEVELOPMENT_BECOME_ANY_ACCOUNT&#x60; is used as authentication type. For the development mode email addresses are directly added without confirmation. A Gerrit administrator may add an email address without confirmation by setting &#x60;no_confirmation&#x60; in the EmailInput. If sendemail.allowrcpt is configured, the added email address must belong to a domain that is allowed, unless &#x60;no_confirmation&#x60; is set. If sendemail.denyrcpt is configured, make sure that the added email address is *not* disallowed or belongs to a domain that is disallowed.  The EmailInput object in the request body may contain additional options for the email address.
      * @param accountId  (required)
      * @param emailId  (required)
      * @param emailInput  (optional)
@@ -6472,7 +6472,7 @@ public class AccountsApi {
 
     /**
      * Create Account Email
-     * Registers a new email address for the user. A verification email is sent with a link that needs to be visited to confirm the email address, unless DEVELOPMENT_BECOME_ANY_ACCOUNT is used as authentication type. For the development mode email addresses are directly added without confirmation.
+     * Registers a new email address for the user. A verification email is sent with a link that needs to be visited to confirm the email address, unless &#x60;DEVELOPMENT_BECOME_ANY_ACCOUNT&#x60; is used as authentication type. For the development mode email addresses are directly added without confirmation. A Gerrit administrator may add an email address without confirmation by setting &#x60;no_confirmation&#x60; in the EmailInput. If sendemail.allowrcpt is configured, the added email address must belong to a domain that is allowed, unless &#x60;no_confirmation&#x60; is set. If sendemail.denyrcpt is configured, make sure that the added email address is *not* disallowed or belongs to a domain that is disallowed.  The EmailInput object in the request body may contain additional options for the email address.
      * @param accountId  (required)
      * @param emailId  (required)
      * @param emailInput  (optional)
@@ -6494,7 +6494,7 @@ public class AccountsApi {
 
     /**
      * Create Account Email (asynchronously)
-     * Registers a new email address for the user. A verification email is sent with a link that needs to be visited to confirm the email address, unless DEVELOPMENT_BECOME_ANY_ACCOUNT is used as authentication type. For the development mode email addresses are directly added without confirmation.
+     * Registers a new email address for the user. A verification email is sent with a link that needs to be visited to confirm the email address, unless &#x60;DEVELOPMENT_BECOME_ANY_ACCOUNT&#x60; is used as authentication type. For the development mode email addresses are directly added without confirmation. A Gerrit administrator may add an email address without confirmation by setting &#x60;no_confirmation&#x60; in the EmailInput. If sendemail.allowrcpt is configured, the added email address must belong to a domain that is allowed, unless &#x60;no_confirmation&#x60; is set. If sendemail.denyrcpt is configured, make sure that the added email address is *not* disallowed or belongs to a domain that is disallowed.  The EmailInput object in the request body may contain additional options for the email address.
      * @param accountId  (required)
      * @param emailId  (required)
      * @param emailInput  (optional)
@@ -6594,7 +6594,7 @@ public class AccountsApi {
 
     /**
      * Set Avatar Email
-     * Sets an email address as the avatar email address for an account. The avatar email address is used for avatar lookup, e.g. via Gravatar.
+     * Sets an email address as the avatar email address for an account. The avatar email address is used for avatar lookup, e.g. via Gravatar.  Only an email address that is assigned to the account can be set as its avatar email address. Callers that are not the account owner must have the &#39;Modify Account&#39; global capability.  If the email address was already the avatar email address of the account the response is \&quot;&#x60;200 OK&#x60;\&quot;.  If the account is not found, or if the email address is not assigned to the account, the response is \&quot;&#x60;404 Not Found&#x60;\&quot;.
      * @param accountId  (required)
      * @param emailId  (required)
      * @return String
@@ -6613,7 +6613,7 @@ public class AccountsApi {
 
     /**
      * Set Avatar Email
-     * Sets an email address as the avatar email address for an account. The avatar email address is used for avatar lookup, e.g. via Gravatar.
+     * Sets an email address as the avatar email address for an account. The avatar email address is used for avatar lookup, e.g. via Gravatar.  Only an email address that is assigned to the account can be set as its avatar email address. Callers that are not the account owner must have the &#39;Modify Account&#39; global capability.  If the email address was already the avatar email address of the account the response is \&quot;&#x60;200 OK&#x60;\&quot;.  If the account is not found, or if the email address is not assigned to the account, the response is \&quot;&#x60;404 Not Found&#x60;\&quot;.
      * @param accountId  (required)
      * @param emailId  (required)
      * @return ApiResponse&lt;String&gt;
@@ -6633,7 +6633,7 @@ public class AccountsApi {
 
     /**
      * Set Avatar Email (asynchronously)
-     * Sets an email address as the avatar email address for an account. The avatar email address is used for avatar lookup, e.g. via Gravatar.
+     * Sets an email address as the avatar email address for an account. The avatar email address is used for avatar lookup, e.g. via Gravatar.  Only an email address that is assigned to the account can be set as its avatar email address. Callers that are not the account owner must have the &#39;Modify Account&#39; global capability.  If the email address was already the avatar email address of the account the response is \&quot;&#x60;200 OK&#x60;\&quot;.  If the account is not found, or if the email address is not assigned to the account, the response is \&quot;&#x60;404 Not Found&#x60;\&quot;.
      * @param accountId  (required)
      * @param emailId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -6731,7 +6731,7 @@ public class AccountsApi {
 
     /**
      * Set Preferred Email
-     * Sets an email address as preferred email address for an account.
+     * Sets an email address as preferred email address for an account.  If the email address was already the preferred email address of the account the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param accountId  (required)
      * @param emailId  (required)
      * @return String
@@ -6750,7 +6750,7 @@ public class AccountsApi {
 
     /**
      * Set Preferred Email
-     * Sets an email address as preferred email address for an account.
+     * Sets an email address as preferred email address for an account.  If the email address was already the preferred email address of the account the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param accountId  (required)
      * @param emailId  (required)
      * @return ApiResponse&lt;String&gt;
@@ -6770,7 +6770,7 @@ public class AccountsApi {
 
     /**
      * Set Preferred Email (asynchronously)
-     * Sets an email address as preferred email address for an account.
+     * Sets an email address as preferred email address for an account.  If the email address was already the preferred email address of the account the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param accountId  (required)
      * @param emailId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -6864,7 +6864,7 @@ public class AccountsApi {
 
     /**
      * Set Account Name
-     * Sets the full name of an account.
+     * Sets the full name of an account.  The new account name must be provided in the request body inside an AccountNameInput entity.  If the name was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.  Some realms may not allow to modify the account name. In this case the request is rejected with \&quot;&#x60;405 Method Not Allowed&#x60;\&quot;.
      * @param accountId  (required)
      * @param nameInput  (optional)
      * @return String
@@ -6883,7 +6883,7 @@ public class AccountsApi {
 
     /**
      * Set Account Name
-     * Sets the full name of an account.
+     * Sets the full name of an account.  The new account name must be provided in the request body inside an AccountNameInput entity.  If the name was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.  Some realms may not allow to modify the account name. In this case the request is rejected with \&quot;&#x60;405 Method Not Allowed&#x60;\&quot;.
      * @param accountId  (required)
      * @param nameInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -6903,7 +6903,7 @@ public class AccountsApi {
 
     /**
      * Set Account Name (asynchronously)
-     * Sets the full name of an account.
+     * Sets the full name of an account.  The new account name must be provided in the request body inside an AccountNameInput entity.  If the name was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.  Some realms may not allow to modify the account name. In this case the request is rejected with \&quot;&#x60;405 Method Not Allowed&#x60;\&quot;.
      * @param accountId  (required)
      * @param nameInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -6997,7 +6997,7 @@ public class AccountsApi {
 
     /**
      * Set/Generate HTTP Password
-     * Sets/Generates an authentication token with id legacy for an account.
+     * Sets/Generates an authentication token with id &#x60;legacy&#x60; for an account.  The options for setting/generating the HTTP password must be provided in the request body inside a HttpPasswordInput entity.  The account must have a username.  If the token was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param accountId  (required)
      * @param httpPasswordInput  (optional)
      * @return String
@@ -7017,7 +7017,7 @@ public class AccountsApi {
 
     /**
      * Set/Generate HTTP Password
-     * Sets/Generates an authentication token with id legacy for an account.
+     * Sets/Generates an authentication token with id &#x60;legacy&#x60; for an account.  The options for setting/generating the HTTP password must be provided in the request body inside a HttpPasswordInput entity.  The account must have a username.  If the token was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param accountId  (required)
      * @param httpPasswordInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -7038,7 +7038,7 @@ public class AccountsApi {
 
     /**
      * Set/Generate HTTP Password (asynchronously)
-     * Sets/Generates an authentication token with id legacy for an account.
+     * Sets/Generates an authentication token with id &#x60;legacy&#x60; for an account.  The options for setting/generating the HTTP password must be provided in the request body inside a HttpPasswordInput entity.  The account must have a username.  If the token was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param accountId  (required)
      * @param httpPasswordInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -7132,7 +7132,7 @@ public class AccountsApi {
 
     /**
      * Set User Preferences
-     * Sets the user&#39;s preferences.
+     * Sets the user&#39;s preferences.  The new preferences must be provided in the request body as a PreferencesInput entity.
      * @param accountId  (required)
      * @param generalPreferencesInfo  (optional)
      * @return GeneralPreferencesInfo
@@ -7151,7 +7151,7 @@ public class AccountsApi {
 
     /**
      * Set User Preferences
-     * Sets the user&#39;s preferences.
+     * Sets the user&#39;s preferences.  The new preferences must be provided in the request body as a PreferencesInput entity.
      * @param accountId  (required)
      * @param generalPreferencesInfo  (optional)
      * @return ApiResponse&lt;GeneralPreferencesInfo&gt;
@@ -7171,7 +7171,7 @@ public class AccountsApi {
 
     /**
      * Set User Preferences (asynchronously)
-     * Sets the user&#39;s preferences.
+     * Sets the user&#39;s preferences.  The new preferences must be provided in the request body as a PreferencesInput entity.
      * @param accountId  (required)
      * @param generalPreferencesInfo  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -7264,7 +7264,7 @@ public class AccountsApi {
 
     /**
      * Set Diff Preferences
-     * Sets the diff preferences of a user.
+     * Sets the diff preferences of a user.  The new diff preferences must be provided in the request body as a DiffPreferencesInput entity.
      * @param accountId  (required)
      * @param diffPreferencesInfo  (optional)
      * @return DiffPreferencesInfo
@@ -7283,7 +7283,7 @@ public class AccountsApi {
 
     /**
      * Set Diff Preferences
-     * Sets the diff preferences of a user.
+     * Sets the diff preferences of a user.  The new diff preferences must be provided in the request body as a DiffPreferencesInput entity.
      * @param accountId  (required)
      * @param diffPreferencesInfo  (optional)
      * @return ApiResponse&lt;DiffPreferencesInfo&gt;
@@ -7303,7 +7303,7 @@ public class AccountsApi {
 
     /**
      * Set Diff Preferences (asynchronously)
-     * Sets the diff preferences of a user.
+     * Sets the diff preferences of a user.  The new diff preferences must be provided in the request body as a DiffPreferencesInput entity.
      * @param accountId  (required)
      * @param diffPreferencesInfo  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -7396,7 +7396,7 @@ public class AccountsApi {
 
     /**
      * Set Edit Preferences
-     * Sets the edit preferences of a user.
+     * Sets the edit preferences of a user.  The new edit preferences must be provided in the request body as a EditPreferencesInfo entity.
      * @param accountId  (required)
      * @param editPreferencesInfo  (optional)
      * @return EditPreferencesInfo
@@ -7415,7 +7415,7 @@ public class AccountsApi {
 
     /**
      * Set Edit Preferences
-     * Sets the edit preferences of a user.
+     * Sets the edit preferences of a user.  The new edit preferences must be provided in the request body as a EditPreferencesInfo entity.
      * @param accountId  (required)
      * @param editPreferencesInfo  (optional)
      * @return ApiResponse&lt;EditPreferencesInfo&gt;
@@ -7435,7 +7435,7 @@ public class AccountsApi {
 
     /**
      * Set Edit Preferences (asynchronously)
-     * Sets the edit preferences of a user.
+     * Sets the edit preferences of a user.  The new edit preferences must be provided in the request body as a EditPreferencesInfo entity.
      * @param accountId  (required)
      * @param editPreferencesInfo  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -7532,7 +7532,7 @@ public class AccountsApi {
 
     /**
      * Put Default Star On Change
-     * Star a change with the default label. Changes starred with the default label are returned for the search query is:starred or has:star and automatically notify the user whenever updates are made to the change.
+     * Star a change with the default label. Changes starred with the default label are returned for the search query &#x60;is:starred&#x60; or &#x60;has:star&#x60; and automatically notify the user whenever updates are made to the change.
      * @param accountId  (required)
      * @param starredChangeId  (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -7549,7 +7549,7 @@ public class AccountsApi {
 
     /**
      * Put Default Star On Change
-     * Star a change with the default label. Changes starred with the default label are returned for the search query is:starred or has:star and automatically notify the user whenever updates are made to the change.
+     * Star a change with the default label. Changes starred with the default label are returned for the search query &#x60;is:starred&#x60; or &#x60;has:star&#x60; and automatically notify the user whenever updates are made to the change.
      * @param accountId  (required)
      * @param starredChangeId  (required)
      * @return ApiResponse&lt;Void&gt;
@@ -7568,7 +7568,7 @@ public class AccountsApi {
 
     /**
      * Put Default Star On Change (asynchronously)
-     * Star a change with the default label. Changes starred with the default label are returned for the search query is:starred or has:star and automatically notify the user whenever updates are made to the change.
+     * Star a change with the default label. Changes starred with the default label are returned for the search query &#x60;is:starred&#x60; or &#x60;has:star&#x60; and automatically notify the user whenever updates are made to the change.
      * @param accountId  (required)
      * @param starredChangeId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -7661,7 +7661,7 @@ public class AccountsApi {
 
     /**
      * Set Account Status
-     * Sets the status of an account.
+     * Sets the status of an account.  The new account status must be provided in the request body inside an AccountStatusInput entity.  If the status was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param accountId  (required)
      * @param statusInput  (optional)
      * @return String
@@ -7680,7 +7680,7 @@ public class AccountsApi {
 
     /**
      * Set Account Status
-     * Sets the status of an account.
+     * Sets the status of an account.  The new account status must be provided in the request body inside an AccountStatusInput entity.  If the status was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param accountId  (required)
      * @param statusInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -7700,7 +7700,7 @@ public class AccountsApi {
 
     /**
      * Set Account Status (asynchronously)
-     * Sets the status of an account.
+     * Sets the status of an account.  The new account status must be provided in the request body inside an AccountStatusInput entity.  If the status was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param accountId  (required)
      * @param statusInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -7800,7 +7800,7 @@ public class AccountsApi {
 
     /**
      * Create Authentication token
-     * Creates a new token for an account. The token is usually generated. Administrators can also set a specific token for an account.
+     * Creates a new token for an account. The token is usually generated. Administrators can also set a specific token for an account.  The options for setting the token must be provided in the request body inside a AuthTokenInput entity.  The account must have a username. The token-id must be unique among other token-ids used by the account. It has to start with a letter and must only contain upper- or lowercase letters, digits, &#x60;-&#x60; or &#x60;_&#x60;.
      * @param accountId  (required)
      * @param tokenId  (required)
      * @param authTokenInput  (optional)
@@ -7820,7 +7820,7 @@ public class AccountsApi {
 
     /**
      * Create Authentication token
-     * Creates a new token for an account. The token is usually generated. Administrators can also set a specific token for an account.
+     * Creates a new token for an account. The token is usually generated. Administrators can also set a specific token for an account.  The options for setting the token must be provided in the request body inside a AuthTokenInput entity.  The account must have a username. The token-id must be unique among other token-ids used by the account. It has to start with a letter and must only contain upper- or lowercase letters, digits, &#x60;-&#x60; or &#x60;_&#x60;.
      * @param accountId  (required)
      * @param tokenId  (required)
      * @param authTokenInput  (optional)
@@ -7841,7 +7841,7 @@ public class AccountsApi {
 
     /**
      * Create Authentication token (asynchronously)
-     * Creates a new token for an account. The token is usually generated. Administrators can also set a specific token for an account.
+     * Creates a new token for an account. The token is usually generated. Administrators can also set a specific token for an account.  The options for setting the token must be provided in the request body inside a AuthTokenInput entity.  The account must have a username. The token-id must be unique among other token-ids used by the account. It has to start with a letter and must only contain upper- or lowercase letters, digits, &#x60;-&#x60; or &#x60;_&#x60;.
      * @param accountId  (required)
      * @param tokenId  (required)
      * @param authTokenInput  (optional)
@@ -7936,7 +7936,7 @@ public class AccountsApi {
 
     /**
      * Set Username
-     * The new username must be provided in the request body inside a UsernameInput entity.
+     * The new username must be provided in the request body inside a UsernameInput entity.  Once set, the username cannot be changed or deleted. If attempted this fails with \&quot;&#x60;405 Method Not Allowed&#x60;\&quot;.  As response the new username is returned.
      * @param accountId  (required)
      * @param usernameInput  (optional)
      * @return String
@@ -7955,7 +7955,7 @@ public class AccountsApi {
 
     /**
      * Set Username
-     * The new username must be provided in the request body inside a UsernameInput entity.
+     * The new username must be provided in the request body inside a UsernameInput entity.  Once set, the username cannot be changed or deleted. If attempted this fails with \&quot;&#x60;405 Method Not Allowed&#x60;\&quot;.  As response the new username is returned.
      * @param accountId  (required)
      * @param usernameInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -7975,7 +7975,7 @@ public class AccountsApi {
 
     /**
      * Set Username (asynchronously)
-     * The new username must be provided in the request body inside a UsernameInput entity.
+     * The new username must be provided in the request body inside a UsernameInput entity.  Once set, the username cannot be changed or deleted. If attempted this fails with \&quot;&#x60;405 Method Not Allowed&#x60;\&quot;.  As response the new username is returned.
      * @param accountId  (required)
      * @param usernameInput  (optional)
      * @param _callback The callback to be executed when the API call finishes

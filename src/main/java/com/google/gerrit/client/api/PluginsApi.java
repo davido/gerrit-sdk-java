@@ -295,7 +295,7 @@ public class PluginsApi {
 
     /**
      * List Plugins
-     * Lists the plugins installed on the Gerrit server. Only the enabled plugins are returned unless the all option is specified.
+     * Lists the plugins installed on the Gerrit server. Only the enabled plugins are returned unless the &#x60;all&#x60; option is specified.  To be allowed to see the installed plugins, a user must be a member of a group that is granted the &#39;View Plugins&#39; capability or the &#39;Administrate Server&#39; capability.  As result a map is returned that maps the plugin IDs to PluginInfo entries. The entries in the map are sorted by plugin ID.
      * @param all  (optional)
      * @param limit  (optional)
      * @param match  (optional)
@@ -318,7 +318,7 @@ public class PluginsApi {
 
     /**
      * List Plugins
-     * Lists the plugins installed on the Gerrit server. Only the enabled plugins are returned unless the all option is specified.
+     * Lists the plugins installed on the Gerrit server. Only the enabled plugins are returned unless the &#x60;all&#x60; option is specified.  To be allowed to see the installed plugins, a user must be a member of a group that is granted the &#39;View Plugins&#39; capability or the &#39;Administrate Server&#39; capability.  As result a map is returned that maps the plugin IDs to PluginInfo entries. The entries in the map are sorted by plugin ID.
      * @param all  (optional)
      * @param limit  (optional)
      * @param match  (optional)
@@ -342,7 +342,7 @@ public class PluginsApi {
 
     /**
      * List Plugins (asynchronously)
-     * Lists the plugins installed on the Gerrit server. Only the enabled plugins are returned unless the all option is specified.
+     * Lists the plugins installed on the Gerrit server. Only the enabled plugins are returned unless the &#x60;all&#x60; option is specified.  To be allowed to see the installed plugins, a user must be a member of a group that is granted the &#39;View Plugins&#39; capability or the &#39;Administrate Server&#39; capability.  As result a map is returned that maps the plugin IDs to PluginInfo entries. The entries in the map are sorted by plugin ID.
      * @param all  (optional)
      * @param limit  (optional)
      * @param match  (optional)
@@ -564,7 +564,7 @@ public class PluginsApi {
 
     /**
      * Disable Plugin
-     * Disables a plugin on the Gerrit server.
+     * &#39;DELETE /plugins/\\{plugin-id\\}&#39;  Disables a plugin on the Gerrit server.
      * @param pluginId  (required)
      * @return PluginInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -582,7 +582,7 @@ public class PluginsApi {
 
     /**
      * Disable Plugin
-     * Disables a plugin on the Gerrit server.
+     * &#39;DELETE /plugins/\\{plugin-id\\}&#39;  Disables a plugin on the Gerrit server.
      * @param pluginId  (required)
      * @return ApiResponse&lt;PluginInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -601,7 +601,7 @@ public class PluginsApi {
 
     /**
      * Disable Plugin (asynchronously)
-     * Disables a plugin on the Gerrit server.
+     * &#39;DELETE /plugins/\\{plugin-id\\}&#39;  Disables a plugin on the Gerrit server.
      * @param pluginId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -948,7 +948,7 @@ public class PluginsApi {
 
     /**
      * Install Plugin
-     * Installs a new plugin on the Gerrit server. If a plugin with the specified name already exists it is overwritten. Note: if the plugin provides its own name in the MANIFEST file, then the plugin name from the MANIFEST file has precedence over the \\{plugin-id\\} above.
+     * Installs a new plugin on the Gerrit server. If a plugin with the specified name already exists it is overwritten. Note: if the plugin provides its own name in the MANIFEST file, then the plugin name from the MANIFEST file has precedence over the \\{plugin-id\\} above.  The plugin jar can either be sent as binary data in the request body or a URL to the plugin jar must be provided in the request body inside a PluginInput entity.  If an existing plugin was overwritten the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param pluginId  (required)
      * @param installPluginInput  (optional)
      * @return PluginInfo
@@ -967,7 +967,7 @@ public class PluginsApi {
 
     /**
      * Install Plugin
-     * Installs a new plugin on the Gerrit server. If a plugin with the specified name already exists it is overwritten. Note: if the plugin provides its own name in the MANIFEST file, then the plugin name from the MANIFEST file has precedence over the \\{plugin-id\\} above.
+     * Installs a new plugin on the Gerrit server. If a plugin with the specified name already exists it is overwritten. Note: if the plugin provides its own name in the MANIFEST file, then the plugin name from the MANIFEST file has precedence over the \\{plugin-id\\} above.  The plugin jar can either be sent as binary data in the request body or a URL to the plugin jar must be provided in the request body inside a PluginInput entity.  If an existing plugin was overwritten the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param pluginId  (required)
      * @param installPluginInput  (optional)
      * @return ApiResponse&lt;PluginInfo&gt;
@@ -987,7 +987,7 @@ public class PluginsApi {
 
     /**
      * Install Plugin (asynchronously)
-     * Installs a new plugin on the Gerrit server. If a plugin with the specified name already exists it is overwritten. Note: if the plugin provides its own name in the MANIFEST file, then the plugin name from the MANIFEST file has precedence over the \\{plugin-id\\} above.
+     * Installs a new plugin on the Gerrit server. If a plugin with the specified name already exists it is overwritten. Note: if the plugin provides its own name in the MANIFEST file, then the plugin name from the MANIFEST file has precedence over the \\{plugin-id\\} above.  The plugin jar can either be sent as binary data in the request body or a URL to the plugin jar must be provided in the request body inside a PluginInput entity.  If an existing plugin was overwritten the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param pluginId  (required)
      * @param installPluginInput  (optional)
      * @param _callback The callback to be executed when the API call finishes

@@ -211,7 +211,7 @@ public class ChangesApi {
 
     /**
      * Delete Change
-     * Deletes a change.
+     * Deletes a change.  New or abandoned changes can be deleted by their owner if the user is granted the Delete Own Changes permission, otherwise only by administrators.
      * @param changeId  (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -227,7 +227,7 @@ public class ChangesApi {
 
     /**
      * Delete Change
-     * Deletes a change.
+     * Deletes a change.  New or abandoned changes can be deleted by their owner if the user is granted the Delete Own Changes permission, otherwise only by administrators.
      * @param changeId  (required)
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -245,7 +245,7 @@ public class ChangesApi {
 
     /**
      * Delete Change (asynchronously)
-     * Deletes a change.
+     * Deletes a change.  New or abandoned changes can be deleted by their owner if the user is granted the Delete Own Changes permission, otherwise only by administrators.
      * @param changeId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -340,7 +340,7 @@ public class ChangesApi {
 
     /**
      * Remove from Attention Set
-     * &#39;POST /changes/\\{change-id\\}/attention/\\{account-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/attention/\\{account-id\\}/delete&#39;  Deletes a single user from the attention set of a change.  A user can only be removed from the attention set if they are currently in the attention set. Otherwise, the request is silently ignored.
      * @param changeId  (required)
      * @param attentionSetEntryId  (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -357,7 +357,7 @@ public class ChangesApi {
 
     /**
      * Remove from Attention Set
-     * &#39;POST /changes/\\{change-id\\}/attention/\\{account-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/attention/\\{account-id\\}/delete&#39;  Deletes a single user from the attention set of a change.  A user can only be removed from the attention set if they are currently in the attention set. Otherwise, the request is silently ignored.
      * @param changeId  (required)
      * @param attentionSetEntryId  (required)
      * @return ApiResponse&lt;Void&gt;
@@ -376,7 +376,7 @@ public class ChangesApi {
 
     /**
      * Remove from Attention Set (asynchronously)
-     * &#39;POST /changes/\\{change-id\\}/attention/\\{account-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/attention/\\{account-id\\}/delete&#39;  Deletes a single user from the attention set of a change.  A user can only be removed from the attention set if they are currently in the attention set. Otherwise, the request is silently ignored.
      * @param changeId  (required)
      * @param attentionSetEntryId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -595,7 +595,7 @@ public class ChangesApi {
 
     /**
      * Delete file in Change Edit
-     * Deletes a file from a change edit. This deletes the file from the repository completely. This is not the same as reverting or restoring a file to its previous contents.
+     * Deletes a file from a change edit. This deletes the file from the repository completely. This is not the same as reverting or restoring a file to its previous contents.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param changeEditId  (required)
      * @return Object
@@ -614,7 +614,7 @@ public class ChangesApi {
 
     /**
      * Delete file in Change Edit
-     * Deletes a file from a change edit. This deletes the file from the repository completely. This is not the same as reverting or restoring a file to its previous contents.
+     * Deletes a file from a change edit. This deletes the file from the repository completely. This is not the same as reverting or restoring a file to its previous contents.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param changeEditId  (required)
      * @return ApiResponse&lt;Object&gt;
@@ -634,7 +634,7 @@ public class ChangesApi {
 
     /**
      * Delete file in Change Edit (asynchronously)
-     * Deletes a file from a change edit. This deletes the file from the repository completely. This is not the same as reverting or restoring a file to its previous contents.
+     * Deletes a file from a change edit. This deletes the file from the repository completely. This is not the same as reverting or restoring a file to its previous contents.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param changeEditId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -731,7 +731,7 @@ public class ChangesApi {
 
     /**
      * Delete Flow
-     * Delete a flow on the change.
+     * Delete a flow on the change.  If the flow exists, but is not visible to the caller &#x60;404 Not Found&#x60; is returned.  If the caller can see the flow but is not allowed to delete it &#x60;403 Forbidden&#x60; is returned. Which permissions are required to delete a flow depends on the flow service implementation.  If no flow service is bound (i.e. if no plugin that provides a flow service is installed) &#x60;405 Method Not Allowed&#x60; is returned.
      * @param changeId  (required)
      * @param flowId  (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -748,7 +748,7 @@ public class ChangesApi {
 
     /**
      * Delete Flow
-     * Delete a flow on the change.
+     * Delete a flow on the change.  If the flow exists, but is not visible to the caller &#x60;404 Not Found&#x60; is returned.  If the caller can see the flow but is not allowed to delete it &#x60;403 Forbidden&#x60; is returned. Which permissions are required to delete a flow depends on the flow service implementation.  If no flow service is bound (i.e. if no plugin that provides a flow service is installed) &#x60;405 Method Not Allowed&#x60; is returned.
      * @param changeId  (required)
      * @param flowId  (required)
      * @return ApiResponse&lt;Void&gt;
@@ -767,7 +767,7 @@ public class ChangesApi {
 
     /**
      * Delete Flow (asynchronously)
-     * Delete a flow on the change.
+     * Delete a flow on the change.  If the flow exists, but is not visible to the caller &#x60;404 Not Found&#x60; is returned.  If the caller can see the flow but is not allowed to delete it &#x60;403 Forbidden&#x60; is returned. Which permissions are required to delete a flow depends on the flow service implementation.  If no flow service is bound (i.e. if no plugin that provides a flow service is installed) &#x60;405 Method Not Allowed&#x60; is returned.
      * @param changeId  (required)
      * @param flowId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -864,7 +864,7 @@ public class ChangesApi {
 
     /**
      * Delete Change Message
-     * &#39;POST /changes/\\{change-id\\}/messages/\\{change-message-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/messages/\\{change-message-id\\}/delete&#39;  Deletes a change message by replacing the change message with a new message, which contains the name of the user who deleted the change message and the reason why it was deleted. The reason can be provided in the request body as a DeleteChangeMessageInput entity.  Note that only users with the Administrate Server global capability are permitted to delete a change message.
      * @param changeId  (required)
      * @param changeMessageId  (required)
      * @return ChangeMessageInfo
@@ -883,7 +883,7 @@ public class ChangesApi {
 
     /**
      * Delete Change Message
-     * &#39;POST /changes/\\{change-id\\}/messages/\\{change-message-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/messages/\\{change-message-id\\}/delete&#39;  Deletes a change message by replacing the change message with a new message, which contains the name of the user who deleted the change message and the reason why it was deleted. The reason can be provided in the request body as a DeleteChangeMessageInput entity.  Note that only users with the Administrate Server global capability are permitted to delete a change message.
      * @param changeId  (required)
      * @param changeMessageId  (required)
      * @return ApiResponse&lt;ChangeMessageInfo&gt;
@@ -903,7 +903,7 @@ public class ChangesApi {
 
     /**
      * Delete Change Message (asynchronously)
-     * &#39;POST /changes/\\{change-id\\}/messages/\\{change-message-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/messages/\\{change-message-id\\}/delete&#39;  Deletes a change message by replacing the change message with a new message, which contains the name of the user who deleted the change message and the reason why it was deleted. The reason can be provided in the request body as a DeleteChangeMessageInput entity.  Note that only users with the Administrate Server global capability are permitted to delete a change message.
      * @param changeId  (required)
      * @param changeMessageId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1122,7 +1122,7 @@ public class ChangesApi {
 
     /**
      * Delete Reviewer
-     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete&#39;  Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1139,7 +1139,7 @@ public class ChangesApi {
 
     /**
      * Delete Reviewer
-     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete&#39;  Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @return ApiResponse&lt;Void&gt;
@@ -1158,7 +1158,7 @@ public class ChangesApi {
 
     /**
      * Delete Reviewer (asynchronously)
-     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete&#39;  Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1261,7 +1261,7 @@ public class ChangesApi {
 
     /**
      * Delete Vote
-     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete&#39;  Deletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.  If another user removed a user&#39;s vote, the user with the deleted vote will be added to the attention set.  Note, removing votes is generally disallowed for merged changes as this could remove approvals that were necessary for the submission and it&#39;s confusing to see a merged change which doesn&#39;t have the necessary approvals to fulfill the submit requirements.  See the description of the Remove Label permission for when users are allowed to remove votes.  * &#39;204 No Content&#39; if the vote is deleted successfully; * &#39;404 Not Found&#39; when the vote to be deleted is zero or not present. * &#39;409 Conflict&#39; when the change is merged and hence deleting votes is not allowed
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @param voteId  (required)
@@ -1279,7 +1279,7 @@ public class ChangesApi {
 
     /**
      * Delete Vote
-     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete&#39;  Deletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.  If another user removed a user&#39;s vote, the user with the deleted vote will be added to the attention set.  Note, removing votes is generally disallowed for merged changes as this could remove approvals that were necessary for the submission and it&#39;s confusing to see a merged change which doesn&#39;t have the necessary approvals to fulfill the submit requirements.  See the description of the Remove Label permission for when users are allowed to remove votes.  * &#39;204 No Content&#39; if the vote is deleted successfully; * &#39;404 Not Found&#39; when the vote to be deleted is zero or not present. * &#39;409 Conflict&#39; when the change is merged and hence deleting votes is not allowed
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @param voteId  (required)
@@ -1299,7 +1299,7 @@ public class ChangesApi {
 
     /**
      * Delete Vote (asynchronously)
-     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete&#39;  Deletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.  If another user removed a user&#39;s vote, the user with the deleted vote will be added to the attention set.  Note, removing votes is generally disallowed for merged changes as this could remove approvals that were necessary for the submission and it&#39;s confusing to see a merged change which doesn&#39;t have the necessary approvals to fulfill the submit requirements.  See the description of the Remove Label permission for when users are allowed to remove votes.  * &#39;204 No Content&#39; if the vote is deleted successfully; * &#39;404 Not Found&#39; when the vote to be deleted is zero or not present. * &#39;409 Conflict&#39; when the change is merged and hence deleting votes is not allowed
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @param voteId  (required)
@@ -1404,7 +1404,7 @@ public class ChangesApi {
 
     /**
      * Delete Comment
-     * &#39;POST /changes/\\{change-id\\}/revisions/\\{revision-id\\}/comments/\\{comment-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/revisions/\\{revision-id\\}/comments/\\{comment-id\\}/delete&#39;  Deletes a published comment of a revision. Instead of deleting the whole comment, this endpoint just replaces the comment&#39;s message with a new message, which contains the name of the user who deletes the comment and the reason why it&#39;s deleted.  This endpoint also marks the comment as resolved since deleted comments are not actionable.  Note that only users with the Administrate Server global capability are permitted to delete a comment.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param commentId  (required)
@@ -1424,7 +1424,7 @@ public class ChangesApi {
 
     /**
      * Delete Comment
-     * &#39;POST /changes/\\{change-id\\}/revisions/\\{revision-id\\}/comments/\\{comment-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/revisions/\\{revision-id\\}/comments/\\{comment-id\\}/delete&#39;  Deletes a published comment of a revision. Instead of deleting the whole comment, this endpoint just replaces the comment&#39;s message with a new message, which contains the name of the user who deletes the comment and the reason why it&#39;s deleted.  This endpoint also marks the comment as resolved since deleted comments are not actionable.  Note that only users with the Administrate Server global capability are permitted to delete a comment.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param commentId  (required)
@@ -1445,7 +1445,7 @@ public class ChangesApi {
 
     /**
      * Delete Comment (asynchronously)
-     * &#39;POST /changes/\\{change-id\\}/revisions/\\{revision-id\\}/comments/\\{comment-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/revisions/\\{revision-id\\}/comments/\\{comment-id\\}/delete&#39;  Deletes a published comment of a revision. Instead of deleting the whole comment, this endpoint just replaces the comment&#39;s message with a new message, which contains the name of the user who deletes the comment and the reason why it&#39;s deleted.  This endpoint also marks the comment as resolved since deleted comments are not actionable.  Note that only users with the Administrate Server global capability are permitted to delete a comment.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param commentId  (required)
@@ -1834,7 +1834,7 @@ public class ChangesApi {
 
     /**
      * Delete Reviewer
-     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete&#39;  Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -1852,7 +1852,7 @@ public class ChangesApi {
 
     /**
      * Delete Reviewer
-     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete&#39;  Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -1872,7 +1872,7 @@ public class ChangesApi {
 
     /**
      * Delete Reviewer (asynchronously)
-     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/delete&#39;  Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -1983,7 +1983,7 @@ public class ChangesApi {
 
     /**
      * Delete Vote
-     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete&#39;  Deletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.  If another user removed a user&#39;s vote, the user with the deleted vote will be added to the attention set.  Note, removing votes is generally disallowed for merged changes as this could remove approvals that were necessary for the submission and it&#39;s confusing to see a merged change which doesn&#39;t have the necessary approvals to fulfill the submit requirements.  See the description of the Remove Label permission for when users are allowed to remove votes.  * &#39;204 No Content&#39; if the vote is deleted successfully; * &#39;404 Not Found&#39; when the vote to be deleted is zero or not present. * &#39;409 Conflict&#39; when the change is merged and hence deleting votes is not allowed
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -2002,7 +2002,7 @@ public class ChangesApi {
 
     /**
      * Delete Vote
-     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete&#39;  Deletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.  If another user removed a user&#39;s vote, the user with the deleted vote will be added to the attention set.  Note, removing votes is generally disallowed for merged changes as this could remove approvals that were necessary for the submission and it&#39;s confusing to see a merged change which doesn&#39;t have the necessary approvals to fulfill the submit requirements.  See the description of the Remove Label permission for when users are allowed to remove votes.  * &#39;204 No Content&#39; if the vote is deleted successfully; * &#39;404 Not Found&#39; when the vote to be deleted is zero or not present. * &#39;409 Conflict&#39; when the change is merged and hence deleting votes is not allowed
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -2023,7 +2023,7 @@ public class ChangesApi {
 
     /**
      * Delete Vote (asynchronously)
-     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete&#39; --
+     * &#39;POST /changes/\\{change-id\\}/reviewers/\\{account-id\\}/votes/\\{label-id\\}/delete&#39;  Deletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.  If another user removed a user&#39;s vote, the user with the deleted vote will be added to the attention set.  Note, removing votes is generally disallowed for merged changes as this could remove approvals that were necessary for the submission and it&#39;s confusing to see a merged change which doesn&#39;t have the necessary approvals to fulfill the submit requirements.  See the description of the Remove Label permission for when users are allowed to remove votes.  * &#39;204 No Content&#39; if the vote is deleted successfully; * &#39;404 Not Found&#39; when the vote to be deleted is zero or not present. * &#39;409 Conflict&#39; when the change is merged and hence deleting votes is not allowed
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -2279,7 +2279,7 @@ public class ChangesApi {
 
     /**
      * Query changes
-     * Queries changes visible to the caller. The query is given by the repeatable query parameter; use limit/start to page and o to request extra fields.
+     * Queries changes visible to the caller. The query string must be provided by the &#x60;q&#x60; parameter. The &#x60;n&#x60; parameter can be used to limit the returned results. The &#x60;no-limit&#x60; parameter can be used remove the default limit on queries and return all results (does not apply to anonymous requests). This might not be supported by all index backends.  As result a list of ChangeInfo entries is returned. The change output is sorted by the last update time, most recently updated to oldest updated.
      * @param O  (optional)
      * @param allowIncompleteResults  (optional)
      * @param limit  (optional)
@@ -2304,7 +2304,7 @@ public class ChangesApi {
 
     /**
      * Query changes
-     * Queries changes visible to the caller. The query is given by the repeatable query parameter; use limit/start to page and o to request extra fields.
+     * Queries changes visible to the caller. The query string must be provided by the &#x60;q&#x60; parameter. The &#x60;n&#x60; parameter can be used to limit the returned results. The &#x60;no-limit&#x60; parameter can be used remove the default limit on queries and return all results (does not apply to anonymous requests). This might not be supported by all index backends.  As result a list of ChangeInfo entries is returned. The change output is sorted by the last update time, most recently updated to oldest updated.
      * @param O  (optional)
      * @param allowIncompleteResults  (optional)
      * @param limit  (optional)
@@ -2330,7 +2330,7 @@ public class ChangesApi {
 
     /**
      * Query changes (asynchronously)
-     * Queries changes visible to the caller. The query is given by the repeatable query parameter; use limit/start to page and o to request extra fields.
+     * Queries changes visible to the caller. The query string must be provided by the &#x60;q&#x60; parameter. The &#x60;n&#x60; parameter can be used to limit the returned results. The &#x60;no-limit&#x60; parameter can be used remove the default limit on queries and return all results (does not apply to anonymous requests). This might not be supported by all index backends.  As result a list of ChangeInfo entries is returned. The change output is sorted by the last update time, most recently updated to oldest updated.
      * @param O  (optional)
      * @param allowIncompleteResults  (optional)
      * @param limit  (optional)
@@ -2442,7 +2442,7 @@ public class ChangesApi {
 
     /**
      * Get change
-     * Retrieves a single change as a ChangeInfo entity; request additional data with the o parameter.
+     * Retrieves a change.  Additional fields can be obtained by adding &#x60;o&#x60; parameters, each option requires more database lookups and slows down the query response time to the client so they are generally disabled by default. Fields are described in Query Changes.  Historical state of the change can be retrieved by specifying the &#x60;meta&#x3D;SHA-1&#x60; parameter. This will use a historical NoteDb snapshot to populate ChangeInfo. If the SHA-1 is not reachable as a NoteDb state, status code 412 is returned.
      * @param changeId  (required)
      * @param O  (optional)
      * @param meta  (optional)
@@ -2463,7 +2463,7 @@ public class ChangesApi {
 
     /**
      * Get change
-     * Retrieves a single change as a ChangeInfo entity; request additional data with the o parameter.
+     * Retrieves a change.  Additional fields can be obtained by adding &#x60;o&#x60; parameters, each option requires more database lookups and slows down the query response time to the client so they are generally disabled by default. Fields are described in Query Changes.  Historical state of the change can be retrieved by specifying the &#x60;meta&#x3D;SHA-1&#x60; parameter. This will use a historical NoteDb snapshot to populate ChangeInfo. If the SHA-1 is not reachable as a NoteDb state, status code 412 is returned.
      * @param changeId  (required)
      * @param O  (optional)
      * @param meta  (optional)
@@ -2485,7 +2485,7 @@ public class ChangesApi {
 
     /**
      * Get change (asynchronously)
-     * Retrieves a single change as a ChangeInfo entity; request additional data with the o parameter.
+     * Retrieves a change.  Additional fields can be obtained by adding &#x60;o&#x60; parameters, each option requires more database lookups and slows down the query response time to the client so they are generally disabled by default. Fields are described in Query Changes.  Historical state of the change can be retrieved by specifying the &#x60;meta&#x3D;SHA-1&#x60; parameter. This will use a historical NoteDb snapshot to populate ChangeInfo. If the SHA-1 is not reachable as a NoteDb state, status code 412 is returned.
      * @param changeId  (required)
      * @param O  (optional)
      * @param meta  (optional)
@@ -2705,7 +2705,7 @@ public class ChangesApi {
 
     /**
      * Check Change
-     * Performs consistency checks on the change, and returns a ChangeInfo entity with the problems field set to a list of ProblemInfo entities.
+     * Performs consistency checks on the change, and returns a ChangeInfo entity with the &#x60;problems&#x60; field set to a list of ProblemInfo entities.  Depending on the type of problem, some fields not marked optional may be missing from the result. At least &#x60;id&#x60;, &#x60;project&#x60;, &#x60;branch&#x60;, and &#x60;_number&#x60; will be present.
      * @param changeId  (required)
      * @return ChangeInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2723,7 +2723,7 @@ public class ChangesApi {
 
     /**
      * Check Change
-     * Performs consistency checks on the change, and returns a ChangeInfo entity with the problems field set to a list of ProblemInfo entities.
+     * Performs consistency checks on the change, and returns a ChangeInfo entity with the &#x60;problems&#x60; field set to a list of ProblemInfo entities.  Depending on the type of problem, some fields not marked optional may be missing from the result. At least &#x60;id&#x60;, &#x60;project&#x60;, &#x60;branch&#x60;, and &#x60;_number&#x60; will be present.
      * @param changeId  (required)
      * @return ApiResponse&lt;ChangeInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2742,7 +2742,7 @@ public class ChangesApi {
 
     /**
      * Check Change (asynchronously)
-     * Performs consistency checks on the change, and returns a ChangeInfo entity with the problems field set to a list of ProblemInfo entities.
+     * Performs consistency checks on the change, and returns a ChangeInfo entity with the &#x60;problems&#x60; field set to a list of ProblemInfo entities.  Depending on the type of problem, some fields not marked optional may be missing from the result. At least &#x60;id&#x60;, &#x60;project&#x60;, &#x60;branch&#x60;, and &#x60;_number&#x60; will be present.
      * @param changeId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2842,7 +2842,7 @@ public class ChangesApi {
 
     /**
      * List change comments
-     * Lists the published comments of all revisions of a change, grouped by file path.
+     * Lists the published comments of all revisions of the change.  Returns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path, and the comments for each path are sorted by patch set number. Each comment has the &#x60;patch_set&#x60; and &#x60;author&#x60; fields set.  If the &#x60;enable-context&#x60; request parameter is set to true, the comment entries will contain a list of ContextLine containing the lines of the source file where the comment was written.  The &#x60;context-padding&#x60; request parameter can be used to specify an extra number of context lines to be added before and after the comment range. This parameter only works if &#x60;enable-context&#x60; is set to true.
      * @param changeId  (required)
      * @param contextPadding  (optional)
      * @param enableContext  (optional)
@@ -2862,7 +2862,7 @@ public class ChangesApi {
 
     /**
      * List change comments
-     * Lists the published comments of all revisions of a change, grouped by file path.
+     * Lists the published comments of all revisions of the change.  Returns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path, and the comments for each path are sorted by patch set number. Each comment has the &#x60;patch_set&#x60; and &#x60;author&#x60; fields set.  If the &#x60;enable-context&#x60; request parameter is set to true, the comment entries will contain a list of ContextLine containing the lines of the source file where the comment was written.  The &#x60;context-padding&#x60; request parameter can be used to specify an extra number of context lines to be added before and after the comment range. This parameter only works if &#x60;enable-context&#x60; is set to true.
      * @param changeId  (required)
      * @param contextPadding  (optional)
      * @param enableContext  (optional)
@@ -2883,7 +2883,7 @@ public class ChangesApi {
 
     /**
      * List change comments (asynchronously)
-     * Lists the published comments of all revisions of a change, grouped by file path.
+     * Lists the published comments of all revisions of the change.  Returns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path, and the comments for each path are sorted by patch set number. Each comment has the &#x60;patch_set&#x60; and &#x60;author&#x60; fields set.  If the &#x60;enable-context&#x60; request parameter is set to true, the comment entries will contain a list of ContextLine containing the lines of the source file where the comment was written.  The &#x60;context-padding&#x60; request parameter can be used to specify an extra number of context lines to be added before and after the comment range. This parameter only works if &#x60;enable-context&#x60; is set to true.
      * @param changeId  (required)
      * @param contextPadding  (optional)
      * @param enableContext  (optional)
@@ -3113,7 +3113,7 @@ public class ChangesApi {
 
     /**
      * Get change detail
-     * Retrieves a change with labels, detailed labels, detailed accounts, reviewer updates, and messages.
+     * Retrieves a change with labels, detailed labels, detailed accounts, reviewer updates, and messages.  Additional fields can be obtained by adding &#x60;o&#x60; parameters, each option requires more database lookups and slows down the query response time to the client so they are generally disabled by default. Fields are described in Query Changes.
      * @param changeId  (required)
      * @param O  (optional)
      * @param o  (optional)
@@ -3132,7 +3132,7 @@ public class ChangesApi {
 
     /**
      * Get change detail
-     * Retrieves a change with labels, detailed labels, detailed accounts, reviewer updates, and messages.
+     * Retrieves a change with labels, detailed labels, detailed accounts, reviewer updates, and messages.  Additional fields can be obtained by adding &#x60;o&#x60; parameters, each option requires more database lookups and slows down the query response time to the client so they are generally disabled by default. Fields are described in Query Changes.
      * @param changeId  (required)
      * @param O  (optional)
      * @param o  (optional)
@@ -3153,7 +3153,7 @@ public class ChangesApi {
 
     /**
      * Get change detail (asynchronously)
-     * Retrieves a change with labels, detailed labels, detailed accounts, reviewer updates, and messages.
+     * Retrieves a change with labels, detailed labels, detailed accounts, reviewer updates, and messages.  Additional fields can be obtained by adding &#x60;o&#x60; parameters, each option requires more database lookups and slows down the query response time to the client so they are generally disabled by default. Fields are described in Query Changes.
      * @param changeId  (required)
      * @param O  (optional)
      * @param o  (optional)
@@ -3255,7 +3255,7 @@ public class ChangesApi {
 
     /**
      * List Change Drafts
-     * Lists the draft comments of all revisions of the change that belong to the calling user.
+     * Lists the draft comments of all revisions of the change that belong to the calling user.  Returns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path, and the comments for each path are sorted by patch set number. Each comment has the &#x60;patch_set&#x60; field set, and no &#x60;author&#x60;.  The &#x60;enable-context&#x60; and &#x60;context-padding&#x60; request parameters can be used to request comment context. See List Change Comments for more details.
      * @param changeId  (required)
      * @param contextPadding  (optional)
      * @param enableContext  (optional)
@@ -3275,7 +3275,7 @@ public class ChangesApi {
 
     /**
      * List Change Drafts
-     * Lists the draft comments of all revisions of the change that belong to the calling user.
+     * Lists the draft comments of all revisions of the change that belong to the calling user.  Returns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path, and the comments for each path are sorted by patch set number. Each comment has the &#x60;patch_set&#x60; field set, and no &#x60;author&#x60;.  The &#x60;enable-context&#x60; and &#x60;context-padding&#x60; request parameters can be used to request comment context. See List Change Comments for more details.
      * @param changeId  (required)
      * @param contextPadding  (optional)
      * @param enableContext  (optional)
@@ -3296,7 +3296,7 @@ public class ChangesApi {
 
     /**
      * List Change Drafts (asynchronously)
-     * Lists the draft comments of all revisions of the change that belong to the calling user.
+     * Lists the draft comments of all revisions of the change that belong to the calling user.  Returns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path, and the comments for each path are sorted by patch set number. Each comment has the &#x60;patch_set&#x60; field set, and no &#x60;author&#x60;.  The &#x60;enable-context&#x60; and &#x60;context-padding&#x60; request parameters can be used to request comment context. See List Change Comments for more details.
      * @param changeId  (required)
      * @param contextPadding  (optional)
      * @param enableContext  (optional)
@@ -3556,7 +3556,7 @@ public class ChangesApi {
 
     /**
      * Retrieve file content from Change Edit
-     * Retrieves content of a file from a change edit.
+     * Retrieves content of a file from a change edit.  Alternatively, if the only value of the Accept request header is &#x60;application/json&#x60; the content is returned as JSON string and &#x60;X-FYI-Content-Encoding&#x60; is set to &#x60;json&#x60;.
      * @param changeId  (required)
      * @param changeEditId  (required)
      * @param base  (optional)
@@ -3577,7 +3577,7 @@ public class ChangesApi {
 
     /**
      * Retrieve file content from Change Edit
-     * Retrieves content of a file from a change edit.
+     * Retrieves content of a file from a change edit.  Alternatively, if the only value of the Accept request header is &#x60;application/json&#x60; the content is returned as JSON string and &#x60;X-FYI-Content-Encoding&#x60; is set to &#x60;json&#x60;.
      * @param changeId  (required)
      * @param changeEditId  (required)
      * @param base  (optional)
@@ -3599,7 +3599,7 @@ public class ChangesApi {
 
     /**
      * Retrieve file content from Change Edit (asynchronously)
-     * Retrieves content of a file from a change edit.
+     * Retrieves content of a file from a change edit.  Alternatively, if the only value of the Accept request header is &#x60;application/json&#x60; the content is returned as JSON string and &#x60;X-FYI-Content-Encoding&#x60; is set to &#x60;json&#x60;.
      * @param changeId  (required)
      * @param changeEditId  (required)
      * @param base  (optional)
@@ -3834,7 +3834,7 @@ public class ChangesApi {
 
     /**
      * Retrieve commit message from Change Edit or current patch set of the change
-     * Retrieves commit message from change edit.
+     * Retrieves commit message from change edit.  If the &#x60;base&#x60; parameter is set to true, the returned message is from the revision that the edit is based on.
      * @param changeId  (required)
      * @param base  (optional)
      * @return File
@@ -3853,7 +3853,7 @@ public class ChangesApi {
 
     /**
      * Retrieve commit message from Change Edit or current patch set of the change
-     * Retrieves commit message from change edit.
+     * Retrieves commit message from change edit.  If the &#x60;base&#x60; parameter is set to true, the returned message is from the revision that the edit is based on.
      * @param changeId  (required)
      * @param base  (optional)
      * @return ApiResponse&lt;File&gt;
@@ -3873,7 +3873,7 @@ public class ChangesApi {
 
     /**
      * Retrieve commit message from Change Edit or current patch set of the change (asynchronously)
-     * Retrieves commit message from change edit.
+     * Retrieves commit message from change edit.  If the &#x60;base&#x60; parameter is set to true, the returned message is from the revision that the edit is based on.
      * @param changeId  (required)
      * @param base  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -3964,7 +3964,7 @@ public class ChangesApi {
 
     /**
      * List Flows
-     * Lists the flows of a change that are visible to the caller.
+     * Lists the flows of a change that are visible to the caller.  As result a list of FlowInfo entries is returned.  The order of the returned flows is stable, but depends on the flow service implementation.  Flows that are not visible to the caller are omitted from the result. Which permissions are required to see a flow depends on the flow service implementation.  If no flow service is bound (i.e. if no plugin that provides a flow service is installed) &#x60;405 Method Not Allowed&#x60; is returned.
      * @param changeId  (required)
      * @return List&lt;FlowInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3982,7 +3982,7 @@ public class ChangesApi {
 
     /**
      * List Flows
-     * Lists the flows of a change that are visible to the caller.
+     * Lists the flows of a change that are visible to the caller.  As result a list of FlowInfo entries is returned.  The order of the returned flows is stable, but depends on the flow service implementation.  Flows that are not visible to the caller are omitted from the result. Which permissions are required to see a flow depends on the flow service implementation.  If no flow service is bound (i.e. if no plugin that provides a flow service is installed) &#x60;405 Method Not Allowed&#x60; is returned.
      * @param changeId  (required)
      * @return ApiResponse&lt;List&lt;FlowInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4001,7 +4001,7 @@ public class ChangesApi {
 
     /**
      * List Flows (asynchronously)
-     * Lists the flows of a change that are visible to the caller.
+     * Lists the flows of a change that are visible to the caller.  As result a list of FlowInfo entries is returned.  The order of the returned flows is stable, but depends on the flow service implementation.  Flows that are not visible to the caller are omitted from the result. Which permissions are required to see a flow depends on the flow service implementation.  If no flow service is bound (i.e. if no plugin that provides a flow service is installed) &#x60;405 Method Not Allowed&#x60; is returned.
      * @param changeId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4091,7 +4091,7 @@ public class ChangesApi {
 
     /**
      * List Flows Actions
-     * Lists the flows actions that are configured for the given change.
+     * Lists the flows actions that are configured for the given change.  As result a list of FlowActionTypeInfo entries is returned.
      * @param changeId  (required)
      * @return List&lt;FlowActionTypeInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4109,7 +4109,7 @@ public class ChangesApi {
 
     /**
      * List Flows Actions
-     * Lists the flows actions that are configured for the given change.
+     * Lists the flows actions that are configured for the given change.  As result a list of FlowActionTypeInfo entries is returned.
      * @param changeId  (required)
      * @return ApiResponse&lt;List&lt;FlowActionTypeInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4128,7 +4128,7 @@ public class ChangesApi {
 
     /**
      * List Flows Actions (asynchronously)
-     * Lists the flows actions that are configured for the given change.
+     * Lists the flows actions that are configured for the given change.  As result a list of FlowActionTypeInfo entries is returned.
      * @param changeId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4225,7 +4225,7 @@ public class ChangesApi {
 
     /**
      * Get Flow
-     * Gets a flow on the change.
+     * Gets a flow on the change.  If the flow exists, but is not visible to the caller &#x60;404 Not Found&#x60; is returned. Which permissions are required to see a flow depends on the flow service implementation.  If no flow service is bound (i.e. if no plugin that provides a flow service is installed) &#x60;405 Method Not Allowed&#x60; is returned.
      * @param changeId  (required)
      * @param flowId  (required)
      * @return FlowInfo
@@ -4244,7 +4244,7 @@ public class ChangesApi {
 
     /**
      * Get Flow
-     * Gets a flow on the change.
+     * Gets a flow on the change.  If the flow exists, but is not visible to the caller &#x60;404 Not Found&#x60; is returned. Which permissions are required to see a flow depends on the flow service implementation.  If no flow service is bound (i.e. if no plugin that provides a flow service is installed) &#x60;405 Method Not Allowed&#x60; is returned.
      * @param changeId  (required)
      * @param flowId  (required)
      * @return ApiResponse&lt;FlowInfo&gt;
@@ -4264,7 +4264,7 @@ public class ChangesApi {
 
     /**
      * Get Flow (asynchronously)
-     * Gets a flow on the change.
+     * Gets a flow on the change.  If the flow exists, but is not visible to the caller &#x60;404 Not Found&#x60; is returned. Which permissions are required to see a flow depends on the flow service implementation.  If no flow service is bound (i.e. if no plugin that provides a flow service is installed) &#x60;405 Method Not Allowed&#x60; is returned.
      * @param changeId  (required)
      * @param flowId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -4609,7 +4609,7 @@ public class ChangesApi {
 
     /**
      * Is Flows Enabled
-     * Returns whether flows are enabled for this change.
+     * Returns whether flows are enabled for this change.  As result an IsFlowsEnabledInfo entity is returned.
      * @param changeId  (required)
      * @return IsFlowsEnabledInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4627,7 +4627,7 @@ public class ChangesApi {
 
     /**
      * Is Flows Enabled
-     * Returns whether flows are enabled for this change.
+     * Returns whether flows are enabled for this change.  As result an IsFlowsEnabledInfo entity is returned.
      * @param changeId  (required)
      * @return ApiResponse&lt;IsFlowsEnabledInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4646,7 +4646,7 @@ public class ChangesApi {
 
     /**
      * Is Flows Enabled (asynchronously)
-     * Returns whether flows are enabled for this change.
+     * Returns whether flows are enabled for this change.  As result an IsFlowsEnabledInfo entity is returned.
      * @param changeId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4736,7 +4736,7 @@ public class ChangesApi {
 
     /**
      * Get Commit Message
-     * Returns the commit message of the change (from the current patch set).
+     * Returns the commit message of the change (from the current patch set).  The commit message is returned as a CommitMessageInfo entity.  Response
      * @param changeId  (required)
      * @return CommitMessageInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4754,7 +4754,7 @@ public class ChangesApi {
 
     /**
      * Get Commit Message
-     * Returns the commit message of the change (from the current patch set).
+     * Returns the commit message of the change (from the current patch set).  The commit message is returned as a CommitMessageInfo entity.  Response
      * @param changeId  (required)
      * @return ApiResponse&lt;CommitMessageInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4773,7 +4773,7 @@ public class ChangesApi {
 
     /**
      * Get Commit Message (asynchronously)
-     * Returns the commit message of the change (from the current patch set).
+     * Returns the commit message of the change (from the current patch set).  The commit message is returned as a CommitMessageInfo entity.  Response
      * @param changeId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4863,7 +4863,7 @@ public class ChangesApi {
 
     /**
      * List change messages
-     * Lists the messages of a change as ChangeMessageInfo entities.
+     * Lists all the messages of a change including detailed account information.
      * @param changeId  (required)
      * @return List&lt;ChangeMessageInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4881,7 +4881,7 @@ public class ChangesApi {
 
     /**
      * List change messages
-     * Lists the messages of a change as ChangeMessageInfo entities.
+     * Lists all the messages of a change including detailed account information.
      * @param changeId  (required)
      * @return ApiResponse&lt;List&lt;ChangeMessageInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4900,7 +4900,7 @@ public class ChangesApi {
 
     /**
      * List change messages (asynchronously)
-     * Lists the messages of a change as ChangeMessageInfo entities.
+     * Lists all the messages of a change including detailed account information.
      * @param changeId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -5147,7 +5147,7 @@ public class ChangesApi {
 
     /**
      * Get Meta Diff
-     * Retrieves the difference between two historical states of a change by specifying the old&#x3D;SHA-1 and the meta&#x3D;SHA-1 parameters.
+     * Retrieves the difference between two historical states of a change by specifying the &#x60;old&#x3D;SHA-1&#x60; and the &#x60;meta&#x3D;SHA-1&#x60; parameters.  If the &#x60;old&#x60; parameter is not provided, the parent of the &#x60;meta&#x60; SHA-1 is used. If the &#x60;meta&#x60; parameter is not provided, the current state of the change is used. If neither are provided, the difference between the current state of the change and its previous state is returned.  Additional fields can be obtained by adding &#x60;o&#x60; parameters, analogous to Get Change, and the same concerns for Get Change hold for this endpoint too. Fields are described in Query Changes.  If the provided SHA-1 for &#x60;meta&#x60; is not reachable as a NoteDb state, the status code 412 is returned. If the SHA-1 for &#x60;old&#x60; is not reachable, the difference between the change at state &#x60;meta&#x60; and an empty change is returned.
      * @param changeId  (required)
      * @param O  (optional)
      * @param meta  (optional)
@@ -5169,7 +5169,7 @@ public class ChangesApi {
 
     /**
      * Get Meta Diff
-     * Retrieves the difference between two historical states of a change by specifying the old&#x3D;SHA-1 and the meta&#x3D;SHA-1 parameters.
+     * Retrieves the difference between two historical states of a change by specifying the &#x60;old&#x3D;SHA-1&#x60; and the &#x60;meta&#x3D;SHA-1&#x60; parameters.  If the &#x60;old&#x60; parameter is not provided, the parent of the &#x60;meta&#x60; SHA-1 is used. If the &#x60;meta&#x60; parameter is not provided, the current state of the change is used. If neither are provided, the difference between the current state of the change and its previous state is returned.  Additional fields can be obtained by adding &#x60;o&#x60; parameters, analogous to Get Change, and the same concerns for Get Change hold for this endpoint too. Fields are described in Query Changes.  If the provided SHA-1 for &#x60;meta&#x60; is not reachable as a NoteDb state, the status code 412 is returned. If the SHA-1 for &#x60;old&#x60; is not reachable, the difference between the change at state &#x60;meta&#x60; and an empty change is returned.
      * @param changeId  (required)
      * @param O  (optional)
      * @param meta  (optional)
@@ -5192,7 +5192,7 @@ public class ChangesApi {
 
     /**
      * Get Meta Diff (asynchronously)
-     * Retrieves the difference between two historical states of a change by specifying the old&#x3D;SHA-1 and the meta&#x3D;SHA-1 parameters.
+     * Retrieves the difference between two historical states of a change by specifying the &#x60;old&#x3D;SHA-1&#x60; and the &#x60;meta&#x3D;SHA-1&#x60; parameters.  If the &#x60;old&#x60; parameter is not provided, the parent of the &#x60;meta&#x60; SHA-1 is used. If the &#x60;meta&#x60; parameter is not provided, the current state of the change is used. If neither are provided, the difference between the current state of the change and its previous state is returned.  Additional fields can be obtained by adding &#x60;o&#x60; parameters, analogous to Get Change, and the same concerns for Get Change hold for this endpoint too. Fields are described in Query Changes.  If the provided SHA-1 for &#x60;meta&#x60; is not reachable as a NoteDb state, the status code 412 is returned. If the SHA-1 for &#x60;old&#x60; is not reachable, the difference between the change at state &#x60;meta&#x60; and an empty change is returned.
      * @param changeId  (required)
      * @param O  (optional)
      * @param meta  (optional)
@@ -5291,7 +5291,7 @@ public class ChangesApi {
 
     /**
      * Get Pure Revert
-     * Check if the given change is a pure revert of the change it references in revertOf. Optionally, the query parameter o can be passed in to specify a commit (SHA-1 in 40 digit hex representation) to check against. It takes precedence over revertOf. If the change has no reference in revertOf, the parameter is mandatory.
+     * Check if the given change is a pure revert of the change it references in &#x60;revertOf&#x60;. Optionally, the query parameter &#x60;o&#x60; can be passed in to specify a commit (SHA-1 in 40 digit hex representation) to check against. It takes precedence over &#x60;revertOf&#x60;. If the change has no reference in &#x60;revertOf&#x60;, the parameter is mandatory.  As response a PureRevertInfo entity is returned.
      * @param changeId  (required)
      * @param claimedOriginal  (optional)
      * @return PureRevertInfo
@@ -5310,7 +5310,7 @@ public class ChangesApi {
 
     /**
      * Get Pure Revert
-     * Check if the given change is a pure revert of the change it references in revertOf. Optionally, the query parameter o can be passed in to specify a commit (SHA-1 in 40 digit hex representation) to check against. It takes precedence over revertOf. If the change has no reference in revertOf, the parameter is mandatory.
+     * Check if the given change is a pure revert of the change it references in &#x60;revertOf&#x60;. Optionally, the query parameter &#x60;o&#x60; can be passed in to specify a commit (SHA-1 in 40 digit hex representation) to check against. It takes precedence over &#x60;revertOf&#x60;. If the change has no reference in &#x60;revertOf&#x60;, the parameter is mandatory.  As response a PureRevertInfo entity is returned.
      * @param changeId  (required)
      * @param claimedOriginal  (optional)
      * @return ApiResponse&lt;PureRevertInfo&gt;
@@ -5330,7 +5330,7 @@ public class ChangesApi {
 
     /**
      * Get Pure Revert (asynchronously)
-     * Check if the given change is a pure revert of the change it references in revertOf. Optionally, the query parameter o can be passed in to specify a commit (SHA-1 in 40 digit hex representation) to check against. It takes precedence over revertOf. If the change has no reference in revertOf, the parameter is mandatory.
+     * Check if the given change is a pure revert of the change it references in &#x60;revertOf&#x60;. Optionally, the query parameter &#x60;o&#x60; can be passed in to specify a commit (SHA-1 in 40 digit hex representation) to check against. It takes precedence over &#x60;revertOf&#x60;. If the change has no reference in &#x60;revertOf&#x60;, the parameter is mandatory.  As response a PureRevertInfo entity is returned.
      * @param changeId  (required)
      * @param claimedOriginal  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -5564,7 +5564,7 @@ public class ChangesApi {
 
     /**
      * List reviewers
-     * Lists the reviewers of a change as ReviewerInfo entities.
+     * Lists the reviewers of a change.  As result a list of ReviewerInfo entries is returned.
      * @param changeId  (required)
      * @return List&lt;ReviewerInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5582,7 +5582,7 @@ public class ChangesApi {
 
     /**
      * List reviewers
-     * Lists the reviewers of a change as ReviewerInfo entities.
+     * Lists the reviewers of a change.  As result a list of ReviewerInfo entries is returned.
      * @param changeId  (required)
      * @return ApiResponse&lt;List&lt;ReviewerInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5601,7 +5601,7 @@ public class ChangesApi {
 
     /**
      * List reviewers (asynchronously)
-     * Lists the reviewers of a change as ReviewerInfo entities.
+     * Lists the reviewers of a change.  As result a list of ReviewerInfo entries is returned.
      * @param changeId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -5698,7 +5698,7 @@ public class ChangesApi {
 
     /**
      * Get Reviewer
-     * Retrieves a reviewer of a change.
+     * Retrieves a reviewer of a change.  As response a ReviewerInfo entity is returned that describes the reviewer.
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @return List&lt;ReviewerInfo&gt;
@@ -5717,7 +5717,7 @@ public class ChangesApi {
 
     /**
      * Get Reviewer
-     * Retrieves a reviewer of a change.
+     * Retrieves a reviewer of a change.  As response a ReviewerInfo entity is returned that describes the reviewer.
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @return ApiResponse&lt;List&lt;ReviewerInfo&gt;&gt;
@@ -5737,7 +5737,7 @@ public class ChangesApi {
 
     /**
      * Get Reviewer (asynchronously)
-     * Retrieves a reviewer of a change.
+     * Retrieves a reviewer of a change.  As response a ReviewerInfo entity is returned that describes the reviewer.
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -6109,7 +6109,7 @@ public class ChangesApi {
 
     /**
      * Get Revision Actions
-     * Retrieves revision actions of the revision of a change.
+     * Retrieves revision actions of the revision of a change.  The response includes an &#x60;aiReview&#x60; entry only when the caller&#39;s &#x60;aiReview&#x60; permission is denied for the change. The entry is omitted when the permission is allowed (default) or when the permission backend errors; absence is treated by the UI as \&quot;allowed\&quot;, preserving backwards compatibility with servers that do not emit the entry.  The response is a flat map of possible revision REST endpoint names mapped to their ActionInfo.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return Map&lt;String, ActionInfo&gt;
@@ -6128,7 +6128,7 @@ public class ChangesApi {
 
     /**
      * Get Revision Actions
-     * Retrieves revision actions of the revision of a change.
+     * Retrieves revision actions of the revision of a change.  The response includes an &#x60;aiReview&#x60; entry only when the caller&#39;s &#x60;aiReview&#x60; permission is denied for the change. The entry is omitted when the permission is allowed (default) or when the permission backend errors; absence is treated by the UI as \&quot;allowed\&quot;, preserving backwards compatibility with servers that do not emit the entry.  The response is a flat map of possible revision REST endpoint names mapped to their ActionInfo.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return ApiResponse&lt;Map&lt;String, ActionInfo&gt;&gt;
@@ -6148,7 +6148,7 @@ public class ChangesApi {
 
     /**
      * Get Revision Actions (asynchronously)
-     * Retrieves revision actions of the revision of a change.
+     * Retrieves revision actions of the revision of a change.  The response includes an &#x60;aiReview&#x60; entry only when the caller&#39;s &#x60;aiReview&#x60; permission is denied for the change. The entry is omitted when the permission is allowed (default) or when the permission backend errors; absence is treated by the UI as \&quot;allowed\&quot;, preserving backwards compatibility with servers that do not emit the entry.  The response is a flat map of possible revision REST endpoint names mapped to their ActionInfo.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -6251,7 +6251,7 @@ public class ChangesApi {
 
     /**
      * Get Archive
-     * Retrieves an archive of the files in a revision.
+     * Retrieves an archive of the files in a revision.  The archive format is specified with the &#x60;format&#x60; request parameter. The supported formats depend on the server configuration; typical values are &#x60;tgz&#x60;, &#x60;tar&#x60;, &#x60;tbz2&#x60; and &#x60;txz&#x60;. The response body is the binary content of the archive.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param format  (optional)
@@ -6271,7 +6271,7 @@ public class ChangesApi {
 
     /**
      * Get Archive
-     * Retrieves an archive of the files in a revision.
+     * Retrieves an archive of the files in a revision.  The archive format is specified with the &#x60;format&#x60; request parameter. The supported formats depend on the server configuration; typical values are &#x60;tgz&#x60;, &#x60;tar&#x60;, &#x60;tbz2&#x60; and &#x60;txz&#x60;. The response body is the binary content of the archive.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param format  (optional)
@@ -6292,7 +6292,7 @@ public class ChangesApi {
 
     /**
      * Get Archive (asynchronously)
-     * Retrieves an archive of the files in a revision.
+     * Retrieves an archive of the files in a revision.  The archive format is specified with the &#x60;format&#x60; request parameter. The supported formats depend on the server configuration; typical values are &#x60;tgz&#x60;, &#x60;tar&#x60;, &#x60;tbz2&#x60; and &#x60;txz&#x60;. The response body is the binary content of the archive.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param format  (optional)
@@ -6391,7 +6391,7 @@ public class ChangesApi {
 
     /**
      * List revision comments
-     * Lists the published comments of a revision, grouped by file path.
+     * Lists the published comments of a revision.  As result a map is returned that maps the file path to a list of CommentInfo entries. The entries in the map are sorted by file path and only include file (or inline) comments. Use the Get Change Detail endpoint to retrieve the general change message (or comment).
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return Map&lt;String, List&lt;CommentInfo&gt;&gt;
@@ -6410,7 +6410,7 @@ public class ChangesApi {
 
     /**
      * List revision comments
-     * Lists the published comments of a revision, grouped by file path.
+     * Lists the published comments of a revision.  As result a map is returned that maps the file path to a list of CommentInfo entries. The entries in the map are sorted by file path and only include file (or inline) comments. Use the Get Change Detail endpoint to retrieve the general change message (or comment).
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return ApiResponse&lt;Map&lt;String, List&lt;CommentInfo&gt;&gt;&gt;
@@ -6430,7 +6430,7 @@ public class ChangesApi {
 
     /**
      * List revision comments (asynchronously)
-     * Lists the published comments of a revision, grouped by file path.
+     * Lists the published comments of a revision.  As result a map is returned that maps the file path to a list of CommentInfo entries. The entries in the map are sorted by file path and only include file (or inline) comments. Use the Get Change Detail endpoint to retrieve the general change message (or comment).
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -6680,7 +6680,7 @@ public class ChangesApi {
 
     /**
      * Get commit
-     * Retrieves the commit of a revision as a CommitInfo entity.
+     * Retrieves a parsed commit of a revision.  Adding query parameter &#x60;links&#x60; (for example &#x60;/changes/.../commit?links&#x60;) returns a CommitInfo with the additional field &#x60;web_links&#x60;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param links  (optional)
@@ -6700,7 +6700,7 @@ public class ChangesApi {
 
     /**
      * Get commit
-     * Retrieves the commit of a revision as a CommitInfo entity.
+     * Retrieves a parsed commit of a revision.  Adding query parameter &#x60;links&#x60; (for example &#x60;/changes/.../commit?links&#x60;) returns a CommitInfo with the additional field &#x60;web_links&#x60;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param links  (optional)
@@ -6721,7 +6721,7 @@ public class ChangesApi {
 
     /**
      * Get commit (asynchronously)
-     * Retrieves the commit of a revision as a CommitInfo entity.
+     * Retrieves a parsed commit of a revision.  Adding query parameter &#x60;links&#x60; (for example &#x60;/changes/.../commit?links&#x60;) returns a CommitInfo with the additional field &#x60;web_links&#x60;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param links  (optional)
@@ -6820,7 +6820,7 @@ public class ChangesApi {
 
     /**
      * Get Description
-     * Retrieves the description of a patch set.
+     * Retrieves the description of a patch set.  If the patch set does not have a description an empty string is returned.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return String
@@ -6839,7 +6839,7 @@ public class ChangesApi {
 
     /**
      * Get Description
-     * Retrieves the description of a patch set.
+     * Retrieves the description of a patch set.  If the patch set does not have a description an empty string is returned.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return ApiResponse&lt;String&gt;
@@ -6859,7 +6859,7 @@ public class ChangesApi {
 
     /**
      * Get Description (asynchronously)
-     * Retrieves the description of a patch set.
+     * Retrieves the description of a patch set.  If the patch set does not have a description an empty string is returned.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -6957,7 +6957,7 @@ public class ChangesApi {
 
     /**
      * List draft comments
-     * Lists the draft comments of the calling user on a revision, grouped by file path.
+     * Lists the draft comments of a revision that belong to the calling user.  Returns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return Map&lt;String, List&lt;CommentInfo&gt;&gt;
@@ -6976,7 +6976,7 @@ public class ChangesApi {
 
     /**
      * List draft comments
-     * Lists the draft comments of the calling user on a revision, grouped by file path.
+     * Lists the draft comments of a revision that belong to the calling user.  Returns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return ApiResponse&lt;Map&lt;String, List&lt;CommentInfo&gt;&gt;&gt;
@@ -6996,7 +6996,7 @@ public class ChangesApi {
 
     /**
      * List draft comments (asynchronously)
-     * Lists the draft comments of the calling user on a revision, grouped by file path.
+     * Lists the draft comments of a revision that belong to the calling user.  Returns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -7261,7 +7261,7 @@ public class ChangesApi {
 
     /**
      * List files
-     * Lists the files that were added, modified, or deleted in a revision.
+     * Lists the files that were modified, added or deleted in a revision.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param base  (optional)
@@ -7284,7 +7284,7 @@ public class ChangesApi {
 
     /**
      * List files
-     * Lists the files that were added, modified, or deleted in a revision.
+     * Lists the files that were modified, added or deleted in a revision.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param base  (optional)
@@ -7308,7 +7308,7 @@ public class ChangesApi {
 
     /**
      * List files (asynchronously)
-     * Lists the files that were added, modified, or deleted in a revision.
+     * Lists the files that were modified, added or deleted in a revision.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param base  (optional)
@@ -7422,7 +7422,7 @@ public class ChangesApi {
 
     /**
      * Get Blame
-     * Gets the blame of a file from a certain revision.
+     * Gets the blame of a file from a certain revision.  The &#x60;base&#x60; parameter can be specified to control the base patch set from which the blame should be generated.  If a &#x60;.git-blame-ignore-revs&#x60; file is present at the root of the repository in the revision being blamed, the revisions listed in it are ignored when computing the blame.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -7443,7 +7443,7 @@ public class ChangesApi {
 
     /**
      * Get Blame
-     * Gets the blame of a file from a certain revision.
+     * Gets the blame of a file from a certain revision.  The &#x60;base&#x60; parameter can be specified to control the base patch set from which the blame should be generated.  If a &#x60;.git-blame-ignore-revs&#x60; file is present at the root of the repository in the revision being blamed, the revisions listed in it are ignored when computing the blame.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -7465,7 +7465,7 @@ public class ChangesApi {
 
     /**
      * Get Blame (asynchronously)
-     * Gets the blame of a file from a certain revision.
+     * Gets the blame of a file from a certain revision.  The &#x60;base&#x60; parameter can be specified to control the base patch set from which the blame should be generated.  If a &#x60;.git-blame-ignore-revs&#x60; file is present at the root of the repository in the revision being blamed, the revisions listed in it are ignored when computing the blame.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -7577,7 +7577,7 @@ public class ChangesApi {
 
     /**
      * Get Content
-     * Gets the content of a file from a certain revision.
+     * Gets the content of a file from a certain revision.  The optional, integer-valued &#x60;parent&#x60; parameter can be specified to request the named file from a parent commit of the specified revision. The value is the 1-based index of the parent&#39;s position in the commit object. If the parameter is omitted or the value is non-positive, the patch set is referenced.  Alternatively, if the only value of the Accept request header is &#x60;application/json&#x60; the content is returned as JSON string and &#x60;X-FYI-Content-Encoding&#x60; is set to &#x60;json&#x60;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -7598,7 +7598,7 @@ public class ChangesApi {
 
     /**
      * Get Content
-     * Gets the content of a file from a certain revision.
+     * Gets the content of a file from a certain revision.  The optional, integer-valued &#x60;parent&#x60; parameter can be specified to request the named file from a parent commit of the specified revision. The value is the 1-based index of the parent&#39;s position in the commit object. If the parameter is omitted or the value is non-positive, the patch set is referenced.  Alternatively, if the only value of the Accept request header is &#x60;application/json&#x60; the content is returned as JSON string and &#x60;X-FYI-Content-Encoding&#x60; is set to &#x60;json&#x60;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -7620,7 +7620,7 @@ public class ChangesApi {
 
     /**
      * Get Content (asynchronously)
-     * Gets the content of a file from a certain revision.
+     * Gets the content of a file from a certain revision.  The optional, integer-valued &#x60;parent&#x60; parameter can be specified to request the named file from a parent commit of the specified revision. The value is the 1-based index of the parent&#39;s position in the commit object. If the parameter is omitted or the value is non-positive, the patch set is referenced.  Alternatively, if the only value of the Accept request header is &#x60;application/json&#x60; the content is returned as JSON string and &#x60;X-FYI-Content-Encoding&#x60; is set to &#x60;json&#x60;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -7757,7 +7757,7 @@ public class ChangesApi {
 
     /**
      * Get Diff
-     * Gets the diff of a file from a certain revision.
+     * Gets the diff of a file from a certain revision.  The &#x60;whitespace&#x60; parameter can be specified to control how whitespace differences are reported in the result. Valid values are &#x60;IGNORE_NONE&#x60;, &#x60;IGNORE_TRAILING&#x60;, &#x60;IGNORE_LEADING_AND_TRAILING&#x60; or &#x60;IGNORE_ALL&#x60;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -7783,7 +7783,7 @@ public class ChangesApi {
 
     /**
      * Get Diff
-     * Gets the diff of a file from a certain revision.
+     * Gets the diff of a file from a certain revision.  The &#x60;whitespace&#x60; parameter can be specified to control how whitespace differences are reported in the result. Valid values are &#x60;IGNORE_NONE&#x60;, &#x60;IGNORE_TRAILING&#x60;, &#x60;IGNORE_LEADING_AND_TRAILING&#x60; or &#x60;IGNORE_ALL&#x60;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -7810,7 +7810,7 @@ public class ChangesApi {
 
     /**
      * Get Diff (asynchronously)
-     * Gets the diff of a file from a certain revision.
+     * Gets the diff of a file from a certain revision.  The &#x60;whitespace&#x60; parameter can be specified to control how whitespace differences are reported in the result. Valid values are &#x60;IGNORE_NONE&#x60;, &#x60;IGNORE_TRAILING&#x60;, &#x60;IGNORE_LEADING_AND_TRAILING&#x60; or &#x60;IGNORE_ALL&#x60;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -7927,7 +7927,7 @@ public class ChangesApi {
 
     /**
      * Download Content
-     * Downloads the content of a file from a certain revision, in a safe format that poses no risk for inadvertent execution of untrusted code.
+     * Downloads the content of a file from a certain revision, in a safe format that poses no risk for inadvertent execution of untrusted code.  If the content type is defined as safe, the binary file content is returned verbatim. If the content type is not safe, the file is stored inside a ZIP file, containing a single entry with a random, unpredictable name having the same base and suffix as the true filename. The ZIP file is returned in verbatim binary form.  See Gerrit config documentation for information about safe file type configuration.  The HTTP resource Content-Type is dependent on the file type: the applicable type for safe files, or \&quot;application/zip\&quot; for unsafe files.  The optional, integer-valued &#x60;parent&#x60; parameter can be specified to request the named file from a parent commit of the specified revision. The value is the 1-based index of the parent&#39;s position in the commit object. If the parameter is omitted or the value non-positive, the patch set is referenced.  Filenames are decorated with a suffix of &#x60;_new&#x60; for the current patch, &#x60;_old&#x60; for the only parent, or &#x60;_oldN&#x60; for the Nth parent of many.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -7948,7 +7948,7 @@ public class ChangesApi {
 
     /**
      * Download Content
-     * Downloads the content of a file from a certain revision, in a safe format that poses no risk for inadvertent execution of untrusted code.
+     * Downloads the content of a file from a certain revision, in a safe format that poses no risk for inadvertent execution of untrusted code.  If the content type is defined as safe, the binary file content is returned verbatim. If the content type is not safe, the file is stored inside a ZIP file, containing a single entry with a random, unpredictable name having the same base and suffix as the true filename. The ZIP file is returned in verbatim binary form.  See Gerrit config documentation for information about safe file type configuration.  The HTTP resource Content-Type is dependent on the file type: the applicable type for safe files, or \&quot;application/zip\&quot; for unsafe files.  The optional, integer-valued &#x60;parent&#x60; parameter can be specified to request the named file from a parent commit of the specified revision. The value is the 1-based index of the parent&#39;s position in the commit object. If the parameter is omitted or the value non-positive, the patch set is referenced.  Filenames are decorated with a suffix of &#x60;_new&#x60; for the current patch, &#x60;_old&#x60; for the only parent, or &#x60;_oldN&#x60; for the Nth parent of many.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -7970,7 +7970,7 @@ public class ChangesApi {
 
     /**
      * Download Content (asynchronously)
-     * Downloads the content of a file from a certain revision, in a safe format that poses no risk for inadvertent execution of untrusted code.
+     * Downloads the content of a file from a certain revision, in a safe format that poses no risk for inadvertent execution of untrusted code.  If the content type is defined as safe, the binary file content is returned verbatim. If the content type is not safe, the file is stored inside a ZIP file, containing a single entry with a random, unpredictable name having the same base and suffix as the true filename. The ZIP file is returned in verbatim binary form.  See Gerrit config documentation for information about safe file type configuration.  The HTTP resource Content-Type is dependent on the file type: the applicable type for safe files, or \&quot;application/zip\&quot; for unsafe files.  The optional, integer-valued &#x60;parent&#x60; parameter can be specified to request the named file from a parent commit of the specified revision. The value is the 1-based index of the parent&#39;s position in the commit object. If the parameter is omitted or the value non-positive, the patch set is referenced.  Filenames are decorated with a suffix of &#x60;_new&#x60; for the current patch, &#x60;_old&#x60; for the only parent, or &#x60;_oldN&#x60; for the Nth parent of many.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -8077,7 +8077,7 @@ public class ChangesApi {
 
     /**
      * Preview Stored Fix
-     * Gets the diffs of all files for a certain \\{fix-id\\}. As response, a map of DiffInfo entities is returned that describes the diffs.
+     * Gets the diffs of all files for a certain &lt;&lt;fix-id,\\{fix-id\\}&gt;&gt;. As response, a map of DiffInfo entities is returned that describes the diffs.  Each DiffInfo is the differences between the patch set indicated by revision-id and a virtual patch set with the applied fix.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fixId  (required)
@@ -8097,7 +8097,7 @@ public class ChangesApi {
 
     /**
      * Preview Stored Fix
-     * Gets the diffs of all files for a certain \\{fix-id\\}. As response, a map of DiffInfo entities is returned that describes the diffs.
+     * Gets the diffs of all files for a certain &lt;&lt;fix-id,\\{fix-id\\}&gt;&gt;. As response, a map of DiffInfo entities is returned that describes the diffs.  Each DiffInfo is the differences between the patch set indicated by revision-id and a virtual patch set with the applied fix.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fixId  (required)
@@ -8118,7 +8118,7 @@ public class ChangesApi {
 
     /**
      * Preview Stored Fix (asynchronously)
-     * Gets the diffs of all files for a certain \\{fix-id\\}. As response, a map of DiffInfo entities is returned that describes the diffs.
+     * Gets the diffs of all files for a certain &lt;&lt;fix-id,\\{fix-id\\}&gt;&gt;. As response, a map of DiffInfo entities is returned that describes the diffs.  Each DiffInfo is the differences between the patch set indicated by revision-id and a virtual patch set with the applied fix.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fixId  (required)
@@ -8222,7 +8222,7 @@ public class ChangesApi {
 
     /**
      * Get mergeable
-     * Returns whether a revision can be merged into the destination branch as a MergeableInfo entity.
+     * Gets the method the server will use to submit (merge) the change and an indicator if the change is currently mergeable.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param otherBranches  (optional)
@@ -8242,7 +8242,7 @@ public class ChangesApi {
 
     /**
      * Get mergeable
-     * Returns whether a revision can be merged into the destination branch as a MergeableInfo entity.
+     * Gets the method the server will use to submit (merge) the change and an indicator if the change is currently mergeable.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param otherBranches  (optional)
@@ -8263,7 +8263,7 @@ public class ChangesApi {
 
     /**
      * Get mergeable (asynchronously)
-     * Returns whether a revision can be merged into the destination branch as a MergeableInfo entity.
+     * Gets the method the server will use to submit (merge) the change and an indicator if the change is currently mergeable.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param otherBranches  (optional)
@@ -8372,7 +8372,7 @@ public class ChangesApi {
 
     /**
      * Get Merge List
-     * Returns the list of commits that are being integrated into a target branch by a merge commit. By default the first parent is assumed to be uninteresting. By using the parent option another parent can be set as uninteresting (parents are 1-based).
+     * Returns the list of commits that are being integrated into a target branch by a merge commit. By default the first parent is assumed to be uninteresting. By using the &#x60;parent&#x60; option another parent can be set as uninteresting (parents are 1-based).  The list of commits is returned as a list of CommitInfo entities. Web links are only included if the &#x60;links&#x60; option was set.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param links  (optional)
@@ -8393,7 +8393,7 @@ public class ChangesApi {
 
     /**
      * Get Merge List
-     * Returns the list of commits that are being integrated into a target branch by a merge commit. By default the first parent is assumed to be uninteresting. By using the parent option another parent can be set as uninteresting (parents are 1-based).
+     * Returns the list of commits that are being integrated into a target branch by a merge commit. By default the first parent is assumed to be uninteresting. By using the &#x60;parent&#x60; option another parent can be set as uninteresting (parents are 1-based).  The list of commits is returned as a list of CommitInfo entities. Web links are only included if the &#x60;links&#x60; option was set.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param links  (optional)
@@ -8415,7 +8415,7 @@ public class ChangesApi {
 
     /**
      * Get Merge List (asynchronously)
-     * Returns the list of commits that are being integrated into a target branch by a merge commit. By default the first parent is assumed to be uninteresting. By using the parent option another parent can be set as uninteresting (parents are 1-based).
+     * Returns the list of commits that are being integrated into a target branch by a merge commit. By default the first parent is assumed to be uninteresting. By using the &#x60;parent&#x60; option another parent can be set as uninteresting (parents are 1-based).  The list of commits is returned as a list of CommitInfo entities. Web links are only included if the &#x60;links&#x60; option was set.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param links  (optional)
@@ -8545,7 +8545,7 @@ public class ChangesApi {
 
     /**
      * Get patch
-     * Returns the formatted patch of a revision (base64-encoded unless the raw content type is requested).
+     * Gets the formatted patch for one revision.  Adding query parameter &#x60;zip&#x60; (for example &#x60;/changes/.../patch?zip&#x60;) returns the patch as a single file inside of a ZIP archive. Clients can expand the ZIP to obtain the plain text patch, avoiding the need for a base64 decoding step. This option implies &#x60;download&#x60;.  Adding query parameter &#x60;raw&#x60; (for example &#x60;/changes/.../patch?raw&#x60;) will return the patch as a plain-text patch file.  Query parameter &#x60;download&#x60; (e.g. &#x60;/changes/.../patch?download&#x60;) will suggest the browser save the patch as &#x60;commitsha1.diff.base64&#x60;, for later processing by command line tools.  If the &#x60;path&#x60; parameter is set, the returned content is a diff of the single file that the path refers to.  If the &#x60;parent&#x60; parameter is set, the value is used as the 1-based index of the parent&#39;s position in the commit object and the returned content is a diff compared to that parent.  Adding query parameter &#x60;context&#x60; (e.g. &#x60;/changes/.../patch?context&#x3D;10&#x60;) sets the number of context lines that are displayed in the patch. If the context is not set, the default of 3 is used. It can also be abbreviated as &#x60;U&#x60;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param context  (optional)
@@ -8570,7 +8570,7 @@ public class ChangesApi {
 
     /**
      * Get patch
-     * Returns the formatted patch of a revision (base64-encoded unless the raw content type is requested).
+     * Gets the formatted patch for one revision.  Adding query parameter &#x60;zip&#x60; (for example &#x60;/changes/.../patch?zip&#x60;) returns the patch as a single file inside of a ZIP archive. Clients can expand the ZIP to obtain the plain text patch, avoiding the need for a base64 decoding step. This option implies &#x60;download&#x60;.  Adding query parameter &#x60;raw&#x60; (for example &#x60;/changes/.../patch?raw&#x60;) will return the patch as a plain-text patch file.  Query parameter &#x60;download&#x60; (e.g. &#x60;/changes/.../patch?download&#x60;) will suggest the browser save the patch as &#x60;commitsha1.diff.base64&#x60;, for later processing by command line tools.  If the &#x60;path&#x60; parameter is set, the returned content is a diff of the single file that the path refers to.  If the &#x60;parent&#x60; parameter is set, the value is used as the 1-based index of the parent&#39;s position in the commit object and the returned content is a diff compared to that parent.  Adding query parameter &#x60;context&#x60; (e.g. &#x60;/changes/.../patch?context&#x3D;10&#x60;) sets the number of context lines that are displayed in the patch. If the context is not set, the default of 3 is used. It can also be abbreviated as &#x60;U&#x60;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param context  (optional)
@@ -8596,7 +8596,7 @@ public class ChangesApi {
 
     /**
      * Get patch (asynchronously)
-     * Returns the formatted patch of a revision (base64-encoded unless the raw content type is requested).
+     * Gets the formatted patch for one revision.  Adding query parameter &#x60;zip&#x60; (for example &#x60;/changes/.../patch?zip&#x60;) returns the patch as a single file inside of a ZIP archive. Clients can expand the ZIP to obtain the plain text patch, avoiding the need for a base64 decoding step. This option implies &#x60;download&#x60;.  Adding query parameter &#x60;raw&#x60; (for example &#x60;/changes/.../patch?raw&#x60;) will return the patch as a plain-text patch file.  Query parameter &#x60;download&#x60; (e.g. &#x60;/changes/.../patch?download&#x60;) will suggest the browser save the patch as &#x60;commitsha1.diff.base64&#x60;, for later processing by command line tools.  If the &#x60;path&#x60; parameter is set, the returned content is a diff of the single file that the path refers to.  If the &#x60;parent&#x60; parameter is set, the value is used as the 1-based index of the parent&#39;s position in the commit object and the returned content is a diff compared to that parent.  Adding query parameter &#x60;context&#x60; (e.g. &#x60;/changes/.../patch?context&#x3D;10&#x60;) sets the number of context lines that are displayed in the patch. If the context is not set, the default of 3 is used. It can also be abbreviated as &#x60;U&#x60;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param context  (optional)
@@ -8700,7 +8700,7 @@ public class ChangesApi {
 
     /**
      * List Ported Comments
-     * Ports comments of other revisions to the requested revision.
+     * Ports comments of other revisions to the requested revision.  Only comments added on earlier patchsets are ported. That set of comments is filtered even further due to some additional rules. Callers of this endpoint shouldn&#39;t rely on the exact logic of which comments are ported as that logic might change in the future. Instead, callers must be able to handle any smaller/larger set of comments returned by this endpoint.  Typically, a comment thread is returned fully or excluded fully. However, draft comments are ignored and not returned via this endpoint.  The returned comments are organized in a map of file path to CommentInfo entries in the same fashion as for the List Revision Comments endpoint. The map is filled with the original comment attributes except for these attributes: &#x60;path&#x60;, &#x60;line&#x60;, and &#x60;range&#x60; point to the computed position in the target revision. If the exactly correct position can&#39;t be determined, those fields will be filled with the next best position. That can also mean not filling the &#x60;line&#x60; or &#x60;range&#x60; attribute anymore and thus converting the comment to a file comment (or even moving the comment to a different file or the patchset level). Callers of this endpoint must be able to deal with this and not rely on the original comment position.  It&#39;s possible that this endpoint returns different CommentInfo entries with the same comment UUID. This is not a bug but a feature. If a comment appears on a file which Gerrit recognizes as copied between patchsets, the ported version of this comment consists of two ported instances having the same UUID but different &#x60;file&#x60;/&#x60;line&#x60;/&#x60;range&#x60; positions. Callers must be able to handle this situation.  Repeated calls of this endpoint might produce different results. Internal errors during the position computation are mapped to fallback locations for affected comments. Those errors might have vanished on later calls, upon which this endpoint returns the actually mapped position. In addition, comments can be deleted and draft comments can be published, upon which the set of ported comments may change.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return Map&lt;String, List&lt;CommentInfo&gt;&gt;
@@ -8719,7 +8719,7 @@ public class ChangesApi {
 
     /**
      * List Ported Comments
-     * Ports comments of other revisions to the requested revision.
+     * Ports comments of other revisions to the requested revision.  Only comments added on earlier patchsets are ported. That set of comments is filtered even further due to some additional rules. Callers of this endpoint shouldn&#39;t rely on the exact logic of which comments are ported as that logic might change in the future. Instead, callers must be able to handle any smaller/larger set of comments returned by this endpoint.  Typically, a comment thread is returned fully or excluded fully. However, draft comments are ignored and not returned via this endpoint.  The returned comments are organized in a map of file path to CommentInfo entries in the same fashion as for the List Revision Comments endpoint. The map is filled with the original comment attributes except for these attributes: &#x60;path&#x60;, &#x60;line&#x60;, and &#x60;range&#x60; point to the computed position in the target revision. If the exactly correct position can&#39;t be determined, those fields will be filled with the next best position. That can also mean not filling the &#x60;line&#x60; or &#x60;range&#x60; attribute anymore and thus converting the comment to a file comment (or even moving the comment to a different file or the patchset level). Callers of this endpoint must be able to deal with this and not rely on the original comment position.  It&#39;s possible that this endpoint returns different CommentInfo entries with the same comment UUID. This is not a bug but a feature. If a comment appears on a file which Gerrit recognizes as copied between patchsets, the ported version of this comment consists of two ported instances having the same UUID but different &#x60;file&#x60;/&#x60;line&#x60;/&#x60;range&#x60; positions. Callers must be able to handle this situation.  Repeated calls of this endpoint might produce different results. Internal errors during the position computation are mapped to fallback locations for affected comments. Those errors might have vanished on later calls, upon which this endpoint returns the actually mapped position. In addition, comments can be deleted and draft comments can be published, upon which the set of ported comments may change.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return ApiResponse&lt;Map&lt;String, List&lt;CommentInfo&gt;&gt;&gt;
@@ -8739,7 +8739,7 @@ public class ChangesApi {
 
     /**
      * List Ported Comments (asynchronously)
-     * Ports comments of other revisions to the requested revision.
+     * Ports comments of other revisions to the requested revision.  Only comments added on earlier patchsets are ported. That set of comments is filtered even further due to some additional rules. Callers of this endpoint shouldn&#39;t rely on the exact logic of which comments are ported as that logic might change in the future. Instead, callers must be able to handle any smaller/larger set of comments returned by this endpoint.  Typically, a comment thread is returned fully or excluded fully. However, draft comments are ignored and not returned via this endpoint.  The returned comments are organized in a map of file path to CommentInfo entries in the same fashion as for the List Revision Comments endpoint. The map is filled with the original comment attributes except for these attributes: &#x60;path&#x60;, &#x60;line&#x60;, and &#x60;range&#x60; point to the computed position in the target revision. If the exactly correct position can&#39;t be determined, those fields will be filled with the next best position. That can also mean not filling the &#x60;line&#x60; or &#x60;range&#x60; attribute anymore and thus converting the comment to a file comment (or even moving the comment to a different file or the patchset level). Callers of this endpoint must be able to deal with this and not rely on the original comment position.  It&#39;s possible that this endpoint returns different CommentInfo entries with the same comment UUID. This is not a bug but a feature. If a comment appears on a file which Gerrit recognizes as copied between patchsets, the ported version of this comment consists of two ported instances having the same UUID but different &#x60;file&#x60;/&#x60;line&#x60;/&#x60;range&#x60; positions. Callers must be able to handle this situation.  Repeated calls of this endpoint might produce different results. Internal errors during the position computation are mapped to fallback locations for affected comments. Those errors might have vanished on later calls, upon which this endpoint returns the actually mapped position. In addition, comments can be deleted and draft comments can be published, upon which the set of ported comments may change.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -8837,7 +8837,7 @@ public class ChangesApi {
 
     /**
      * List Ported Drafts
-     * Ports draft comments of other revisions to the requested revision.
+     * Ports draft comments of other revisions to the requested revision.  This endpoint behaves similarly to the List Ported Comments endpoint. With this endpoint, only draft comments of the calling user are ported, though. If a draft comment is a reply to a published comment, only the ported draft comment is returned.  Depending on the filtering rules, it&#39;s possible that this endpoint returns a draft comment which is a reply to a comment thread which is not returned by the List Ported Comments endpoint. That&#39;s intended behavior. Callers must be able to handle this situation.  Different than the List Ported Comments endpoint, the &#x60;author&#x60; of the returned comments is not filled for this endpoint as only comments of the calling user are returned.  This endpoint requires authentication.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return Map&lt;String, List&lt;CommentInfo&gt;&gt;
@@ -8856,7 +8856,7 @@ public class ChangesApi {
 
     /**
      * List Ported Drafts
-     * Ports draft comments of other revisions to the requested revision.
+     * Ports draft comments of other revisions to the requested revision.  This endpoint behaves similarly to the List Ported Comments endpoint. With this endpoint, only draft comments of the calling user are ported, though. If a draft comment is a reply to a published comment, only the ported draft comment is returned.  Depending on the filtering rules, it&#39;s possible that this endpoint returns a draft comment which is a reply to a comment thread which is not returned by the List Ported Comments endpoint. That&#39;s intended behavior. Callers must be able to handle this situation.  Different than the List Ported Comments endpoint, the &#x60;author&#x60; of the returned comments is not filled for this endpoint as only comments of the calling user are returned.  This endpoint requires authentication.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return ApiResponse&lt;Map&lt;String, List&lt;CommentInfo&gt;&gt;&gt;
@@ -8876,7 +8876,7 @@ public class ChangesApi {
 
     /**
      * List Ported Drafts (asynchronously)
-     * Ports draft comments of other revisions to the requested revision.
+     * Ports draft comments of other revisions to the requested revision.  This endpoint behaves similarly to the List Ported Comments endpoint. With this endpoint, only draft comments of the calling user are ported, though. If a draft comment is a reply to a published comment, only the ported draft comment is returned.  Depending on the filtering rules, it&#39;s possible that this endpoint returns a draft comment which is a reply to a comment thread which is not returned by the List Ported Comments endpoint. That&#39;s intended behavior. Callers must be able to handle this situation.  Different than the List Ported Comments endpoint, the &#x60;author&#x60; of the returned comments is not filled for this endpoint as only comments of the calling user are returned.  This endpoint requires authentication.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -8979,7 +8979,7 @@ public class ChangesApi {
 
     /**
      * List related changes
-     * Lists the changes related to a revision by ancestry as a RelatedChangesInfo entity.
+     * Retrieves related changes of a revision. Related changes are changes that either depend on, or are dependencies of the revision.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param o  (optional)
@@ -8999,7 +8999,7 @@ public class ChangesApi {
 
     /**
      * List related changes
-     * Lists the changes related to a revision by ancestry as a RelatedChangesInfo entity.
+     * Retrieves related changes of a revision. Related changes are changes that either depend on, or are dependencies of the revision.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param o  (optional)
@@ -9020,7 +9020,7 @@ public class ChangesApi {
 
     /**
      * List related changes (asynchronously)
-     * Lists the changes related to a revision by ancestry as a RelatedChangesInfo entity.
+     * Retrieves related changes of a revision. Related changes are changes that either depend on, or are dependencies of the revision.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param o  (optional)
@@ -9119,7 +9119,7 @@ public class ChangesApi {
 
     /**
      * Get review
-     * Retrieves a change with the review-relevant fields (labels, messages) for a revision.
+     * Retrieves a review of a revision.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return ChangeInfo
@@ -9138,7 +9138,7 @@ public class ChangesApi {
 
     /**
      * Get review
-     * Retrieves a change with the review-relevant fields (labels, messages) for a revision.
+     * Retrieves a review of a revision.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return ApiResponse&lt;ChangeInfo&gt;
@@ -9158,7 +9158,7 @@ public class ChangesApi {
 
     /**
      * Get review (asynchronously)
-     * Retrieves a change with the review-relevant fields (labels, messages) for a revision.
+     * Retrieves a review of a revision.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -9256,7 +9256,7 @@ public class ChangesApi {
 
     /**
      * List Revision Reviewers
-     * Lists the reviewers of a revision.
+     * Lists the reviewers of a revision.  Please note that only the current revision is supported.  As result a list of ReviewerInfo entries is returned.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return List&lt;ReviewerInfo&gt;
@@ -9275,7 +9275,7 @@ public class ChangesApi {
 
     /**
      * List Revision Reviewers
-     * Lists the reviewers of a revision.
+     * Lists the reviewers of a revision.  Please note that only the current revision is supported.  As result a list of ReviewerInfo entries is returned.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return ApiResponse&lt;List&lt;ReviewerInfo&gt;&gt;
@@ -9295,7 +9295,7 @@ public class ChangesApi {
 
     /**
      * List Revision Reviewers (asynchronously)
-     * Lists the reviewers of a revision.
+     * Lists the reviewers of a revision.  Please note that only the current revision is supported.  As result a list of ReviewerInfo entries is returned.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -9400,7 +9400,7 @@ public class ChangesApi {
 
     /**
      * Get Reviewer
-     * Retrieves a reviewer of a change.
+     * Retrieves a reviewer of a change.  As response a ReviewerInfo entity is returned that describes the reviewer.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -9420,7 +9420,7 @@ public class ChangesApi {
 
     /**
      * Get Reviewer
-     * Retrieves a reviewer of a change.
+     * Retrieves a reviewer of a change.  As response a ReviewerInfo entity is returned that describes the reviewer.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -9441,7 +9441,7 @@ public class ChangesApi {
 
     /**
      * Get Reviewer (asynchronously)
-     * Retrieves a reviewer of a change.
+     * Retrieves a reviewer of a change.  As response a ReviewerInfo entity is returned that describes the reviewer.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -9547,7 +9547,7 @@ public class ChangesApi {
 
     /**
      * List Revision Votes
-     * Lists the votes for a specific reviewer of the revision.
+     * Lists the votes for a specific reviewer of the revision.  Please note that only the current revision is supported.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -9567,7 +9567,7 @@ public class ChangesApi {
 
     /**
      * List Revision Votes
-     * Lists the votes for a specific reviewer of the revision.
+     * Lists the votes for a specific reviewer of the revision.  Please note that only the current revision is supported.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -9588,7 +9588,7 @@ public class ChangesApi {
 
     /**
      * List Revision Votes (asynchronously)
-     * Lists the votes for a specific reviewer of the revision.
+     * Lists the votes for a specific reviewer of the revision.  Please note that only the current revision is supported.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -9687,7 +9687,7 @@ public class ChangesApi {
 
     /**
      * List Robot Comments
-     * Lists the robot comments of a revision.
+     * Lists the robot comments of a revision.  As result a map is returned that maps the file path to a list of CommentInfo entries. The entries in the map are sorted by file path.  [NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the &#x60;fix_suggestions&#x60; field on CommentInfo instead.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return Map&lt;String, List&lt;RobotCommentInfo&gt;&gt;
@@ -9706,7 +9706,7 @@ public class ChangesApi {
 
     /**
      * List Robot Comments
-     * Lists the robot comments of a revision.
+     * Lists the robot comments of a revision.  As result a map is returned that maps the file path to a list of CommentInfo entries. The entries in the map are sorted by file path.  [NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the &#x60;fix_suggestions&#x60; field on CommentInfo instead.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @return ApiResponse&lt;Map&lt;String, List&lt;RobotCommentInfo&gt;&gt;&gt;
@@ -9726,7 +9726,7 @@ public class ChangesApi {
 
     /**
      * List Robot Comments (asynchronously)
-     * Lists the robot comments of a revision.
+     * Lists the robot comments of a revision.  As result a map is returned that maps the file path to a list of CommentInfo entries. The entries in the map are sorted by file path.  [NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the &#x60;fix_suggestions&#x60; field on CommentInfo instead.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -9831,7 +9831,7 @@ public class ChangesApi {
 
     /**
      * Get Robot Comment
-     * Retrieves a robot comment of a revision.
+     * Retrieves a robot comment of a revision.  As response a CommentInfo entity is returned.  [NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the &#x60;fix_suggestions&#x60; field on CommentInfo instead.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param robotCommentId  (required)
@@ -9851,7 +9851,7 @@ public class ChangesApi {
 
     /**
      * Get Robot Comment
-     * Retrieves a robot comment of a revision.
+     * Retrieves a robot comment of a revision.  As response a CommentInfo entity is returned.  [NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the &#x60;fix_suggestions&#x60; field on CommentInfo instead.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param robotCommentId  (required)
@@ -9872,7 +9872,7 @@ public class ChangesApi {
 
     /**
      * Get Robot Comment (asynchronously)
-     * Retrieves a robot comment of a revision.
+     * Retrieves a robot comment of a revision.  As response a CommentInfo entity is returned.  [NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the &#x60;fix_suggestions&#x60; field on CommentInfo instead.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param robotCommentId  (required)
@@ -10101,7 +10101,7 @@ public class ChangesApi {
 
     /**
      * List Change Robot Comments
-     * Lists the robot comments of all revisions of the change.
+     * Lists the robot comments of all revisions of the change.  Returns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path.  [NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the &#x60;fix_suggestions&#x60; field on CommentInfo instead.
      * @param changeId  (required)
      * @return Map&lt;String, List&lt;RobotCommentInfo&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -10119,7 +10119,7 @@ public class ChangesApi {
 
     /**
      * List Change Robot Comments
-     * Lists the robot comments of all revisions of the change.
+     * Lists the robot comments of all revisions of the change.  Returns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path.  [NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the &#x60;fix_suggestions&#x60; field on CommentInfo instead.
      * @param changeId  (required)
      * @return ApiResponse&lt;Map&lt;String, List&lt;RobotCommentInfo&gt;&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -10138,7 +10138,7 @@ public class ChangesApi {
 
     /**
      * List Change Robot Comments (asynchronously)
-     * Lists the robot comments of all revisions of the change.
+     * Lists the robot comments of all revisions of the change.  Returns a map of file paths to lists of CommentInfo entries. The entries in the map are sorted by file path.  [NOTE] Robot comments are deprecated. Use the Checks API for automated check results. For suggested fixes, use the &#x60;fix_suggestions&#x60; field on CommentInfo instead.
      * @param changeId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -10233,7 +10233,7 @@ public class ChangesApi {
 
     /**
      * Changes Submitted Together
-     * Computes list of all changes which are submitted when Submit is called for this change, including the current change itself.
+     * Computes list of all changes which are submitted when Submit is called for this change, including the current change itself.  If the &#x60;o&#x3D;NON_VISIBLE_CHANGES&#x60; query parameter is not passed, then instead of a SubmittedTogetherInfo entity, the response is a list of changes, or a 403 response with a message if the set of changes to be submitted with this change includes changes the caller cannot read.
      * @param changeId  (required)
      * @param o  (optional)
      * @return Object
@@ -10252,7 +10252,7 @@ public class ChangesApi {
 
     /**
      * Changes Submitted Together
-     * Computes list of all changes which are submitted when Submit is called for this change, including the current change itself.
+     * Computes list of all changes which are submitted when Submit is called for this change, including the current change itself.  If the &#x60;o&#x3D;NON_VISIBLE_CHANGES&#x60; query parameter is not passed, then instead of a SubmittedTogetherInfo entity, the response is a list of changes, or a 403 response with a message if the set of changes to be submitted with this change includes changes the caller cannot read.
      * @param changeId  (required)
      * @param o  (optional)
      * @return ApiResponse&lt;Object&gt;
@@ -10272,7 +10272,7 @@ public class ChangesApi {
 
     /**
      * Changes Submitted Together (asynchronously)
-     * Computes list of all changes which are submitted when Submit is called for this change, including the current change itself.
+     * Computes list of all changes which are submitted when Submit is called for this change, including the current change itself.  If the &#x60;o&#x3D;NON_VISIBLE_CHANGES&#x60; query parameter is not passed, then instead of a SubmittedTogetherInfo entity, the response is a list of changes, or a 403 response with a message if the set of changes to be submitted with this change includes changes the caller cannot read.
      * @param changeId  (required)
      * @param o  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -10383,7 +10383,7 @@ public class ChangesApi {
 
     /**
      * Suggest Reviewers
-     * Suggest the reviewers for a given query q and result limit n. If result limit is not passed, then the default 10 is used.
+     * Suggest the reviewers for a given query &#x60;q&#x60; and result limit &#x60;n&#x60;. If result limit is not passed, then the default 10 is used.  This REST endpoint only suggests accounts that  To suggest CCs &#x60;reviewer-state&#x3D;CC&#x60; can be specified as additional URL parameter. This includes existing reviewers in the result, but excludes existing CCs.  --
      * @param changeId  (required)
      * @param excludeGroups  (optional)
      * @param limit  (optional)
@@ -10405,7 +10405,7 @@ public class ChangesApi {
 
     /**
      * Suggest Reviewers
-     * Suggest the reviewers for a given query q and result limit n. If result limit is not passed, then the default 10 is used.
+     * Suggest the reviewers for a given query &#x60;q&#x60; and result limit &#x60;n&#x60;. If result limit is not passed, then the default 10 is used.  This REST endpoint only suggests accounts that  To suggest CCs &#x60;reviewer-state&#x3D;CC&#x60; can be specified as additional URL parameter. This includes existing reviewers in the result, but excludes existing CCs.  --
      * @param changeId  (required)
      * @param excludeGroups  (optional)
      * @param limit  (optional)
@@ -10428,7 +10428,7 @@ public class ChangesApi {
 
     /**
      * Suggest Reviewers (asynchronously)
-     * Suggest the reviewers for a given query q and result limit n. If result limit is not passed, then the default 10 is used.
+     * Suggest the reviewers for a given query &#x60;q&#x60; and result limit &#x60;n&#x60;. If result limit is not passed, then the default 10 is used.  This REST endpoint only suggests accounts that  To suggest CCs &#x60;reviewer-state&#x3D;CC&#x60; can be specified as additional URL parameter. This includes existing reviewers in the result, but excludes existing CCs.  --
      * @param changeId  (required)
      * @param excludeGroups  (optional)
      * @param limit  (optional)
@@ -10522,7 +10522,7 @@ public class ChangesApi {
 
     /**
      * Get Topic
-     * Retrieves the topic of a change.
+     * Retrieves the topic of a change.  If the change does not have a topic an empty string is returned.
      * @param changeId  (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -10540,7 +10540,7 @@ public class ChangesApi {
 
     /**
      * Get Topic
-     * Retrieves the topic of a change.
+     * Retrieves the topic of a change.  If the change does not have a topic an empty string is returned.
      * @param changeId  (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -10559,7 +10559,7 @@ public class ChangesApi {
 
     /**
      * Get Topic (asynchronously)
-     * Retrieves the topic of a change.
+     * Retrieves the topic of a change.  If the change does not have a topic an empty string is returned.
      * @param changeId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -10772,7 +10772,7 @@ public class ChangesApi {
 
     /**
      * Create change
-     * Creates a new change from a ChangeInput entity.
+     * The change input ChangeInput entity must be provided in the request body. It is not allowed to create changes under &#x60;refs/tags/&#x60; or Gerrit internal ref namespaces such as &#x60;refs/changes/&#x60;, &#x60;refs/meta/external-ids/&#x60;, and &#x60;refs/users/&#x60;. The request would fail with &#x60;400 Bad Request&#x60; in this case.  To create a change the calling user must be allowed to upload to code review.
      * @param changeInput  (optional)
      * @return ChangeInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -10790,7 +10790,7 @@ public class ChangesApi {
 
     /**
      * Create change
-     * Creates a new change from a ChangeInput entity.
+     * The change input ChangeInput entity must be provided in the request body. It is not allowed to create changes under &#x60;refs/tags/&#x60; or Gerrit internal ref namespaces such as &#x60;refs/changes/&#x60;, &#x60;refs/meta/external-ids/&#x60;, and &#x60;refs/users/&#x60;. The request would fail with &#x60;400 Bad Request&#x60; in this case.  To create a change the calling user must be allowed to upload to code review.
      * @param changeInput  (optional)
      * @return ApiResponse&lt;ChangeInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -10809,7 +10809,7 @@ public class ChangesApi {
 
     /**
      * Create change (asynchronously)
-     * Creates a new change from a ChangeInput entity.
+     * The change input ChangeInput entity must be provided in the request body. It is not allowed to create changes under &#x60;refs/tags/&#x60; or Gerrit internal ref namespaces such as &#x60;refs/changes/&#x60;, &#x60;refs/meta/external-ids/&#x60;, and &#x60;refs/users/&#x60;. The request would fail with &#x60;400 Bad Request&#x60; in this case.  To create a change the calling user must be allowed to upload to code review.
      * @param changeInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -10903,7 +10903,7 @@ public class ChangesApi {
 
     /**
      * Abandon change
-     * Abandons a change; an optional message is posted as a change message.
+     * Abandons a change.  The request body does not need to include a AbandonInput entity if no review comment is added.  Abandoning a change also removes all users from the attention set.  An email will be sent using the \&quot;abandon\&quot; template. The notify handling is ALL. Notifications are suppressed on WIP changes that have never started review.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,2\&quot;]
      * @param changeId  (required)
      * @param abandonInput  (optional)
      * @return ChangeInfo
@@ -10922,7 +10922,7 @@ public class ChangesApi {
 
     /**
      * Abandon change
-     * Abandons a change; an optional message is posted as a change message.
+     * Abandons a change.  The request body does not need to include a AbandonInput entity if no review comment is added.  Abandoning a change also removes all users from the attention set.  An email will be sent using the \&quot;abandon\&quot; template. The notify handling is ALL. Notifications are suppressed on WIP changes that have never started review.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,2\&quot;]
      * @param changeId  (required)
      * @param abandonInput  (optional)
      * @return ApiResponse&lt;ChangeInfo&gt;
@@ -10942,7 +10942,7 @@ public class ChangesApi {
 
     /**
      * Abandon change (asynchronously)
-     * Abandons a change; an optional message is posted as a change message.
+     * Abandons a change.  The request body does not need to include a AbandonInput entity if no review comment is added.  Abandoning a change also removes all users from the attention set.  An email will be sent using the \&quot;abandon\&quot; template. The notify handling is ALL. Notifications are suppressed on WIP changes that have never started review.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,2\&quot;]
      * @param changeId  (required)
      * @param abandonInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -11037,7 +11037,7 @@ public class ChangesApi {
 
     /**
      * Add To Attention Set
-     * Adds a single user to the attention set of a change.
+     * Adds a single user to the attention set of a change.  A user can only be added if they are not in the attention set. If a user is added while already in the attention set, the request is silently ignored.  The user must be a reviewer, cc, uploader, or owner on the change.
      * @param changeId  (required)
      * @param attentionSetInput  (optional)
      * @return AccountInfo
@@ -11056,7 +11056,7 @@ public class ChangesApi {
 
     /**
      * Add To Attention Set
-     * Adds a single user to the attention set of a change.
+     * Adds a single user to the attention set of a change.  A user can only be added if they are not in the attention set. If a user is added while already in the attention set, the request is silently ignored.  The user must be a reviewer, cc, uploader, or owner on the change.
      * @param changeId  (required)
      * @param attentionSetInput  (optional)
      * @return ApiResponse&lt;AccountInfo&gt;
@@ -11076,7 +11076,7 @@ public class ChangesApi {
 
     /**
      * Add To Attention Set (asynchronously)
-     * Adds a single user to the attention set of a change.
+     * Adds a single user to the attention set of a change.  A user can only be added if they are not in the attention set. If a user is added while already in the attention set, the request is silently ignored.  The user must be a reviewer, cc, uploader, or owner on the change.
      * @param changeId  (required)
      * @param attentionSetInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -11177,7 +11177,7 @@ public class ChangesApi {
 
     /**
      * Remove from Attention Set
-     * Deletes a single user from the attention set of a change.
+     * Deletes a single user from the attention set of a change.  A user can only be removed from the attention set if they are currently in the attention set. Otherwise, the request is silently ignored.
      * @param changeId  (required)
      * @param attentionSetEntryId  (required)
      * @param attentionSetInput  (optional)
@@ -11195,7 +11195,7 @@ public class ChangesApi {
 
     /**
      * Remove from Attention Set
-     * Deletes a single user from the attention set of a change.
+     * Deletes a single user from the attention set of a change.  A user can only be removed from the attention set if they are currently in the attention set. Otherwise, the request is silently ignored.
      * @param changeId  (required)
      * @param attentionSetEntryId  (required)
      * @param attentionSetInput  (optional)
@@ -11215,7 +11215,7 @@ public class ChangesApi {
 
     /**
      * Remove from Attention Set (asynchronously)
-     * Deletes a single user from the attention set of a change.
+     * Deletes a single user from the attention set of a change.  A user can only be removed from the attention set if they are currently in the attention set. Otherwise, the request is silently ignored.
      * @param changeId  (required)
      * @param attentionSetEntryId  (required)
      * @param attentionSetInput  (optional)
@@ -11309,7 +11309,7 @@ public class ChangesApi {
 
     /**
      * Fix Change
-     * Performs consistency checks on the change as with GET /check, and additionally fixes any problems that can be fixed automatically. The returned field values reflect any fixes.
+     * Performs consistency checks on the change as with GET /check, and additionally fixes any problems that can be fixed automatically. The returned field values reflect any fixes.  Some fixes have options controlling their behavior, which can be set in the FixInput entity body.  Only the change owner, a project owner, or an administrator may fix changes.
      * @param changeId  (required)
      * @param fixInput  (optional)
      * @return ChangeInfo
@@ -11328,7 +11328,7 @@ public class ChangesApi {
 
     /**
      * Fix Change
-     * Performs consistency checks on the change as with GET /check, and additionally fixes any problems that can be fixed automatically. The returned field values reflect any fixes.
+     * Performs consistency checks on the change as with GET /check, and additionally fixes any problems that can be fixed automatically. The returned field values reflect any fixes.  Some fixes have options controlling their behavior, which can be set in the FixInput entity body.  Only the change owner, a project owner, or an administrator may fix changes.
      * @param changeId  (required)
      * @param fixInput  (optional)
      * @return ApiResponse&lt;ChangeInfo&gt;
@@ -11348,7 +11348,7 @@ public class ChangesApi {
 
     /**
      * Fix Change (asynchronously)
-     * Performs consistency checks on the change as with GET /check, and additionally fixes any problems that can be fixed automatically. The returned field values reflect any fixes.
+     * Performs consistency checks on the change as with GET /check, and additionally fixes any problems that can be fixed automatically. The returned field values reflect any fixes.  Some fixes have options controlling their behavior, which can be set in the FixInput entity body.  Only the change owner, a project owner, or an administrator may fix changes.
      * @param changeId  (required)
      * @param fixInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -11452,7 +11452,7 @@ public class ChangesApi {
 
     /**
      * Check Submit Requirement
-     * Tests a submit requirement and returns the result as a SubmitRequirementResultInfo.
+     * Tests a submit requirement and returns the result as a SubmitRequirementResultInfo.  * In the request body as a SubmitRequirementInput. * By passing the two request parameters &#x60;sr-name&#x60; and &#x60;refs-config-change-id&#x60;. The submit requirement will then be loaded from the project config pointed to by the latest patchset of this change ID. The &#x60;sr-name&#x60; should point to an existing submit-requirement and the &#x60;refs-config-change-id&#x60; must be a valid change identifier for a change in the refs/meta/config branch, otherwise the request would fail with &#x60;400 Bad Request&#x60;.  Note that this endpoint does not modify the change resource.
      * @param changeId  (required)
      * @param refsConfigChangeId  (optional)
      * @param srName  (optional)
@@ -11473,7 +11473,7 @@ public class ChangesApi {
 
     /**
      * Check Submit Requirement
-     * Tests a submit requirement and returns the result as a SubmitRequirementResultInfo.
+     * Tests a submit requirement and returns the result as a SubmitRequirementResultInfo.  * In the request body as a SubmitRequirementInput. * By passing the two request parameters &#x60;sr-name&#x60; and &#x60;refs-config-change-id&#x60;. The submit requirement will then be loaded from the project config pointed to by the latest patchset of this change ID. The &#x60;sr-name&#x60; should point to an existing submit-requirement and the &#x60;refs-config-change-id&#x60; must be a valid change identifier for a change in the refs/meta/config branch, otherwise the request would fail with &#x60;400 Bad Request&#x60;.  Note that this endpoint does not modify the change resource.
      * @param changeId  (required)
      * @param refsConfigChangeId  (optional)
      * @param srName  (optional)
@@ -11495,7 +11495,7 @@ public class ChangesApi {
 
     /**
      * Check Submit Requirement (asynchronously)
-     * Tests a submit requirement and returns the result as a SubmitRequirementResultInfo.
+     * Tests a submit requirement and returns the result as a SubmitRequirementResultInfo.  * In the request body as a SubmitRequirementInput. * By passing the two request parameters &#x60;sr-name&#x60; and &#x60;refs-config-change-id&#x60;. The submit requirement will then be loaded from the project config pointed to by the latest patchset of this change ID. The &#x60;sr-name&#x60; should point to an existing submit-requirement and the &#x60;refs-config-change-id&#x60; must be a valid change identifier for a change in the refs/meta/config branch, otherwise the request would fail with &#x60;400 Bad Request&#x60;.  Note that this endpoint does not modify the change resource.
      * @param changeId  (required)
      * @param refsConfigChangeId  (optional)
      * @param srName  (optional)
@@ -11591,7 +11591,7 @@ public class ChangesApi {
 
     /**
      * Set Custom Keyed Values
-     * Adds and/or removes custom keyed values from a change.
+     * Adds and/or removes custom keyed values from a change.  The custom keyed values to add or remove must be provided in the request body inside a CustomKeyedValuesInput entity.  Note that custom keyed values are expected to be small in both key and value. A typical use-case would be storing the ID to some external system, in which case the key would be something unique to that system and the value would be the ID.
      * @param changeId  (required)
      * @param customKeyedValuesInput  (optional)
      * @return Map&lt;String, String&gt;
@@ -11610,7 +11610,7 @@ public class ChangesApi {
 
     /**
      * Set Custom Keyed Values
-     * Adds and/or removes custom keyed values from a change.
+     * Adds and/or removes custom keyed values from a change.  The custom keyed values to add or remove must be provided in the request body inside a CustomKeyedValuesInput entity.  Note that custom keyed values are expected to be small in both key and value. A typical use-case would be storing the ID to some external system, in which case the key would be something unique to that system and the value would be the ID.
      * @param changeId  (required)
      * @param customKeyedValuesInput  (optional)
      * @return ApiResponse&lt;Map&lt;String, String&gt;&gt;
@@ -11630,7 +11630,7 @@ public class ChangesApi {
 
     /**
      * Set Custom Keyed Values (asynchronously)
-     * Adds and/or removes custom keyed values from a change.
+     * Adds and/or removes custom keyed values from a change.  The custom keyed values to add or remove must be provided in the request body inside a CustomKeyedValuesInput entity.  Note that custom keyed values are expected to be small in both key and value. A typical use-case would be storing the ID to some external system, in which case the key would be something unique to that system and the value would be the ID.
      * @param changeId  (required)
      * @param customKeyedValuesInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -11723,7 +11723,7 @@ public class ChangesApi {
 
     /**
      * Restore file content or rename files in Change Edit
-     * Creates empty change edit, restores file content or renames files in change edit. The request body needs to include a ChangeEditInput entity when a file within change edit should be restored or old and new file names to rename a file.
+     * Creates empty change edit, restores file content or renames files in change edit. The request body needs to include a ChangeEditInput entity when a file within change edit should be restored or old and new file names to rename a file.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param postInput  (optional)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -11740,7 +11740,7 @@ public class ChangesApi {
 
     /**
      * Restore file content or rename files in Change Edit
-     * Creates empty change edit, restores file content or renames files in change edit. The request body needs to include a ChangeEditInput entity when a file within change edit should be restored or old and new file names to rename a file.
+     * Creates empty change edit, restores file content or renames files in change edit. The request body needs to include a ChangeEditInput entity when a file within change edit should be restored or old and new file names to rename a file.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param postInput  (optional)
      * @return ApiResponse&lt;Void&gt;
@@ -11759,7 +11759,7 @@ public class ChangesApi {
 
     /**
      * Restore file content or rename files in Change Edit (asynchronously)
-     * Creates empty change edit, restores file content or renames files in change edit. The request body needs to include a ChangeEditInput entity when a file within change edit should be restored or old and new file names to rename a file.
+     * Creates empty change edit, restores file content or renames files in change edit. The request body needs to include a ChangeEditInput entity when a file within change edit should be restored or old and new file names to rename a file.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param postInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -11851,7 +11851,7 @@ public class ChangesApi {
 
     /**
      * Publish Change Edit
-     * Promotes change edit to a regular patch set.
+     * Promotes change edit to a regular patch set.  Options can be provided in the request body as a PublishChangeEditInput entity.
      * @param changeId  (required)
      * @param publishChangeEditInput  (optional)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -11868,7 +11868,7 @@ public class ChangesApi {
 
     /**
      * Publish Change Edit
-     * Promotes change edit to a regular patch set.
+     * Promotes change edit to a regular patch set.  Options can be provided in the request body as a PublishChangeEditInput entity.
      * @param changeId  (required)
      * @param publishChangeEditInput  (optional)
      * @return ApiResponse&lt;Void&gt;
@@ -11887,7 +11887,7 @@ public class ChangesApi {
 
     /**
      * Publish Change Edit (asynchronously)
-     * Promotes change edit to a regular patch set.
+     * Promotes change edit to a regular patch set.  Options can be provided in the request body as a PublishChangeEditInput entity.
      * @param changeId  (required)
      * @param publishChangeEditInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -11980,7 +11980,7 @@ public class ChangesApi {
 
     /**
      * Rebase Change Edit
-     * Rebases change edit on top of latest patch set.
+     * Rebases change edit on top of latest patch set.  Optionally, input parameters may be specified in the request body as a RebaseChangeEditInput entity.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.  When the change edit is already based on top of the latest patch set, the response code is \&quot;&#x60;409 Conflict&#x60;\&quot;.
      * @param changeId  (required)
      * @param rebaseChangeEditInput  (optional)
      * @return EditInfo
@@ -11999,7 +11999,7 @@ public class ChangesApi {
 
     /**
      * Rebase Change Edit
-     * Rebases change edit on top of latest patch set.
+     * Rebases change edit on top of latest patch set.  Optionally, input parameters may be specified in the request body as a RebaseChangeEditInput entity.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.  When the change edit is already based on top of the latest patch set, the response code is \&quot;&#x60;409 Conflict&#x60;\&quot;.
      * @param changeId  (required)
      * @param rebaseChangeEditInput  (optional)
      * @return ApiResponse&lt;EditInfo&gt;
@@ -12019,7 +12019,7 @@ public class ChangesApi {
 
     /**
      * Rebase Change Edit (asynchronously)
-     * Rebases change edit on top of latest patch set.
+     * Rebases change edit on top of latest patch set.  Optionally, input parameters may be specified in the request body as a RebaseChangeEditInput entity.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.  When the change edit is already based on top of the latest patch set, the response code is \&quot;&#x60;409 Conflict&#x60;\&quot;.
      * @param changeId  (required)
      * @param rebaseChangeEditInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -12113,7 +12113,7 @@ public class ChangesApi {
 
     /**
      * Create Flow
-     * Creates a flow on the change.
+     * Creates a flow on the change.  The flow input must be provided as a FlowInput entity in the request body.  If the caller is not allowed to create the flow &#x60;403 Forbidden&#x60; is returned. Which permissions are required for creating a flow depends on the flow service implementation.  If no flow service is bound (i.e. if no plugin that provides a flow service is installed) &#x60;405 Method Not Allowed&#x60; is returned.
      * @param changeId  (required)
      * @param flowInput  (optional)
      * @return FlowInfo
@@ -12132,7 +12132,7 @@ public class ChangesApi {
 
     /**
      * Create Flow
-     * Creates a flow on the change.
+     * Creates a flow on the change.  The flow input must be provided as a FlowInput entity in the request body.  If the caller is not allowed to create the flow &#x60;403 Forbidden&#x60; is returned. Which permissions are required for creating a flow depends on the flow service implementation.  If no flow service is bound (i.e. if no plugin that provides a flow service is installed) &#x60;405 Method Not Allowed&#x60; is returned.
      * @param changeId  (required)
      * @param flowInput  (optional)
      * @return ApiResponse&lt;FlowInfo&gt;
@@ -12152,7 +12152,7 @@ public class ChangesApi {
 
     /**
      * Create Flow (asynchronously)
-     * Creates a flow on the change.
+     * Creates a flow on the change.  The flow input must be provided as a FlowInput entity in the request body.  If the caller is not allowed to create the flow &#x60;403 Forbidden&#x60; is returned. Which permissions are required for creating a flow depends on the flow service implementation.  If no flow service is bound (i.e. if no plugin that provides a flow service is installed) &#x60;405 Method Not Allowed&#x60; is returned.
      * @param changeId  (required)
      * @param flowInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -12246,7 +12246,7 @@ public class ChangesApi {
 
     /**
      * Set Hashtags
-     * Adds and/or removes hashtags from a change.
+     * Adds and/or removes hashtags from a change.  The hashtags to add or remove must be provided in the request body inside a HashtagsInput entity.
      * @param changeId  (required)
      * @param hashtagsInput  (optional)
      * @return List&lt;String&gt;
@@ -12265,7 +12265,7 @@ public class ChangesApi {
 
     /**
      * Set Hashtags
-     * Adds and/or removes hashtags from a change.
+     * Adds and/or removes hashtags from a change.  The hashtags to add or remove must be provided in the request body inside a HashtagsInput entity.
      * @param changeId  (required)
      * @param hashtagsInput  (optional)
      * @return ApiResponse&lt;List&lt;String&gt;&gt;
@@ -12285,7 +12285,7 @@ public class ChangesApi {
 
     /**
      * Set Hashtags (asynchronously)
-     * Adds and/or removes hashtags from a change.
+     * Adds and/or removes hashtags from a change.  The hashtags to add or remove must be provided in the request body inside a HashtagsInput entity.
      * @param changeId  (required)
      * @param hashtagsInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -12501,7 +12501,7 @@ public class ChangesApi {
 
     /**
      * Create Merge Patch Set For Change
-     * Update an existing change by using a MergePatchSetInput entity.
+     * Update an existing change by using a MergePatchSetInput entity.  Gerrit will create a merge commit based on the information of MergePatchSetInput and add a new patch set to the change corresponding to the new merge commit.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param mergePatchSetInput  (optional)
      * @return ChangeInfo
@@ -12520,7 +12520,7 @@ public class ChangesApi {
 
     /**
      * Create Merge Patch Set For Change
-     * Update an existing change by using a MergePatchSetInput entity.
+     * Update an existing change by using a MergePatchSetInput entity.  Gerrit will create a merge commit based on the information of MergePatchSetInput and add a new patch set to the change corresponding to the new merge commit.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param mergePatchSetInput  (optional)
      * @return ApiResponse&lt;ChangeInfo&gt;
@@ -12540,7 +12540,7 @@ public class ChangesApi {
 
     /**
      * Create Merge Patch Set For Change (asynchronously)
-     * Update an existing change by using a MergePatchSetInput entity.
+     * Update an existing change by using a MergePatchSetInput entity.  Gerrit will create a merge commit based on the information of MergePatchSetInput and add a new patch set to the change corresponding to the new merge commit.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param mergePatchSetInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -12642,7 +12642,7 @@ public class ChangesApi {
 
     /**
      * Delete Change Message
-     * Deletes a change message by replacing the change message with a new message, which contains the name of the user who deleted the change message and the reason why it was deleted. The reason can be provided in the request body as a DeleteChangeMessageInput entity.
+     * Deletes a change message by replacing the change message with a new message, which contains the name of the user who deleted the change message and the reason why it was deleted. The reason can be provided in the request body as a DeleteChangeMessageInput entity.  Note that only users with the Administrate Server global capability are permitted to delete a change message.
      * @param changeId  (required)
      * @param changeMessageId  (required)
      * @param deleteChangeMessageInput  (optional)
@@ -12662,7 +12662,7 @@ public class ChangesApi {
 
     /**
      * Delete Change Message
-     * Deletes a change message by replacing the change message with a new message, which contains the name of the user who deleted the change message and the reason why it was deleted. The reason can be provided in the request body as a DeleteChangeMessageInput entity.
+     * Deletes a change message by replacing the change message with a new message, which contains the name of the user who deleted the change message and the reason why it was deleted. The reason can be provided in the request body as a DeleteChangeMessageInput entity.  Note that only users with the Administrate Server global capability are permitted to delete a change message.
      * @param changeId  (required)
      * @param changeMessageId  (required)
      * @param deleteChangeMessageInput  (optional)
@@ -12683,7 +12683,7 @@ public class ChangesApi {
 
     /**
      * Delete Change Message (asynchronously)
-     * Deletes a change message by replacing the change message with a new message, which contains the name of the user who deleted the change message and the reason why it was deleted. The reason can be provided in the request body as a DeleteChangeMessageInput entity.
+     * Deletes a change message by replacing the change message with a new message, which contains the name of the user who deleted the change message and the reason why it was deleted. The reason can be provided in the request body as a DeleteChangeMessageInput entity.  Note that only users with the Administrate Server global capability are permitted to delete a change message.
      * @param changeId  (required)
      * @param changeMessageId  (required)
      * @param deleteChangeMessageInput  (optional)
@@ -12778,7 +12778,7 @@ public class ChangesApi {
 
     /**
      * Move change
-     * Moves a change to another branch, given by a MoveInput entity.
+     * Move a change.  The destination branch must be provided in the request body inside a MoveInput entity. Only veto votes that are blocking the change from submission are moved to the destination branch by default.
      * @param changeId  (required)
      * @param moveInput  (optional)
      * @return ChangeInfo
@@ -12797,7 +12797,7 @@ public class ChangesApi {
 
     /**
      * Move change
-     * Moves a change to another branch, given by a MoveInput entity.
+     * Move a change.  The destination branch must be provided in the request body inside a MoveInput entity. Only veto votes that are blocking the change from submission are moved to the destination branch by default.
      * @param changeId  (required)
      * @param moveInput  (optional)
      * @return ApiResponse&lt;ChangeInfo&gt;
@@ -12817,7 +12817,7 @@ public class ChangesApi {
 
     /**
      * Move change (asynchronously)
-     * Moves a change to another branch, given by a MoveInput entity.
+     * Move a change.  The destination branch must be provided in the request body inside a MoveInput entity. Only veto votes that are blocking the change from submission are moved to the destination branch by default.
      * @param changeId  (required)
      * @param moveInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -12911,7 +12911,7 @@ public class ChangesApi {
 
     /**
      * Create patch-set from patch
-     * Creates a new patch set on a destination change from the provided patch.
+     * Creates a new patch set on a destination change from the provided patch.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  The patch must be provided in the request body, inside a ApplyPatchPatchSetInput entity.  If a base commit is given, the patch is applied on top of it. Otherwise, the patch is applied on top of the target change&#39;s original parent.  Applying the patch will fail if the destination change is closed, or in case of any conflicts.
      * @param changeId  (required)
      * @param applyPatchPatchSetInput  (optional)
      * @return ChangeInfo
@@ -12930,7 +12930,7 @@ public class ChangesApi {
 
     /**
      * Create patch-set from patch
-     * Creates a new patch set on a destination change from the provided patch.
+     * Creates a new patch set on a destination change from the provided patch.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  The patch must be provided in the request body, inside a ApplyPatchPatchSetInput entity.  If a base commit is given, the patch is applied on top of it. Otherwise, the patch is applied on top of the target change&#39;s original parent.  Applying the patch will fail if the destination change is closed, or in case of any conflicts.
      * @param changeId  (required)
      * @param applyPatchPatchSetInput  (optional)
      * @return ApiResponse&lt;ChangeInfo&gt;
@@ -12950,7 +12950,7 @@ public class ChangesApi {
 
     /**
      * Create patch-set from patch (asynchronously)
-     * Creates a new patch set on a destination change from the provided patch.
+     * Creates a new patch set on a destination change from the provided patch.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  The patch must be provided in the request body, inside a ApplyPatchPatchSetInput entity.  If a base commit is given, the patch is applied on top of it. Otherwise, the patch is applied on top of the target change&#39;s original parent.  Applying the patch will fail if the destination change is closed, or in case of any conflicts.
      * @param changeId  (required)
      * @param applyPatchPatchSetInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -13045,7 +13045,7 @@ public class ChangesApi {
 
     /**
      * Mark Private
-     * Marks the change to be private. Only open changes can be marked private. Changes may only be marked private by the owner or site administrators.
+     * Marks the change to be private. Only open changes can be marked private. Changes may only be marked private by the owner or site administrators.  A message can be specified in the request body inside a PrivateInput entity.  If the change was already private the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param changeId  (required)
      * @param inputWithMessage  (optional)
      * @return String
@@ -13065,7 +13065,7 @@ public class ChangesApi {
 
     /**
      * Mark Private
-     * Marks the change to be private. Only open changes can be marked private. Changes may only be marked private by the owner or site administrators.
+     * Marks the change to be private. Only open changes can be marked private. Changes may only be marked private by the owner or site administrators.  A message can be specified in the request body inside a PrivateInput entity.  If the change was already private the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param changeId  (required)
      * @param inputWithMessage  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -13086,7 +13086,7 @@ public class ChangesApi {
 
     /**
      * Mark Private (asynchronously)
-     * Marks the change to be private. Only open changes can be marked private. Changes may only be marked private by the owner or site administrators.
+     * Marks the change to be private. Only open changes can be marked private. Changes may only be marked private by the owner or site administrators.  A message can be specified in the request body inside a PrivateInput entity.  If the change was already private the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param changeId  (required)
      * @param inputWithMessage  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -13309,7 +13309,7 @@ public class ChangesApi {
 
     /**
      * Set Ready-For-Review
-     * Marks the change as ready for review (set WIP property to false). Changes may only be marked ready by the owner, project owners or site administrators.
+     * Marks the change as ready for review (set WIP property to false). Changes may only be marked ready by the owner, project owners or site administrators.  Activates notifications of reviewer. The request body does not need to include a WorkInProgressInput entity if no review comment is added.  Marking a change ready for review also adds all of the reviewers of the change to the attention set.
      * @param changeId  (required)
      * @param workInProgressOpInput  (optional)
      * @return String
@@ -13328,7 +13328,7 @@ public class ChangesApi {
 
     /**
      * Set Ready-For-Review
-     * Marks the change as ready for review (set WIP property to false). Changes may only be marked ready by the owner, project owners or site administrators.
+     * Marks the change as ready for review (set WIP property to false). Changes may only be marked ready by the owner, project owners or site administrators.  Activates notifications of reviewer. The request body does not need to include a WorkInProgressInput entity if no review comment is added.  Marking a change ready for review also adds all of the reviewers of the change to the attention set.
      * @param changeId  (required)
      * @param workInProgressOpInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -13348,7 +13348,7 @@ public class ChangesApi {
 
     /**
      * Set Ready-For-Review (asynchronously)
-     * Marks the change as ready for review (set WIP property to false). Changes may only be marked ready by the owner, project owners or site administrators.
+     * Marks the change as ready for review (set WIP property to false). Changes may only be marked ready by the owner, project owners or site administrators.  Activates notifications of reviewer. The request body does not need to include a WorkInProgressInput entity if no review comment is added.  Marking a change ready for review also adds all of the reviewers of the change to the attention set.
      * @param changeId  (required)
      * @param workInProgressOpInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -13442,7 +13442,7 @@ public class ChangesApi {
 
     /**
      * Rebase change
-     * Rebases a change onto a new base, given by a RebaseInput entity.
+     * Rebases a change.  For merge commits always the first parent is rebased. This means the new base becomes the first parent of the rebased merge commit while the second parent stays intact.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  Optionally, the parent revision can be changed to another patch set through the RebaseInput entity.  Rebasing a change is allowed for the change owner, users with the Rebase permission and users with the Submit permission.  permission (only if the user is not the change owner)  permission (only if the commit author is forged)  permission (only if the commit author is the server identity)  The same permissions were required for the upload of the original patch set. This means if the rebase is done on behalf of the uploader these permission checks should just pass, unless the uploader lost permissions after the upload of the original patch set. In this case rebasing on behalf of the uploader is not possible and a normal rebase (on behalf of the rebaser) must be done, which means that the rebaser becomes the uploader and takes over the change. If self approvals are disallowed, this means that the rebaser can no longer approve the change (as approvals of the uploader are ignored).
      * @param changeId  (required)
      * @param rebaseInput  (optional)
      * @return ChangeInfo
@@ -13461,7 +13461,7 @@ public class ChangesApi {
 
     /**
      * Rebase change
-     * Rebases a change onto a new base, given by a RebaseInput entity.
+     * Rebases a change.  For merge commits always the first parent is rebased. This means the new base becomes the first parent of the rebased merge commit while the second parent stays intact.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  Optionally, the parent revision can be changed to another patch set through the RebaseInput entity.  Rebasing a change is allowed for the change owner, users with the Rebase permission and users with the Submit permission.  permission (only if the user is not the change owner)  permission (only if the commit author is forged)  permission (only if the commit author is the server identity)  The same permissions were required for the upload of the original patch set. This means if the rebase is done on behalf of the uploader these permission checks should just pass, unless the uploader lost permissions after the upload of the original patch set. In this case rebasing on behalf of the uploader is not possible and a normal rebase (on behalf of the rebaser) must be done, which means that the rebaser becomes the uploader and takes over the change. If self approvals are disallowed, this means that the rebaser can no longer approve the change (as approvals of the uploader are ignored).
      * @param changeId  (required)
      * @param rebaseInput  (optional)
      * @return ApiResponse&lt;ChangeInfo&gt;
@@ -13481,7 +13481,7 @@ public class ChangesApi {
 
     /**
      * Rebase change (asynchronously)
-     * Rebases a change onto a new base, given by a RebaseInput entity.
+     * Rebases a change.  For merge commits always the first parent is rebased. This means the new base becomes the first parent of the rebased merge commit while the second parent stays intact.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  Optionally, the parent revision can be changed to another patch set through the RebaseInput entity.  Rebasing a change is allowed for the change owner, users with the Rebase permission and users with the Submit permission.  permission (only if the user is not the change owner)  permission (only if the commit author is forged)  permission (only if the commit author is the server identity)  The same permissions were required for the upload of the original patch set. This means if the rebase is done on behalf of the uploader these permission checks should just pass, unless the uploader lost permissions after the upload of the original patch set. In this case rebasing on behalf of the uploader is not possible and a normal rebase (on behalf of the rebaser) must be done, which means that the rebaser becomes the uploader and takes over the change. If self approvals are disallowed, this means that the rebaser can no longer approve the change (as approvals of the uploader are ignored).
      * @param changeId  (required)
      * @param rebaseInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -13575,7 +13575,7 @@ public class ChangesApi {
 
     /**
      * Rebase Chain
-     * Rebases an ancestry chain of changes.
+     * Rebases an ancestry chain of changes.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  The operated change is treated as the chain tip. All unsubmitted ancestors are rebased.  Requires a linear ancestry relation (single parenting throughout the chain).  Optionally, the parent revision (of the oldest ancestor to be rebased) can be changed to another change, revision or branch through the RebaseInput entity.  Providing a &#x60;committer_email&#x60; through the RebaseInput entity is not supported when rebasing a chain.  If the chain is outdated, i.e., there&#39;s a change that depends on an old revision of its parent, the result is the same as individually rebasing all outdated changes on top of their parent&#39;s latest revision before running the rebase chain action.
      * @param changeId  (required)
      * @param rebaseInput  (optional)
      * @return RebaseChainInfo
@@ -13594,7 +13594,7 @@ public class ChangesApi {
 
     /**
      * Rebase Chain
-     * Rebases an ancestry chain of changes.
+     * Rebases an ancestry chain of changes.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  The operated change is treated as the chain tip. All unsubmitted ancestors are rebased.  Requires a linear ancestry relation (single parenting throughout the chain).  Optionally, the parent revision (of the oldest ancestor to be rebased) can be changed to another change, revision or branch through the RebaseInput entity.  Providing a &#x60;committer_email&#x60; through the RebaseInput entity is not supported when rebasing a chain.  If the chain is outdated, i.e., there&#39;s a change that depends on an old revision of its parent, the result is the same as individually rebasing all outdated changes on top of their parent&#39;s latest revision before running the rebase chain action.
      * @param changeId  (required)
      * @param rebaseInput  (optional)
      * @return ApiResponse&lt;RebaseChainInfo&gt;
@@ -13614,7 +13614,7 @@ public class ChangesApi {
 
     /**
      * Rebase Chain (asynchronously)
-     * Rebases an ancestry chain of changes.
+     * Rebases an ancestry chain of changes.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  The operated change is treated as the chain tip. All unsubmitted ancestors are rebased.  Requires a linear ancestry relation (single parenting throughout the chain).  Optionally, the parent revision (of the oldest ancestor to be rebased) can be changed to another change, revision or branch through the RebaseInput entity.  Providing a &#x60;committer_email&#x60; through the RebaseInput entity is not supported when rebasing a chain.  If the chain is outdated, i.e., there&#39;s a change that depends on an old revision of its parent, the result is the same as individually rebasing all outdated changes on top of their parent&#39;s latest revision before running the rebase chain action.
      * @param changeId  (required)
      * @param rebaseInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -13709,7 +13709,7 @@ public class ChangesApi {
 
     /**
      * Restore change
-     * Restores an abandoned change.
+     * Restores a change.  The request body does not need to include a RestoreInput entity if no review comment is added.
      * @param changeId  (required)
      * @param restoreInput  (optional)
      * @return ChangeInfo
@@ -13728,7 +13728,7 @@ public class ChangesApi {
 
     /**
      * Restore change
-     * Restores an abandoned change.
+     * Restores a change.  The request body does not need to include a RestoreInput entity if no review comment is added.
      * @param changeId  (required)
      * @param restoreInput  (optional)
      * @return ApiResponse&lt;ChangeInfo&gt;
@@ -13748,7 +13748,7 @@ public class ChangesApi {
 
     /**
      * Restore change (asynchronously)
-     * Restores an abandoned change.
+     * Restores a change.  The request body does not need to include a RestoreInput entity if no review comment is added.
      * @param changeId  (required)
      * @param restoreInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -13843,7 +13843,7 @@ public class ChangesApi {
 
     /**
      * Revert Change
-     * Reverts a change.
+     * Reverts a change.  The subject of the newly created change will be &#39;Revert \&quot;&lt;subject-of-reverted-change&gt;\&quot;&#39;. If the subject of the change reverted is above 63 characters, it will be cut down to 59 characters with \&quot;...\&quot; in the end.  The request body does not need to include a RevertInput entity if no review comment is added.
      * @param changeId  (required)
      * @param revertInput  (optional)
      * @return ChangeInfo
@@ -13862,7 +13862,7 @@ public class ChangesApi {
 
     /**
      * Revert Change
-     * Reverts a change.
+     * Reverts a change.  The subject of the newly created change will be &#39;Revert \&quot;&lt;subject-of-reverted-change&gt;\&quot;&#39;. If the subject of the change reverted is above 63 characters, it will be cut down to 59 characters with \&quot;...\&quot; in the end.  The request body does not need to include a RevertInput entity if no review comment is added.
      * @param changeId  (required)
      * @param revertInput  (optional)
      * @return ApiResponse&lt;ChangeInfo&gt;
@@ -13882,7 +13882,7 @@ public class ChangesApi {
 
     /**
      * Revert Change (asynchronously)
-     * Reverts a change.
+     * Reverts a change.  The subject of the newly created change will be &#39;Revert \&quot;&lt;subject-of-reverted-change&gt;\&quot;&#39;. If the subject of the change reverted is above 63 characters, it will be cut down to 59 characters with \&quot;...\&quot; in the end.  The request body does not need to include a RevertInput entity if no review comment is added.
      * @param changeId  (required)
      * @param revertInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -13977,7 +13977,7 @@ public class ChangesApi {
 
     /**
      * Revert Submission
-     * Creates open revert changes for all of the changes of a certain submission.
+     * Creates open revert changes for all of the changes of a certain submission.  The subject of each revert change will be &#39;Revert \&quot;&lt;subject-of-reverted-change\&quot;&#39;. If the subject is above 60 characters, the subject will be cut to 56 characters with \&quot;...\&quot; in the end. However, whenever reverting the submission of a revert submission, the subject will be shortened from &#39;Revert \&quot;Revert \&quot;&lt;subject-of-reverted-change\&quot;\&quot;&#39; to &#39;Revert^2 \&quot;&lt;subject-of-reverted-change\&quot;&#39;. Also, for every future revert submission, the only difference in the subject will be the number of the revert (instead of Revert^2 the subject will change to Revert^3 and so on). There are no guarantees about the subjects if the users change the default subjects.  Details for the revert can be specified in the request body inside a RevertInput The topic of all created revert changes will be &#x60;revert-{submission_id}-{random_string_of_size_10}&#x60;.  The changes will not be rebased on onto the destination branch so the users may still have to manually rebase them to resolve conflicts and make them submittable.  However, the changes that have the same project and branch will be rebased on top of each other. E.g, the first revert change will have the original change as a parent, and the second revert change will have the first revert change as a parent.  There is one special case that involves merge commits; if a user has multiple changes in the same project and branch, but not in the same change series, those changes can still get submitted together if they have the same topic and &#x60;change.submitWholeTopic&#x60; in gerrit.config is set to true. In the case, Gerrit may create merge commits on submit (depending on the submit types of the project). The first parent for the reverts will be the most recent merge commit that was created by Gerrit to merge the different change series into the target branch.
      * @param changeId  (required)
      * @param revertInput  (optional)
      * @return RevertSubmissionInfo
@@ -13996,7 +13996,7 @@ public class ChangesApi {
 
     /**
      * Revert Submission
-     * Creates open revert changes for all of the changes of a certain submission.
+     * Creates open revert changes for all of the changes of a certain submission.  The subject of each revert change will be &#39;Revert \&quot;&lt;subject-of-reverted-change\&quot;&#39;. If the subject is above 60 characters, the subject will be cut to 56 characters with \&quot;...\&quot; in the end. However, whenever reverting the submission of a revert submission, the subject will be shortened from &#39;Revert \&quot;Revert \&quot;&lt;subject-of-reverted-change\&quot;\&quot;&#39; to &#39;Revert^2 \&quot;&lt;subject-of-reverted-change\&quot;&#39;. Also, for every future revert submission, the only difference in the subject will be the number of the revert (instead of Revert^2 the subject will change to Revert^3 and so on). There are no guarantees about the subjects if the users change the default subjects.  Details for the revert can be specified in the request body inside a RevertInput The topic of all created revert changes will be &#x60;revert-{submission_id}-{random_string_of_size_10}&#x60;.  The changes will not be rebased on onto the destination branch so the users may still have to manually rebase them to resolve conflicts and make them submittable.  However, the changes that have the same project and branch will be rebased on top of each other. E.g, the first revert change will have the original change as a parent, and the second revert change will have the first revert change as a parent.  There is one special case that involves merge commits; if a user has multiple changes in the same project and branch, but not in the same change series, those changes can still get submitted together if they have the same topic and &#x60;change.submitWholeTopic&#x60; in gerrit.config is set to true. In the case, Gerrit may create merge commits on submit (depending on the submit types of the project). The first parent for the reverts will be the most recent merge commit that was created by Gerrit to merge the different change series into the target branch.
      * @param changeId  (required)
      * @param revertInput  (optional)
      * @return ApiResponse&lt;RevertSubmissionInfo&gt;
@@ -14016,7 +14016,7 @@ public class ChangesApi {
 
     /**
      * Revert Submission (asynchronously)
-     * Creates open revert changes for all of the changes of a certain submission.
+     * Creates open revert changes for all of the changes of a certain submission.  The subject of each revert change will be &#39;Revert \&quot;&lt;subject-of-reverted-change\&quot;&#39;. If the subject is above 60 characters, the subject will be cut to 56 characters with \&quot;...\&quot; in the end. However, whenever reverting the submission of a revert submission, the subject will be shortened from &#39;Revert \&quot;Revert \&quot;&lt;subject-of-reverted-change\&quot;\&quot;&#39; to &#39;Revert^2 \&quot;&lt;subject-of-reverted-change\&quot;&#39;. Also, for every future revert submission, the only difference in the subject will be the number of the revert (instead of Revert^2 the subject will change to Revert^3 and so on). There are no guarantees about the subjects if the users change the default subjects.  Details for the revert can be specified in the request body inside a RevertInput The topic of all created revert changes will be &#x60;revert-{submission_id}-{random_string_of_size_10}&#x60;.  The changes will not be rebased on onto the destination branch so the users may still have to manually rebase them to resolve conflicts and make them submittable.  However, the changes that have the same project and branch will be rebased on top of each other. E.g, the first revert change will have the original change as a parent, and the second revert change will have the first revert change as a parent.  There is one special case that involves merge commits; if a user has multiple changes in the same project and branch, but not in the same change series, those changes can still get submitted together if they have the same topic and &#x60;change.submitWholeTopic&#x60; in gerrit.config is set to true. In the case, Gerrit may create merge commits on submit (depending on the submit types of the project). The first parent for the reverts will be the most recent merge commit that was created by Gerrit to merge the different change series into the target branch.
      * @param changeId  (required)
      * @param revertInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -14111,7 +14111,7 @@ public class ChangesApi {
 
     /**
      * Add Reviewer
-     * Adds one user or all members of one group as reviewer to the change.
+     * Adds one user or all members of one group as reviewer to the change.  NOTE: Adding multiple reviewers at once is possible via the Set Review REST endpoint.  The reviewer to be added to the change must be provided in the request body as a ReviewerInput entity.  Users can be moved from reviewer to CC and vice versa. This means if a user is added as CC that is already a reviewer on the change, the reviewer state of that user is updated to CC. If a user that is already a CC on the change is added as reviewer, the reviewer state of that user is updated to reviewer.  Adding a new reviewer also adds that reviewer to the attention set, unless the change is work in progress. Also, moving a reviewer to CC removes that user from the attention set.  An email will be sent using the \&quot;newchange\&quot; template.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,1,1\&quot;]
      * @param changeId  (required)
      * @param reviewerInput  (optional)
      * @return ReviewerResult
@@ -14130,7 +14130,7 @@ public class ChangesApi {
 
     /**
      * Add Reviewer
-     * Adds one user or all members of one group as reviewer to the change.
+     * Adds one user or all members of one group as reviewer to the change.  NOTE: Adding multiple reviewers at once is possible via the Set Review REST endpoint.  The reviewer to be added to the change must be provided in the request body as a ReviewerInput entity.  Users can be moved from reviewer to CC and vice versa. This means if a user is added as CC that is already a reviewer on the change, the reviewer state of that user is updated to CC. If a user that is already a CC on the change is added as reviewer, the reviewer state of that user is updated to reviewer.  Adding a new reviewer also adds that reviewer to the attention set, unless the change is work in progress. Also, moving a reviewer to CC removes that user from the attention set.  An email will be sent using the \&quot;newchange\&quot; template.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,1,1\&quot;]
      * @param changeId  (required)
      * @param reviewerInput  (optional)
      * @return ApiResponse&lt;ReviewerResult&gt;
@@ -14150,7 +14150,7 @@ public class ChangesApi {
 
     /**
      * Add Reviewer (asynchronously)
-     * Adds one user or all members of one group as reviewer to the change.
+     * Adds one user or all members of one group as reviewer to the change.  NOTE: Adding multiple reviewers at once is possible via the Set Review REST endpoint.  The reviewer to be added to the change must be provided in the request body as a ReviewerInput entity.  Users can be moved from reviewer to CC and vice versa. This means if a user is added as CC that is already a reviewer on the change, the reviewer state of that user is updated to CC. If a user that is already a CC on the change is added as reviewer, the reviewer state of that user is updated to reviewer.  Adding a new reviewer also adds that reviewer to the attention set, unless the change is work in progress. Also, moving a reviewer to CC removes that user from the attention set.  An email will be sent using the \&quot;newchange\&quot; template.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,1,1\&quot;]
      * @param changeId  (required)
      * @param reviewerInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -14250,7 +14250,7 @@ public class ChangesApi {
 
     /**
      * Delete Reviewer
-     * Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.
+     * Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.  An email will be sent using the \&quot;deleteReviewer\&quot; template. If deleting the reviewer resulted in one or more approvals being removed, then the deleted reviewer will also receive a notification (unless notify&#x3D;NONE).  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,5\&quot;]
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @param deleteReviewerInput  (optional)
@@ -14268,7 +14268,7 @@ public class ChangesApi {
 
     /**
      * Delete Reviewer
-     * Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.
+     * Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.  An email will be sent using the \&quot;deleteReviewer\&quot; template. If deleting the reviewer resulted in one or more approvals being removed, then the deleted reviewer will also receive a notification (unless notify&#x3D;NONE).  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,5\&quot;]
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @param deleteReviewerInput  (optional)
@@ -14288,7 +14288,7 @@ public class ChangesApi {
 
     /**
      * Delete Reviewer (asynchronously)
-     * Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.
+     * Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.  An email will be sent using the \&quot;deleteReviewer\&quot; template. If deleting the reviewer resulted in one or more approvals being removed, then the deleted reviewer will also receive a notification (unless notify&#x3D;NONE).  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,5\&quot;]
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @param deleteReviewerInput  (optional)
@@ -14396,7 +14396,7 @@ public class ChangesApi {
 
     /**
      * Delete Vote
-     * Deletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.
+     * Deletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.  If another user removed a user&#39;s vote, the user with the deleted vote will be added to the attention set.  Note, removing votes is generally disallowed for merged changes as this could remove approvals that were necessary for the submission and it&#39;s confusing to see a merged change which doesn&#39;t have the necessary approvals to fulfill the submit requirements.  See the description of the Remove Label permission for when users are allowed to remove votes.  * &#39;204 No Content&#39; if the vote is deleted successfully; * &#39;404 Not Found&#39; when the vote to be deleted is zero or not present. * &#39;409 Conflict&#39; when the change is merged and hence deleting votes is not allowed
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @param voteId  (required)
@@ -14415,7 +14415,7 @@ public class ChangesApi {
 
     /**
      * Delete Vote
-     * Deletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.
+     * Deletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.  If another user removed a user&#39;s vote, the user with the deleted vote will be added to the attention set.  Note, removing votes is generally disallowed for merged changes as this could remove approvals that were necessary for the submission and it&#39;s confusing to see a merged change which doesn&#39;t have the necessary approvals to fulfill the submit requirements.  See the description of the Remove Label permission for when users are allowed to remove votes.  * &#39;204 No Content&#39; if the vote is deleted successfully; * &#39;404 Not Found&#39; when the vote to be deleted is zero or not present. * &#39;409 Conflict&#39; when the change is merged and hence deleting votes is not allowed
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @param voteId  (required)
@@ -14436,7 +14436,7 @@ public class ChangesApi {
 
     /**
      * Delete Vote (asynchronously)
-     * Deletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.
+     * Deletes a single vote from a change. Note, that even when the last vote of a reviewer is removed the reviewer itself is still listed on the change.  If another user removed a user&#39;s vote, the user with the deleted vote will be added to the attention set.  Note, removing votes is generally disallowed for merged changes as this could remove approvals that were necessary for the submission and it&#39;s confusing to see a merged change which doesn&#39;t have the necessary approvals to fulfill the submit requirements.  See the description of the Remove Label permission for when users are allowed to remove votes.  * &#39;204 No Content&#39; if the vote is deleted successfully; * &#39;404 Not Found&#39; when the vote to be deleted is zero or not present. * &#39;409 Conflict&#39; when the change is merged and hence deleting votes is not allowed
      * @param changeId  (required)
      * @param reviewerId  (required)
      * @param voteId  (required)
@@ -14538,7 +14538,7 @@ public class ChangesApi {
 
     /**
      * Cherry-pick revision
-     * Cherry-picks a revision to a destination branch, given by a CherryPickInput entity.
+     * Cherry picks a revision to a destination branch.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the original revision, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  To cherry pick a commit with no change-id associated with it, see CherryPickCommit.  The commit message and destination branch must be provided in the request body inside a CherryPickInput entity. If the commit message does not specify a Change-Id, a new one is picked for the destination change.  When cherry-picking a change into a branch that already contains the Change-Id that we want to cherry-pick, the cherry-pick will create a new patch-set on the destination&#39;s branch&#39;s appropriate Change-Id. If the change is closed on the destination branch, the cherry-pick will fail.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param cherryPickInput  (optional)
@@ -14558,7 +14558,7 @@ public class ChangesApi {
 
     /**
      * Cherry-pick revision
-     * Cherry-picks a revision to a destination branch, given by a CherryPickInput entity.
+     * Cherry picks a revision to a destination branch.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the original revision, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  To cherry pick a commit with no change-id associated with it, see CherryPickCommit.  The commit message and destination branch must be provided in the request body inside a CherryPickInput entity. If the commit message does not specify a Change-Id, a new one is picked for the destination change.  When cherry-picking a change into a branch that already contains the Change-Id that we want to cherry-pick, the cherry-pick will create a new patch-set on the destination&#39;s branch&#39;s appropriate Change-Id. If the change is closed on the destination branch, the cherry-pick will fail.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param cherryPickInput  (optional)
@@ -14579,7 +14579,7 @@ public class ChangesApi {
 
     /**
      * Cherry-pick revision (asynchronously)
-     * Cherry-picks a revision to a destination branch, given by a CherryPickInput entity.
+     * Cherry picks a revision to a destination branch.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the original revision, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  To cherry pick a commit with no change-id associated with it, see CherryPickCommit.  The commit message and destination branch must be provided in the request body inside a CherryPickInput entity. If the commit message does not specify a Change-Id, a new one is picked for the destination change.  When cherry-picking a change into a branch that already contains the Change-Id that we want to cherry-pick, the cherry-pick will create a new patch-set on the destination&#39;s branch&#39;s appropriate Change-Id. If the change is closed on the destination branch, the cherry-pick will fail.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param cherryPickInput  (optional)
@@ -14689,7 +14689,7 @@ public class ChangesApi {
 
     /**
      * Delete Comment
-     * Deletes a published comment of a revision. Instead of deleting the whole comment, this endpoint just replaces the comment&#39;s message with a new message, which contains the name of the user who deletes the comment and the reason why it&#39;s deleted.
+     * Deletes a published comment of a revision. Instead of deleting the whole comment, this endpoint just replaces the comment&#39;s message with a new message, which contains the name of the user who deletes the comment and the reason why it&#39;s deleted.  This endpoint also marks the comment as resolved since deleted comments are not actionable.  Note that only users with the Administrate Server global capability are permitted to delete a comment.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param commentId  (required)
@@ -14710,7 +14710,7 @@ public class ChangesApi {
 
     /**
      * Delete Comment
-     * Deletes a published comment of a revision. Instead of deleting the whole comment, this endpoint just replaces the comment&#39;s message with a new message, which contains the name of the user who deletes the comment and the reason why it&#39;s deleted.
+     * Deletes a published comment of a revision. Instead of deleting the whole comment, this endpoint just replaces the comment&#39;s message with a new message, which contains the name of the user who deletes the comment and the reason why it&#39;s deleted.  This endpoint also marks the comment as resolved since deleted comments are not actionable.  Note that only users with the Administrate Server global capability are permitted to delete a comment.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param commentId  (required)
@@ -14732,7 +14732,7 @@ public class ChangesApi {
 
     /**
      * Delete Comment (asynchronously)
-     * Deletes a published comment of a revision. Instead of deleting the whole comment, this endpoint just replaces the comment&#39;s message with a new message, which contains the name of the user who deletes the comment and the reason why it&#39;s deleted.
+     * Deletes a published comment of a revision. Instead of deleting the whole comment, this endpoint just replaces the comment&#39;s message with a new message, which contains the name of the user who deletes the comment and the reason why it&#39;s deleted.  This endpoint also marks the comment as resolved since deleted comments are not actionable.  Note that only users with the Administrate Server global capability are permitted to delete a comment.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param commentId  (required)
@@ -14835,7 +14835,7 @@ public class ChangesApi {
 
     /**
      * Apply Provided Fix
-     * Applies a list of FixReplacementInfo loaded from the ApplyProvidedFixInput entity. The fixes are passed as part of the request body. The application of the fixes creates a new change edit. Apply Provided Fix can only be applied on the current patchset.
+     * Applies a list of &lt;&lt;fix-replacement-info,FixReplacementInfo&gt;&gt; loaded from the &lt;&lt;apply-provided-fix-input,ApplyProvidedFixInput&gt;&gt; entity. The fixes are passed as part of the request body. The application of the fixes creates a new change edit. &#x60;Apply Provided Fix&#x60; can only be applied on the current patchset. To apply a fix that was suggested to a non-current patchset, set &#x60;originalPatchsetForFix&#x60; to a patchset number where the fix was suggested. When &#x60;originalPatchsetForFix&#x60; is set, gerrit generates a patch (using &#x60;fix-replacement-info&#x60; and &#x60;originalPatchsetForFix&#x60;) and then tries to apply it to the current patchset. If it is not possible to apply a patch, an error is returned (see below for the list of errors). If the provided fix modifies the commit message and the message was changed between &#x60;originalPatchsetForFix&#x60; and the current patchset, the request is rejected..  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param applyProvidedFixInput  (optional)
@@ -14855,7 +14855,7 @@ public class ChangesApi {
 
     /**
      * Apply Provided Fix
-     * Applies a list of FixReplacementInfo loaded from the ApplyProvidedFixInput entity. The fixes are passed as part of the request body. The application of the fixes creates a new change edit. Apply Provided Fix can only be applied on the current patchset.
+     * Applies a list of &lt;&lt;fix-replacement-info,FixReplacementInfo&gt;&gt; loaded from the &lt;&lt;apply-provided-fix-input,ApplyProvidedFixInput&gt;&gt; entity. The fixes are passed as part of the request body. The application of the fixes creates a new change edit. &#x60;Apply Provided Fix&#x60; can only be applied on the current patchset. To apply a fix that was suggested to a non-current patchset, set &#x60;originalPatchsetForFix&#x60; to a patchset number where the fix was suggested. When &#x60;originalPatchsetForFix&#x60; is set, gerrit generates a patch (using &#x60;fix-replacement-info&#x60; and &#x60;originalPatchsetForFix&#x60;) and then tries to apply it to the current patchset. If it is not possible to apply a patch, an error is returned (see below for the list of errors). If the provided fix modifies the commit message and the message was changed between &#x60;originalPatchsetForFix&#x60; and the current patchset, the request is rejected..  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param applyProvidedFixInput  (optional)
@@ -14876,7 +14876,7 @@ public class ChangesApi {
 
     /**
      * Apply Provided Fix (asynchronously)
-     * Applies a list of FixReplacementInfo loaded from the ApplyProvidedFixInput entity. The fixes are passed as part of the request body. The application of the fixes creates a new change edit. Apply Provided Fix can only be applied on the current patchset.
+     * Applies a list of &lt;&lt;fix-replacement-info,FixReplacementInfo&gt;&gt; loaded from the &lt;&lt;apply-provided-fix-input,ApplyProvidedFixInput&gt;&gt; entity. The fixes are passed as part of the request body. The application of the fixes creates a new change edit. &#x60;Apply Provided Fix&#x60; can only be applied on the current patchset. To apply a fix that was suggested to a non-current patchset, set &#x60;originalPatchsetForFix&#x60; to a patchset number where the fix was suggested. When &#x60;originalPatchsetForFix&#x60; is set, gerrit generates a patch (using &#x60;fix-replacement-info&#x60; and &#x60;originalPatchsetForFix&#x60;) and then tries to apply it to the current patchset. If it is not possible to apply a patch, an error is returned (see below for the list of errors). If the provided fix modifies the commit message and the message was changed between &#x60;originalPatchsetForFix&#x60; and the current patchset, the request is rejected..  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param applyProvidedFixInput  (optional)
@@ -14978,7 +14978,7 @@ public class ChangesApi {
 
     /**
      * Preview Provided fix
-     * Gets the diffs of all files for a list of FixReplacementInfo loaded from the ApplyProvidedFixInput entity. The fixes are passed as part of the request body. As response, a map of DiffInfo is returned that describes the diffs.
+     * Gets the diffs of all files for a list of &lt;&lt;fix-replacement-info,FixReplacementInfo&gt;&gt; loaded from the &lt;&lt;apply-provided-fix-input,ApplyProvidedFixInput&gt;&gt; entity. The fixes are passed as part of the request body. As response, a map of DiffInfo is returned that describes the diffs.  Each DiffInfo is the differences between the patch set indicated by revision-id and a virtual patch set with the applied fix. No content on the server will be modified as part of this request.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param applyProvidedFixInput  (optional)
@@ -14998,7 +14998,7 @@ public class ChangesApi {
 
     /**
      * Preview Provided fix
-     * Gets the diffs of all files for a list of FixReplacementInfo loaded from the ApplyProvidedFixInput entity. The fixes are passed as part of the request body. As response, a map of DiffInfo is returned that describes the diffs.
+     * Gets the diffs of all files for a list of &lt;&lt;fix-replacement-info,FixReplacementInfo&gt;&gt; loaded from the &lt;&lt;apply-provided-fix-input,ApplyProvidedFixInput&gt;&gt; entity. The fixes are passed as part of the request body. As response, a map of DiffInfo is returned that describes the diffs.  Each DiffInfo is the differences between the patch set indicated by revision-id and a virtual patch set with the applied fix. No content on the server will be modified as part of this request.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param applyProvidedFixInput  (optional)
@@ -15019,7 +15019,7 @@ public class ChangesApi {
 
     /**
      * Preview Provided fix (asynchronously)
-     * Gets the diffs of all files for a list of FixReplacementInfo loaded from the ApplyProvidedFixInput entity. The fixes are passed as part of the request body. As response, a map of DiffInfo is returned that describes the diffs.
+     * Gets the diffs of all files for a list of &lt;&lt;fix-replacement-info,FixReplacementInfo&gt;&gt; loaded from the &lt;&lt;apply-provided-fix-input,ApplyProvidedFixInput&gt;&gt; entity. The fixes are passed as part of the request body. As response, a map of DiffInfo is returned that describes the diffs.  Each DiffInfo is the differences between the patch set indicated by revision-id and a virtual patch set with the applied fix. No content on the server will be modified as part of this request.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param applyProvidedFixInput  (optional)
@@ -15125,7 +15125,7 @@ public class ChangesApi {
 
     /**
      * Apply Stored Fix
-     * Applies a suggested fix by creating a change edit which includes the modifications indicated by the fix suggestion. If a change edit already exists, it will be updated accordingly.
+     * Applies a suggested fix by creating a change edit which includes the modifications indicated by the fix suggestion. If a change edit already exists, it will be updated accordingly. A fix can only be applied if no change edit exists and the fix refers to the current patch set, or the fix refers to the patch set on which the change edit is based.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fixId  (required)
@@ -15145,7 +15145,7 @@ public class ChangesApi {
 
     /**
      * Apply Stored Fix
-     * Applies a suggested fix by creating a change edit which includes the modifications indicated by the fix suggestion. If a change edit already exists, it will be updated accordingly.
+     * Applies a suggested fix by creating a change edit which includes the modifications indicated by the fix suggestion. If a change edit already exists, it will be updated accordingly. A fix can only be applied if no change edit exists and the fix refers to the current patch set, or the fix refers to the patch set on which the change edit is based.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fixId  (required)
@@ -15166,7 +15166,7 @@ public class ChangesApi {
 
     /**
      * Apply Stored Fix (asynchronously)
-     * Applies a suggested fix by creating a change edit which includes the modifications indicated by the fix suggestion. If a change edit already exists, it will be updated accordingly.
+     * Applies a suggested fix by creating a change edit which includes the modifications indicated by the fix suggestion. If a change edit already exists, it will be updated accordingly. A fix can only be applied if no change edit exists and the fix refers to the current patch set, or the fix refers to the patch set on which the change edit is based.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fixId  (required)
@@ -15268,7 +15268,7 @@ public class ChangesApi {
 
     /**
      * Rebase revision
-     * Rebases a revision onto a new base, given by a RebaseInput entity.
+     * Rebases a revision.  Optionally, the parent revision can be changed to another patch set through the RebaseInput entity.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param rebaseInput  (optional)
@@ -15288,7 +15288,7 @@ public class ChangesApi {
 
     /**
      * Rebase revision
-     * Rebases a revision onto a new base, given by a RebaseInput entity.
+     * Rebases a revision.  Optionally, the parent revision can be changed to another patch set through the RebaseInput entity.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param rebaseInput  (optional)
@@ -15309,7 +15309,7 @@ public class ChangesApi {
 
     /**
      * Rebase revision (asynchronously)
-     * Rebases a revision onto a new base, given by a RebaseInput entity.
+     * Rebases a revision.  Optionally, the parent revision can be changed to another patch set through the RebaseInput entity.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param rebaseInput  (optional)
@@ -15412,7 +15412,7 @@ public class ChangesApi {
 
     /**
      * Set review
-     * Applies a review to a revision: labels, comments, and messages from a ReviewInput entity.
+     * Sets a review on a revision, optionally also publishing draft comments, setting labels, adding reviewers or CCs, and modifying the work in progress property.  The review must be provided in the request body as a ReviewInput entity.  If the labels are set, the user sending the request will automatically be added as a reviewer, otherwise (if they only commented) they are added to the CC list.  Posting a review usually updates the attention set.  A review cannot be set on a change edit. Trying to post a review for a change edit fails with &#x60;409 Conflict&#x60;.  If there are any errors returned for reviewers, the entire review request will be rejected with &#x60;400 Bad Request&#x60;. None of the entries will have the &#x60;reviewers&#x60; or &#x60;ccs&#x60; field set, and those which specifically failed will have the &#x60;errors&#x60; field set containing details of why they failed.  An email will be sent using the \&quot;comment\&quot; template.  If the top-level notify property is null or not set, then notification behavior depends on whether the change is WIP, whether it has started review, and whether the tag property is null.  NOTE: If adding reviewers, the notify property of each ReviewerInput is *ignored*. Use the notify property of the top-level ReviewInput instead.  For the purposes of this table, *everyone* means *owner, reviewers, CCs, stars, and ALL_COMMENTS watchers*.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;2,1,1,2,2\&quot;]  If reviewers are added, then a second email will be sent using the \&quot;newchange\&quot; template. The notification logic for this email is the same as for Add Reviewer.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,1,1\&quot;]
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewInput  (optional)
@@ -15432,7 +15432,7 @@ public class ChangesApi {
 
     /**
      * Set review
-     * Applies a review to a revision: labels, comments, and messages from a ReviewInput entity.
+     * Sets a review on a revision, optionally also publishing draft comments, setting labels, adding reviewers or CCs, and modifying the work in progress property.  The review must be provided in the request body as a ReviewInput entity.  If the labels are set, the user sending the request will automatically be added as a reviewer, otherwise (if they only commented) they are added to the CC list.  Posting a review usually updates the attention set.  A review cannot be set on a change edit. Trying to post a review for a change edit fails with &#x60;409 Conflict&#x60;.  If there are any errors returned for reviewers, the entire review request will be rejected with &#x60;400 Bad Request&#x60;. None of the entries will have the &#x60;reviewers&#x60; or &#x60;ccs&#x60; field set, and those which specifically failed will have the &#x60;errors&#x60; field set containing details of why they failed.  An email will be sent using the \&quot;comment\&quot; template.  If the top-level notify property is null or not set, then notification behavior depends on whether the change is WIP, whether it has started review, and whether the tag property is null.  NOTE: If adding reviewers, the notify property of each ReviewerInput is *ignored*. Use the notify property of the top-level ReviewInput instead.  For the purposes of this table, *everyone* means *owner, reviewers, CCs, stars, and ALL_COMMENTS watchers*.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;2,1,1,2,2\&quot;]  If reviewers are added, then a second email will be sent using the \&quot;newchange\&quot; template. The notification logic for this email is the same as for Add Reviewer.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,1,1\&quot;]
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewInput  (optional)
@@ -15453,7 +15453,7 @@ public class ChangesApi {
 
     /**
      * Set review (asynchronously)
-     * Applies a review to a revision: labels, comments, and messages from a ReviewInput entity.
+     * Sets a review on a revision, optionally also publishing draft comments, setting labels, adding reviewers or CCs, and modifying the work in progress property.  The review must be provided in the request body as a ReviewInput entity.  If the labels are set, the user sending the request will automatically be added as a reviewer, otherwise (if they only commented) they are added to the CC list.  Posting a review usually updates the attention set.  A review cannot be set on a change edit. Trying to post a review for a change edit fails with &#x60;409 Conflict&#x60;.  If there are any errors returned for reviewers, the entire review request will be rejected with &#x60;400 Bad Request&#x60;. None of the entries will have the &#x60;reviewers&#x60; or &#x60;ccs&#x60; field set, and those which specifically failed will have the &#x60;errors&#x60; field set containing details of why they failed.  An email will be sent using the \&quot;comment\&quot; template.  If the top-level notify property is null or not set, then notification behavior depends on whether the change is WIP, whether it has started review, and whether the tag property is null.  NOTE: If adding reviewers, the notify property of each ReviewerInput is *ignored*. Use the notify property of the top-level ReviewInput instead.  For the purposes of this table, *everyone* means *owner, reviewers, CCs, stars, and ALL_COMMENTS watchers*.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;2,1,1,2,2\&quot;]  If reviewers are added, then a second email will be sent using the \&quot;newchange\&quot; template. The notification logic for this email is the same as for Add Reviewer.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,1,1\&quot;]
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewInput  (optional)
@@ -15556,7 +15556,7 @@ public class ChangesApi {
 
     /**
      * Add Reviewer
-     * Adds one user or all members of one group as reviewer to the change.
+     * Adds one user or all members of one group as reviewer to the change.  NOTE: Adding multiple reviewers at once is possible via the Set Review REST endpoint.  The reviewer to be added to the change must be provided in the request body as a ReviewerInput entity.  Users can be moved from reviewer to CC and vice versa. This means if a user is added as CC that is already a reviewer on the change, the reviewer state of that user is updated to CC. If a user that is already a CC on the change is added as reviewer, the reviewer state of that user is updated to reviewer.  Adding a new reviewer also adds that reviewer to the attention set, unless the change is work in progress. Also, moving a reviewer to CC removes that user from the attention set.  An email will be sent using the \&quot;newchange\&quot; template.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,1,1\&quot;]
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerInput  (optional)
@@ -15576,7 +15576,7 @@ public class ChangesApi {
 
     /**
      * Add Reviewer
-     * Adds one user or all members of one group as reviewer to the change.
+     * Adds one user or all members of one group as reviewer to the change.  NOTE: Adding multiple reviewers at once is possible via the Set Review REST endpoint.  The reviewer to be added to the change must be provided in the request body as a ReviewerInput entity.  Users can be moved from reviewer to CC and vice versa. This means if a user is added as CC that is already a reviewer on the change, the reviewer state of that user is updated to CC. If a user that is already a CC on the change is added as reviewer, the reviewer state of that user is updated to reviewer.  Adding a new reviewer also adds that reviewer to the attention set, unless the change is work in progress. Also, moving a reviewer to CC removes that user from the attention set.  An email will be sent using the \&quot;newchange\&quot; template.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,1,1\&quot;]
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerInput  (optional)
@@ -15597,7 +15597,7 @@ public class ChangesApi {
 
     /**
      * Add Reviewer (asynchronously)
-     * Adds one user or all members of one group as reviewer to the change.
+     * Adds one user or all members of one group as reviewer to the change.  NOTE: Adding multiple reviewers at once is possible via the Set Review REST endpoint.  The reviewer to be added to the change must be provided in the request body as a ReviewerInput entity.  Users can be moved from reviewer to CC and vice versa. This means if a user is added as CC that is already a reviewer on the change, the reviewer state of that user is updated to CC. If a user that is already a CC on the change is added as reviewer, the reviewer state of that user is updated to reviewer.  Adding a new reviewer also adds that reviewer to the attention set, unless the change is work in progress. Also, moving a reviewer to CC removes that user from the attention set.  An email will be sent using the \&quot;newchange\&quot; template.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,1,1\&quot;]
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerInput  (optional)
@@ -15705,7 +15705,7 @@ public class ChangesApi {
 
     /**
      * Delete Reviewer
-     * Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.
+     * Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.  An email will be sent using the \&quot;deleteReviewer\&quot; template. If deleting the reviewer resulted in one or more approvals being removed, then the deleted reviewer will also receive a notification (unless notify&#x3D;NONE).  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,5\&quot;]
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -15724,7 +15724,7 @@ public class ChangesApi {
 
     /**
      * Delete Reviewer
-     * Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.
+     * Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.  An email will be sent using the \&quot;deleteReviewer\&quot; template. If deleting the reviewer resulted in one or more approvals being removed, then the deleted reviewer will also receive a notification (unless notify&#x3D;NONE).  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,5\&quot;]
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -15745,7 +15745,7 @@ public class ChangesApi {
 
     /**
      * Delete Reviewer (asynchronously)
-     * Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.
+     * Deletes a reviewer from a change. Deleting a reviewer also removes that user from the attention set.  An email will be sent using the \&quot;deleteReviewer\&quot; template. If deleting the reviewer resulted in one or more approvals being removed, then the deleted reviewer will also receive a notification (unless notify&#x3D;NONE).  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,5\&quot;]
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param reviewerId  (required)
@@ -16155,7 +16155,7 @@ public class ChangesApi {
 
     /**
      * Test Submit Rule
-     * Tests the submit_rule Prolog rule in the project, or the one given.
+     * Tests the submit_rule Prolog rule in the project, or the one given.  Request body may be either the Prolog code as &#x60;text/plain&#x60; or a RuleInput object. The query parameter &#x60;filters&#x60; may be set to &#x60;SKIP&#x60; to bypass parent project filters while testing a project-specific rule.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param filters  (optional)
@@ -16176,7 +16176,7 @@ public class ChangesApi {
 
     /**
      * Test Submit Rule
-     * Tests the submit_rule Prolog rule in the project, or the one given.
+     * Tests the submit_rule Prolog rule in the project, or the one given.  Request body may be either the Prolog code as &#x60;text/plain&#x60; or a RuleInput object. The query parameter &#x60;filters&#x60; may be set to &#x60;SKIP&#x60; to bypass parent project filters while testing a project-specific rule.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param filters  (optional)
@@ -16198,7 +16198,7 @@ public class ChangesApi {
 
     /**
      * Test Submit Rule (asynchronously)
-     * Tests the submit_rule Prolog rule in the project, or the one given.
+     * Tests the submit_rule Prolog rule in the project, or the one given.  Request body may be either the Prolog code as &#x60;text/plain&#x60; or a RuleInput object. The query parameter &#x60;filters&#x60; may be set to &#x60;SKIP&#x60; to bypass parent project filters while testing a project-specific rule.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param filters  (optional)
@@ -16307,7 +16307,7 @@ public class ChangesApi {
 
     /**
      * Test Submit Type
-     * Tests the submit_type Prolog rule in the project, or the one given.
+     * Tests the submit_type Prolog rule in the project, or the one given.  Request body may be either the Prolog code as &#x60;text/plain&#x60; or a RuleInput object. The query parameter &#x60;filters&#x60; may be set to &#x60;SKIP&#x60; to bypass parent project filters while testing a project-specific rule.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param filters  (optional)
@@ -16328,7 +16328,7 @@ public class ChangesApi {
 
     /**
      * Test Submit Type
-     * Tests the submit_type Prolog rule in the project, or the one given.
+     * Tests the submit_type Prolog rule in the project, or the one given.  Request body may be either the Prolog code as &#x60;text/plain&#x60; or a RuleInput object. The query parameter &#x60;filters&#x60; may be set to &#x60;SKIP&#x60; to bypass parent project filters while testing a project-specific rule.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param filters  (optional)
@@ -16350,7 +16350,7 @@ public class ChangesApi {
 
     /**
      * Test Submit Type (asynchronously)
-     * Tests the submit_type Prolog rule in the project, or the one given.
+     * Tests the submit_type Prolog rule in the project, or the one given.  Request body may be either the Prolog code as &#x60;text/plain&#x60; or a RuleInput object. The query parameter &#x60;filters&#x60; may be set to &#x60;SKIP&#x60; to bypass parent project filters while testing a project-specific rule.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param filters  (optional)
@@ -16446,7 +16446,7 @@ public class ChangesApi {
 
     /**
      * Submit change
-     * Submits a change to the destination branch of its project.
+     * Submits a change.  If the submission results in a new patch set (due to a rebase or cherry-pick merge method), the committer email will remain the same as the one used in the previous commit, provided that one of the secondary emails associated with the user performing the operation was used as the committer email in the previous commit. Otherwise, the user&#39;s preferred email will be used.  The request body only needs to include a SubmitInput entity if submitting on behalf of another user.  Submitting a change also removes all users from the attention set.
      * @param changeId  (required)
      * @param submitInput  (optional)
      * @return ChangeInfo
@@ -16465,7 +16465,7 @@ public class ChangesApi {
 
     /**
      * Submit change
-     * Submits a change to the destination branch of its project.
+     * Submits a change.  If the submission results in a new patch set (due to a rebase or cherry-pick merge method), the committer email will remain the same as the one used in the previous commit, provided that one of the secondary emails associated with the user performing the operation was used as the committer email in the previous commit. Otherwise, the user&#39;s preferred email will be used.  The request body only needs to include a SubmitInput entity if submitting on behalf of another user.  Submitting a change also removes all users from the attention set.
      * @param changeId  (required)
      * @param submitInput  (optional)
      * @return ApiResponse&lt;ChangeInfo&gt;
@@ -16485,7 +16485,7 @@ public class ChangesApi {
 
     /**
      * Submit change (asynchronously)
-     * Submits a change to the destination branch of its project.
+     * Submits a change.  If the submission results in a new patch set (due to a rebase or cherry-pick merge method), the committer email will remain the same as the one used in the previous commit, provided that one of the secondary emails associated with the user performing the operation was used as the committer email in the previous commit. Otherwise, the user&#39;s preferred email will be used.  The request body only needs to include a SubmitInput entity if submitting on behalf of another user.  Submitting a change also removes all users from the attention set.
      * @param changeId  (required)
      * @param submitInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -16579,7 +16579,7 @@ public class ChangesApi {
 
     /**
      * Set Work-In-Progress
-     * Marks the change as not ready for review yet. Changes may only be marked not ready by the owner, project owners or site administrators.
+     * Marks the change as not ready for review yet. Changes may only be marked not ready by the owner, project owners or site administrators.  The request body does not need to include a WorkInProgressInput entity if no review comment is added. Actions that create a new patch set in a WIP change default to notifying *OWNER* instead of *ALL*.  Marking a change work in progress also removes all users from the attention set.
      * @param changeId  (required)
      * @param workInProgressOpInput  (optional)
      * @return String
@@ -16598,7 +16598,7 @@ public class ChangesApi {
 
     /**
      * Set Work-In-Progress
-     * Marks the change as not ready for review yet. Changes may only be marked not ready by the owner, project owners or site administrators.
+     * Marks the change as not ready for review yet. Changes may only be marked not ready by the owner, project owners or site administrators.  The request body does not need to include a WorkInProgressInput entity if no review comment is added. Actions that create a new patch set in a WIP change default to notifying *OWNER* instead of *ALL*.  Marking a change work in progress also removes all users from the attention set.
      * @param changeId  (required)
      * @param workInProgressOpInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -16618,7 +16618,7 @@ public class ChangesApi {
 
     /**
      * Set Work-In-Progress (asynchronously)
-     * Marks the change as not ready for review yet. Changes may only be marked not ready by the owner, project owners or site administrators.
+     * Marks the change as not ready for review yet. Changes may only be marked not ready by the owner, project owners or site administrators.  The request body does not need to include a WorkInProgressInput entity if no review comment is added. Actions that create a new patch set in a WIP change default to notifying *OWNER* instead of *ALL*.  Marking a change work in progress also removes all users from the attention set.
      * @param changeId  (required)
      * @param workInProgressOpInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -16719,7 +16719,7 @@ public class ChangesApi {
 
     /**
      * Change file content in Change Edit
-     * Put content of a file to a change edit.
+     * Put content of a file to a change edit.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param changeEditId  (required)
      * @param fileContentInput  (optional)
@@ -16739,7 +16739,7 @@ public class ChangesApi {
 
     /**
      * Change file content in Change Edit
-     * Put content of a file to a change edit.
+     * Put content of a file to a change edit.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param changeEditId  (required)
      * @param fileContentInput  (optional)
@@ -16760,7 +16760,7 @@ public class ChangesApi {
 
     /**
      * Change file content in Change Edit (asynchronously)
-     * Put content of a file to a change edit.
+     * Put content of a file to a change edit.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param changeEditId  (required)
      * @param fileContentInput  (optional)
@@ -16853,7 +16853,7 @@ public class ChangesApi {
 
     /**
      * Change author or committer identity in Change Edit
-     * Modify author or committer identity. The request body needs to include a ChangeEditIdentityInput entity. Either name or email must be provided. type must be either AUTHOR or COMMITTER.
+     * Modify author or committer identity. The request body needs to include a ChangeEditIdentityInput entity. Either &#x60;name&#x60; or &#x60;email&#x60; must be provided. &#x60;type&#x60; must be either &#x60;AUTHOR&#x60; or &#x60;COMMITTER&#x60;.
      * @param changeId  (required)
      * @param editIdentityInput  (optional)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -16870,7 +16870,7 @@ public class ChangesApi {
 
     /**
      * Change author or committer identity in Change Edit
-     * Modify author or committer identity. The request body needs to include a ChangeEditIdentityInput entity. Either name or email must be provided. type must be either AUTHOR or COMMITTER.
+     * Modify author or committer identity. The request body needs to include a ChangeEditIdentityInput entity. Either &#x60;name&#x60; or &#x60;email&#x60; must be provided. &#x60;type&#x60; must be either &#x60;AUTHOR&#x60; or &#x60;COMMITTER&#x60;.
      * @param changeId  (required)
      * @param editIdentityInput  (optional)
      * @return ApiResponse&lt;Void&gt;
@@ -16889,7 +16889,7 @@ public class ChangesApi {
 
     /**
      * Change author or committer identity in Change Edit (asynchronously)
-     * Modify author or committer identity. The request body needs to include a ChangeEditIdentityInput entity. Either name or email must be provided. type must be either AUTHOR or COMMITTER.
+     * Modify author or committer identity. The request body needs to include a ChangeEditIdentityInput entity. Either &#x60;name&#x60; or &#x60;email&#x60; must be provided. &#x60;type&#x60; must be either &#x60;AUTHOR&#x60; or &#x60;COMMITTER&#x60;.
      * @param changeId  (required)
      * @param editIdentityInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -16981,7 +16981,7 @@ public class ChangesApi {
 
     /**
      * Change commit message in Change Edit
-     * Modify commit message. The request body needs to include a ChangeEditMessageInput entity.
+     * Modify commit message. The request body needs to include a ChangeEditMessageInput entity.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param editMessageInput  (optional)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -16998,7 +16998,7 @@ public class ChangesApi {
 
     /**
      * Change commit message in Change Edit
-     * Modify commit message. The request body needs to include a ChangeEditMessageInput entity.
+     * Modify commit message. The request body needs to include a ChangeEditMessageInput entity.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param editMessageInput  (optional)
      * @return ApiResponse&lt;Void&gt;
@@ -17017,7 +17017,7 @@ public class ChangesApi {
 
     /**
      * Change commit message in Change Edit (asynchronously)
-     * Modify commit message. The request body needs to include a ChangeEditMessageInput entity.
+     * Modify commit message. The request body needs to include a ChangeEditMessageInput entity.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the latest patch set, the same email will be used as the committer email in the new change edit commit; otherwise, the user&#39;s preferred email will be used.
      * @param changeId  (required)
      * @param editMessageInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -17110,7 +17110,7 @@ public class ChangesApi {
 
     /**
      * Set Commit Message
-     * Creates a new patch set with a new commit message.
+     * Creates a new patch set with a new commit message.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  The new commit message must be provided in the request body inside a CommitMessageInput entity. If a Change-Id footer is specified, it must match the current Change-Id footer. If the Change-Id footer is absent, the current Change-Id is added to the message.  An email will be sent using the \&quot;newpatchset\&quot; template.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,1\&quot;]
      * @param changeId  (required)
      * @param commitMessageInput  (optional)
      * @return String
@@ -17129,7 +17129,7 @@ public class ChangesApi {
 
     /**
      * Set Commit Message
-     * Creates a new patch set with a new commit message.
+     * Creates a new patch set with a new commit message.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  The new commit message must be provided in the request body inside a CommitMessageInput entity. If a Change-Id footer is specified, it must match the current Change-Id footer. If the Change-Id footer is absent, the current Change-Id is added to the message.  An email will be sent using the \&quot;newpatchset\&quot; template.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,1\&quot;]
      * @param changeId  (required)
      * @param commitMessageInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -17149,7 +17149,7 @@ public class ChangesApi {
 
     /**
      * Set Commit Message (asynchronously)
-     * Creates a new patch set with a new commit message.
+     * Creates a new patch set with a new commit message.  If one of the secondary emails associated with the user performing the operation was used as the committer email in the current patch set, the same email will be used as the committer email in the new patch set; otherwise, the user&#39;s preferred email will be used.  The new commit message must be provided in the request body inside a CommitMessageInput entity. If a Change-Id footer is specified, it must match the current Change-Id footer. If the Change-Id footer is absent, the current Change-Id is added to the message.  An email will be sent using the \&quot;newpatchset\&quot; template.  [options&#x3D;\&quot;header\&quot;,cols&#x3D;\&quot;1,1\&quot;]
      * @param changeId  (required)
      * @param commitMessageInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -17251,7 +17251,7 @@ public class ChangesApi {
 
     /**
      * Set Description
-     * Sets the description of a patch set.
+     * Sets the description of a patch set.  The new description must be provided in the request body inside a DescriptionInput entity.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param commonDescriptionInput  (optional)
@@ -17272,7 +17272,7 @@ public class ChangesApi {
 
     /**
      * Set Description
-     * Sets the description of a patch set.
+     * Sets the description of a patch set.  The new description must be provided in the request body inside a DescriptionInput entity.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param commonDescriptionInput  (optional)
@@ -17294,7 +17294,7 @@ public class ChangesApi {
 
     /**
      * Set Description (asynchronously)
-     * Sets the description of a patch set.
+     * Sets the description of a patch set.  The new description must be provided in the request body inside a DescriptionInput entity.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param commonDescriptionInput  (optional)
@@ -17396,7 +17396,7 @@ public class ChangesApi {
 
     /**
      * Create Draft
-     * Creates a draft comment on a revision.
+     * Creates a draft comment on a revision.  The new draft comment must be provided in the request body inside a CommentInput entity.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param draftInput  (optional)
@@ -17416,7 +17416,7 @@ public class ChangesApi {
 
     /**
      * Create Draft
-     * Creates a draft comment on a revision.
+     * Creates a draft comment on a revision.  The new draft comment must be provided in the request body inside a CommentInput entity.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param draftInput  (optional)
@@ -17437,7 +17437,7 @@ public class ChangesApi {
 
     /**
      * Create Draft (asynchronously)
-     * Creates a draft comment on a revision.
+     * Creates a draft comment on a revision.  The new draft comment must be provided in the request body inside a CommentInput entity.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param draftInput  (optional)
@@ -17545,7 +17545,7 @@ public class ChangesApi {
 
     /**
      * Update Draft
-     * Updates a draft comment on a revision.
+     * Updates a draft comment on a revision.  The new draft comment must be provided in the request body inside a CommentInput entity.  If &#x60;path&#x60; is omitted, the draft keeps its file, line, range and side, and only the provided fields are changed. &#x60;fix_suggestions&#x60; that are not provided are removed.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param draftCommentId  (required)
@@ -17566,7 +17566,7 @@ public class ChangesApi {
 
     /**
      * Update Draft
-     * Updates a draft comment on a revision.
+     * Updates a draft comment on a revision.  The new draft comment must be provided in the request body inside a CommentInput entity.  If &#x60;path&#x60; is omitted, the draft keeps its file, line, range and side, and only the provided fields are changed. &#x60;fix_suggestions&#x60; that are not provided are removed.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param draftCommentId  (required)
@@ -17588,7 +17588,7 @@ public class ChangesApi {
 
     /**
      * Update Draft (asynchronously)
-     * Updates a draft comment on a revision.
+     * Updates a draft comment on a revision.  The new draft comment must be provided in the request body inside a CommentInput entity.  If &#x60;path&#x60; is omitted, the draft keeps its file, line, range and side, and only the provided fields are changed. &#x60;fix_suggestions&#x60; that are not provided are removed.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param draftCommentId  (required)
@@ -17696,7 +17696,7 @@ public class ChangesApi {
 
     /**
      * Set Reviewed
-     * Marks a file of a revision as reviewed by the calling user.
+     * Marks a file of a revision as reviewed by the calling user.  If the file was already marked as reviewed by the calling user the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -17717,7 +17717,7 @@ public class ChangesApi {
 
     /**
      * Set Reviewed
-     * Marks a file of a revision as reviewed by the calling user.
+     * Marks a file of a revision as reviewed by the calling user.  If the file was already marked as reviewed by the calling user the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -17739,7 +17739,7 @@ public class ChangesApi {
 
     /**
      * Set Reviewed (asynchronously)
-     * Marks a file of a revision as reviewed by the calling user.
+     * Marks a file of a revision as reviewed by the calling user.  If the file was already marked as reviewed by the calling user the response is \&quot;&#x60;200 OK&#x60;\&quot;.
      * @param changeId  (required)
      * @param revisionId  (required)
      * @param fileId  (required)
@@ -17836,7 +17836,7 @@ public class ChangesApi {
 
     /**
      * Set topic
-     * Sets the topic of a change from a TopicInput entity.
+     * Sets the topic of a change.  The new topic must be provided in the request body inside a TopicInput entity. Any leading or trailing whitespace in the topic name will be removed.  If the topic was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param changeId  (required)
      * @param topicInput  (optional)
      * @return String
@@ -17856,7 +17856,7 @@ public class ChangesApi {
 
     /**
      * Set topic
-     * Sets the topic of a change from a TopicInput entity.
+     * Sets the topic of a change.  The new topic must be provided in the request body inside a TopicInput entity. Any leading or trailing whitespace in the topic name will be removed.  If the topic was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param changeId  (required)
      * @param topicInput  (optional)
      * @return ApiResponse&lt;String&gt;
@@ -17877,7 +17877,7 @@ public class ChangesApi {
 
     /**
      * Set topic (asynchronously)
-     * Sets the topic of a change from a TopicInput entity.
+     * Sets the topic of a change.  The new topic must be provided in the request body inside a TopicInput entity. Any leading or trailing whitespace in the topic name will be removed.  If the topic was deleted the response is \&quot;&#x60;204 No Content&#x60;\&quot;.
      * @param changeId  (required)
      * @param topicInput  (optional)
      * @param _callback The callback to be executed when the API call finishes
